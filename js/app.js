@@ -423,6 +423,33 @@
   ];
   var MENSTRUACAO = [["nao_menstruei", "Não menstruei"], ["comecou", "Começou hoje"], ["continua", "Continua"], ["terminou", "Terminou"], ["escape", "Escape"], ["outro_sangramento", "Outro sangramento"]];
 
+  /* ---------- Life Body: ciclo (registrado e previsto) ---------- */
+  function fmtCurta(iso) {
+    var m = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+    var p = iso.split("-"); return Number(p[2]) + " " + m[Number(p[1]) - 1];
+  }
+  function somaDias(iso, n) {
+    var d = new Date(new Date(iso + "T12:00:00").getTime() + n * 86400000);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function cicloResumo(inicios, hoje) {
+    // inicios: datas ISO ordenadas; ignora inícios a menos de 10 dias do anterior
+    var ini = [];
+    inicios.forEach(function (d) { if (!ini.length || diasEntre(ini[ini.length - 1], d) >= 10) ini.push(d); });
+    var duracoes = [];
+    for (var i = 1; i < ini.length; i++) duracoes.push(diasEntre(ini[i - 1], ini[i]));
+    var out = { inicios: ini, duracoes: duracoes, ultimo: ini.length ? ini[ini.length - 1] : null };
+    if (out.ultimo) out.dia = diasEntre(out.ultimo, hoje) + 1;
+    if (duracoes.length >= 2) {
+      var rec = duracoes.slice(-6);
+      var media = Math.round(rec.reduce(function (a, b) { return a + b; }, 0) / rec.length);
+      out.media = media; out.min = Math.min.apply(null, rec); out.max = Math.max.apply(null, rec);
+      out.prevDe = somaDias(out.ultimo, out.min); out.prevAte = somaDias(out.ultimo, out.max);
+      out.prevMedia = somaDias(out.ultimo, media);
+    }
+    return out;
+  }
+
   /* ---------- Life Body (humor dos últimos dias) ---------- */
   async function telaBody(user) {
     telaCarregando();
@@ -456,6 +483,23 @@
           return '<button type="button" class="chip" aria-pressed="' + (sel.indexOf(sx) >= 0) + '" data-sx="' + esc(sx) + '">' + esc(sx) + "</button>";
         }).join("") + "</div></details>";
     }).join("");
+    var rci = await sb.from("corpo_registros").select("data").eq("perfil_id", user.id).eq("menstruacao", "comecou").order("data", { ascending: true }).limit(60);
+    var ciclo = cicloResumo((rci.data || []).map(function (x) { return x.data; }), hoje);
+    var cicloHtml;
+    if (!ciclo.ultimo) {
+      cicloHtml = '<p class="suave" style="font-size:14px;margin-top:6px">Quando marcar "Começou hoje", o seu ciclo começa a aparecer aqui. Se quiser, registre também o início da última menstruação.</p>';
+    } else {
+      cicloHtml = '<div class="ciclo-grade"><div><span class="ciclo-n">' + ciclo.dia + '</span><span class="ciclo-l">dia do ciclo</span></div>' +
+        '<div><span class="ciclo-n">' + (ciclo.media ? ciclo.media : "–") + '</span><span class="ciclo-l">dias, em média</span></div></div>' +
+        '<p class="lin-c"><strong>Último início</strong> ' + fmtCurta(ciclo.ultimo) + "</p>" +
+        (ciclo.prevDe
+          ? '<p class="lin-c"><strong>Previsto</strong> entre ' + fmtCurta(ciclo.prevDe) + " e " + fmtCurta(ciclo.prevAte) + "</p>" +
+            (ciclo.max - ciclo.min >= 7 ? '<p class="suave" style="font-size:12.5px;margin-top:4px">Seus ciclos têm variado bastante, e isso faz parte de várias fases. A previsão é só uma estimativa.</p>' : "")
+          : '<p class="suave" style="font-size:12.5px;margin-top:6px">Com mais dois inícios registrados, o app mostra uma previsão.</p>') +
+        (ciclo.duracoes.length ? '<p class="suave" style="font-size:12.5px;margin-top:8px">Últimos ciclos: ' + ciclo.duracoes.slice(-4).reverse().join(", ") + " dias</p>" : "");
+    }
+    cicloHtml += '<div class="ciclo-retro"><label for="ini-data">Registrar um início em outra data</label><div class="ciclo-linha"><input type="date" id="ini-data" max="' + hoje + '"><button type="button" class="chip" id="ini-ok">Guardar</button></div><p id="ini-msg" class="humor-ok" role="status"></p></div>' +
+      '<p class="suave" style="font-size:12px;margin-top:10px">A previsão não é método contraceptivo nem diagnóstico.</p>';
     var mensHtml = MENSTRUACAO.map(function (m) {
       return '<button type="button" class="chip" aria-pressed="' + (regHoje && regHoje.menstruacao === m[0]) + '" data-m="' + m[0] + '">' + m[1] + "</button>";
     }).join("");
@@ -476,6 +520,7 @@
       '<div class="card"><div class="rotulo">O que você sentiu hoje</div>' +
       '<p class="suave" style="font-size:13.5px;margin:4px 0 10px">Abra só o que fizer sentido hoje. Nada é obrigatório.</p>' + catHtml + "</div>" +
       '<div class="card"><div class="rotulo">Menstruação</div><div class="chips" id="mens">' + mensHtml + "</div></div>" +
+      '<div class="card"><div class="rotulo">Seu ciclo</div>' + cicloHtml + "</div>" +
       '<div class="card"><div class="rotulo">Quer anotar algo?</div><textarea id="obs" class="campo-obs" rows="3" placeholder="Um detalhe, uma percepção, uma pergunta para a consulta">' + esc(regHoje && regHoje.observacao || "") + "</textarea>" +
       '<button type="button" class="btn" id="salvar-corpo" style="margin-top:12px">Guardar o meu dia</button><p id="corpo-ok" class="humor-ok" role="status"></p></div>' +
       '<p class="nota-areia">O Life Body é só seu: nada daqui é compartilhado ou entra em painel. O Life Body acompanha, não diagnostica. Se algo preocupar, converse com quem cuida da sua saúde.</p>' +
@@ -487,6 +532,13 @@
         var det = b.closest("details"); var n = det.querySelectorAll('.chip[aria-pressed="true"]').length;
         det.querySelector(".cat-n").textContent = n || "";
       });
+    });
+    document.getElementById("ini-ok").addEventListener("click", async function () {
+      var v = document.getElementById("ini-data").value; var m = document.getElementById("ini-msg");
+      if (!v || v > hoje) { m.textContent = "Escolha uma data até hoje."; return; }
+      var r = await sb.from("corpo_registros").upsert({ perfil_id: user.id, data: v, menstruacao: "comecou", atualizado_em: new Date().toISOString() }, { onConflict: "perfil_id,data" });
+      if (r.error) { m.textContent = "Não consegui guardar agora. Tente de novo."; return; }
+      telaBody(user);
     });
     document.getElementById("salvar-corpo").addEventListener("click", async function () {
       var ok = document.getElementById("corpo-ok");
