@@ -1,14 +1,18 @@
 :root {
-  --creme: #F6F1E7;
-  --card: #FBF8F2;
-  --borda: #E1D6C2;
-  --areia: #EDE4D3;
+  --creme: #FFFFFF;
+  --card: #FFFFFF;
+  --borda: #E9E4D8;
+  --areia: #F3EEE2;
+  --fundo-suave: #FAF8F3;
+  --lavanda: #8E80D6;
+  --lavanda-escura: #6A5BB5;
+  --lavanda-suave: #F1EEFA;
   --floresta: #333D29;
   --musgo: #6F7B55;
   --dourado: #B89B5E;
   --texto: #2B2A22;
   --texto-2: #5F6054;
-  --tint: #E6E9D8;
+  --tint: #EEF0E4;
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -45,11 +49,13 @@ button { font: inherit; cursor: pointer; }
 .humor button {
   flex: 1; border-radius: 16px; border: 1px solid var(--borda); padding: 10px 2px 8px;
   display: flex; flex-direction: column; align-items: center; gap: 6px;
-  background: var(--creme); transition: transform .12s, background .12s;
+  background: var(--fundo-suave); transition: transform .12s, background .12s;
 }
-.humor .em { font-size: 24px; line-height: 1; }
+.humor .em { display: grid; place-items: center; color: var(--floresta); }
+.humor .em svg { width: 28px; height: 28px; }
+.humor button[aria-pressed="true"] .em { color: var(--lavanda-escura); }
 .humor .hl { font-size: 10.5px; color: var(--texto-2); line-height: 1.1; }
-.humor button[aria-pressed="true"] { background: var(--tint); border-color: var(--musgo); transform: scale(1.04); }
+.humor button[aria-pressed="true"] { background: var(--lavanda-suave); border-color: var(--lavanda); transform: scale(1.04); }
 .humor-ok { margin-top: 10px; font-size: 13px; color: var(--musgo); }
 .humor-ok:empty { display: none; }
 
@@ -85,15 +91,19 @@ input:focus { outline: 2px solid var(--musgo); outline-offset: 1px; }
 /* barra de abas */
 .abas {
   position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px;
-  background: rgba(251, 248, 242, .96); border-top: 1px solid var(--borda);
+  background: rgba(255, 255, 255, .97); border-top: 1px solid var(--borda);
   display: flex; padding: 8px 6px calc(10px + env(safe-area-inset-bottom));
   backdrop-filter: blur(8px);
 }
 .abas a { flex: 1; text-align: center; text-decoration: none; color: var(--texto-2); font-size: 11px; padding: 6px 0; }
-.abas a .ic { display: grid; place-items: center; height: 26px; font-size: 20px; line-height: 1; margin-bottom: 2px; }
+.abas a .ic { display: grid; place-items: center; width: 52px; height: 30px; border-radius: 15px; margin: 0 auto 3px; }
+.abas a .ic svg { width: 21px; height: 21px; }
+.abas a[aria-current="page"] .ic { background: var(--lavanda-suave); }
+.abas a[aria-current="page"] .ic svg { stroke: var(--floresta); }
 .abas a[aria-current="page"] { color: var(--floresta); font-weight: 600; }
 
-.carregando { display: grid; place-items: center; min-height: 100dvh; color: var(--texto-2); font-family: var(--serif); font-size: 22px; }
+.carregando { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 100dvh; color: var(--texto-2); font-family: var(--serif); font-size: 22px; }
+.carregando img { width: 170px; height: auto; }
 .sair { background: none; border: 0; color: var(--texto-2); font-size: 13px; text-decoration: underline; margin-top: 26px; width: 100%; }
 
 /* escolha do Flow */
@@ -101,13 +111,13 @@ input:focus { outline: 2px solid var(--musgo); outline-offset: 1px; }
 .foco { text-align: left; width: 100%; background: var(--card); border: 1px solid var(--borda); border-radius: 20px; padding: 16px 18px; display: grid; gap: 6px; color: var(--texto); }
 .foco-nome { font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--floresta); line-height: 1.1; }
 .foco-sem { font-size: 13px; color: var(--texto-2); line-height: 1.45; }
-.foco-prioridade { border-color: var(--musgo); background: var(--tint); }
+.foco-prioridade { border-color: var(--lavanda); background: var(--lavanda-suave); }
 .foco-travado { opacity: .6; cursor: default; }
-.tag { justify-self: start; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--floresta); background: var(--creme); border: 1px solid var(--dourado); border-radius: 999px; padding: 3px 9px; }
+.tag { justify-self: start; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--floresta); background: var(--creme); border: 1px solid var(--lavanda); border-radius: 999px; padding: 3px 9px; }
 .tag-cinza { border-color: var(--borda); color: var(--texto-2); }
 .folha { position: fixed; inset: 0; background: rgba(43, 42, 34, .45); display: grid; align-items: end; z-index: 10; }
 .folha[hidden] { display: none; }
-.folha-caixa { background: var(--card); border-radius: 24px 24px 0 0; padding: 24px 22px calc(26px + env(safe-area-inset-bottom)); max-width: 480px; width: 100%; margin: 0 auto; }
+.folha-caixa { background: #fff; border-radius: 24px 24px 0 0; padding: 24px 22px calc(26px + env(safe-area-inset-bottom)); max-width: 480px; width: 100%; margin: 0 auto; }
 
 /* Ritual da semana */
 .ritual-fase { font-size: 13px; color: var(--dourado); letter-spacing: .04em; margin-bottom: 4px; }
@@ -122,3 +132,26 @@ input:focus { outline: 2px solid var(--musgo); outline-offset: 1px; }
 .secao .lin strong { color: var(--floresta); font-weight: 600; }
 .move-t { font-family: var(--serif); font-size: 19px; color: var(--floresta); font-weight: 600; }
 .encerra { text-align: center; font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--floresta); margin: 26px 12px 8px; }
+
+/* v6: topo, Ritual em destaque, semana, cores Myndra */
+.topo { display: flex; justify-content: space-between; align-items: center; }
+.topo .logo-img { width: 150px; height: auto; display: block; }
+.topo .lema { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--dourado); margin: 2px 0 0 28px; }
+.avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--floresta); color: #fff; display: grid; place-items: center; font-size: 16px; font-weight: 600; text-decoration: none; border: 2px solid var(--lavanda-suave); box-shadow: 0 0 0 1px var(--lavanda); }
+.data-hoje { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-2); margin-top: 22px; }
+.data-hoje + .saudacao { margin-top: 6px; }
+
+.card-ritual { position: relative; overflow: hidden; background: var(--floresta); border-color: var(--floresta); color: #E8DFCB; }
+.card-ritual::after { content: ""; position: absolute; right: -14px; bottom: -22px; width: 150px; height: 155px; background: url(../icons/lavanda.png) no-repeat center / contain; opacity: .28; pointer-events: none; }
+.card-ritual > * { position: relative; z-index: 1; }
+.card-ritual .rotulo { color: #D9CFB4; }
+.card-ritual .ritual-fase { color: #D8C28A; }
+.card-ritual .ritual-tema { color: #FFFFFF; font-size: 36px; line-height: 1.08; }
+.card-ritual .ritual-frase { color: #E8DFCB; }
+.card-ritual .btn { background: #FFFFFF; color: var(--floresta); }
+
+.semana { display: flex; gap: 8px; margin-top: 14px; }
+.semana span { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; border: 1.5px solid #E2DCCB; color: var(--texto-2); }
+.semana span.passou { border-color: var(--dourado); color: var(--floresta); background: #FBF6E9; }
+.semana span.hoje { border-color: var(--lavanda); background: var(--lavanda-suave); color: var(--floresta); font-weight: 600; }
+.passo .dia { background: var(--lavanda-suave); }

@@ -42,11 +42,36 @@
 
   /* ---------- telas ---------- */
   function telaCarregando() {
-    app.innerHTML = '<div class="carregando">Rotina com Alma</div>';
+    app.innerHTML = '<div class="carregando"><img src="icons/logo-myndra.png" alt="Myndra" width="170"><span>Rotina com Alma</span></div>';
   }
 
   function cabecalhoMarca() {
     return '<div class="marca"><img class="logo-img" src="icons/logo-myndra.png" alt="Myndra" width="190"><div class="lema">Rotina com Alma</div></div>';
+  }
+
+  var BOCAS = {
+    esgotada: '<path d="M8.5 16.5c1-1.1 2.2-1.7 3.5-1.7s2.5.6 3.5 1.7"></path>',
+    cansada: '<path d="M8.5 15.8c2.2-.9 4.8-.9 7 0"></path>',
+    empaz: '<path d="M8.5 15.5h7"></path>',
+    bem: '<path d="M8.5 14.2c1 1.4 2.2 2.1 3.5 2.1s2.5-.7 3.5-2.1"></path>',
+    inteira: '<path d="M7.8 13.6c.8 2.5 2.5 3.8 4.2 3.8s3.4-1.3 4.2-3.8z"></path>'
+  };
+
+  function rosto(tipo) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><circle cx="9" cy="10" r=".6" fill="currentColor"></circle><circle cx="15" cy="10" r=".6" fill="currentColor"></circle>' + BOCAS[tipo] + "</svg>";
+  }
+
+  function topoInicio(nome) {
+    var ini = nome ? nome.trim().charAt(0).toUpperCase() : "";
+    return '<div class="topo"><div><img class="logo-img" src="icons/logo-myndra.png" alt="Myndra" width="150"><div class="lema">Rotina com Alma</div></div>' +
+      '<a class="avatar" href="#/perfil" aria-label="Abrir o meu perfil">' + esc(ini || "·") + "</a></div>";
+  }
+
+  function dataPorExtenso() {
+    try {
+      var t = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+      return t.charAt(0).toUpperCase() + t.slice(1);
+    } catch (e) { return ""; }
   }
 
   function lembrarSenha(sim) {
@@ -247,17 +272,28 @@
     if (usaSenha() && !recuperar) cartaoCriada(""); else cartaoForm(true);
   }
 
+  var ICONES = {
+    inicio: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path>',
+    flow: '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>',
+    body: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>',
+    perfil: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>'
+  };
+
+  function icone(nome) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONES[nome] + "</svg>";
+  }
+
   function abas(atual) {
     var itens = [
-      ["inicio", "Início", "◌"],
-      ["flow", "Life Flow", "∿"],
-      ["body", "Life Body", "◍"],
-      ["perfil", "Perfil", "○"]
+      ["inicio", "Início"],
+      ["flow", "Life Flow"],
+      ["body", "Life Body"],
+      ["perfil", "Perfil"]
     ];
     return (
       '<nav class="abas" aria-label="Navegação">' +
       itens.map(function (i) {
-        return '<a href="#/' + i[0] + '"' + (i[0] === atual ? ' aria-current="page"' : "") + '><span class="ic" aria-hidden="true">' + i[2] + "</span>" + i[1] + "</a>";
+        return '<a href="#/' + i[0] + '"' + (i[0] === atual ? ' aria-current="page"' : "") + '><span class="ic" aria-hidden="true">' + icone(i[0]) + "</span>" + i[1] + "</a>";
       }).join("") +
       "</nav>"
     );
@@ -485,7 +521,7 @@
     var primeiroNome = d.perfil && d.perfil.nome ? d.perfil.nome.split(" ")[0] : "";
     if (!primeiroNome) { return telaNome(user); }
 
-    var humores = [["1", "😔", "Esgotada"], ["2", "😕", "Cansada"], ["3", "😐", "Em paz"], ["4", "🙂", "Bem"], ["5", "😊", "Inteira"]];
+    var humores = [["1", "esgotada", "Esgotada"], ["2", "cansada", "Cansada"], ["3", "empaz", "Em paz"], ["4", "bem", "Bem"], ["5", "inteira", "Inteira"]];
 
     var cartaoRitual = "";
     if (!d.acesso) {
@@ -495,7 +531,7 @@
         '<a class="btn" href="#/escolher" style="display:block;text-align:center;text-decoration:none">Escolher meu Flow</a></div>';
     } else if (d.ritual) {
       cartaoRitual =
-        '<div class="card"><div class="rotulo">Life Ritual · Semana ' + esc(d.semana) + "</div>" +
+        '<div class="card card-ritual"><div class="rotulo">Life Ritual · Semana ' + esc(d.semana) + "</div>" +
         (d.ritual.microfase ? '<div class="ritual-fase">' + esc(d.ritual.microfase) + "</div>" : "") +
         '<div class="ritual-tema">' + esc(d.ritual.palavra_tema) + "</div>" +
         '<p class="ritual-frase">' + esc(d.ritual.frase) + "</p>" +
@@ -505,27 +541,32 @@
     var cartaoPasso = "";
     if (d.acesso) {
       var pontos = "";
-      for (var i = 1; i <= 7; i++) pontos += '<i class="' + (i <= d.diasComRegistro ? "on" : "") + '"></i>';
+      var letras = ["D", "S", "T", "Q", "Q", "S", "S"];
+      var base = d.acesso && d.acesso.inicio_em ? new Date(dataLocalISO(d.acesso.inicio_em) + "T12:00:00") : new Date();
+      for (var i = 1; i <= 7; i++) {
+        var dt = new Date(base.getTime() + (i - 1) * 86400000);
+        pontos += '<span class="' + (i === d.diaDaSemana ? "hoje" : (i < d.diaDaSemana ? "passou" : "")) + '">' + letras[dt.getDay()] + "</span>";
+      }
       cartaoPasso =
         '<div class="card"><div class="rotulo">Seu passo de hoje</div>' +
-        '<div class="passo"><div class="dia">' + esc(DIAS[d.diaDaSemana - 1].slice(0, 3)) + "</div><div>" +
+        '<div class="passo"><div class="dia">' + esc(["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"][new Date().getDay()]) + "</div><div>" +
         (d.passo
           ? "<h3>" + esc(d.passo.titulo) + "</h3>"
           : '<h3>Hoje, observe o seu dia</h3><p class="suave" style="margin-top:4px">As tarefas desta semana estão sendo preparadas.</p>') +
         "</div></div>" +
-        '<div class="pontos" aria-label="Dias com registro nesta semana">' + pontos + "<span>" + esc(d.diasComRegistro) + " de 7 dias com registro</span></div></div>";
+        '<div class="semana" aria-label="Dias da sua semana">' + pontos + '</div><p class="suave" style="margin-top:10px;font-size:12px">' + esc(d.diasComRegistro) + " de 7 dias com registro</p></div>";
     }
 
     app.innerHTML =
-      '<main class="tela">' + cabecalhoMarca() +
+      '<main class="tela">' + topoInicio(primeiroNome) +
+      '<div class="data-hoje">' + esc(dataPorExtenso()) + "</div>" +
       '<h1 class="saudacao">' + esc(saudacaoDoHorario()) + (primeiroNome ? ", " + esc(primeiroNome) : "") + ".</h1>" +
-      '' +
       cartaoRitual + cartaoPasso +
       '<div class="card"><div class="rotulo">Como você está chegando hoje</div>' +
       '<p class="suave">Observe e escolha o que mais combina.</p>' +
       '<div class="humor" role="group" aria-label="Como você está chegando hoje">' +
       humores.map(function (h) {
-        return '<button type="button" data-n="' + h[0] + '" aria-pressed="' + (String(d.humor) === h[0]) + '" aria-label="' + h[2] + '"><span class="em">' + h[1] + '</span><span class="hl">' + h[2] + "</span></button>";
+        return '<button type="button" data-n="' + h[0] + '" aria-pressed="' + (String(d.humor) === h[0]) + '" aria-label="' + h[2] + '"><span class="em">' + rosto(h[1]) + '</span><span class="hl">' + h[2] + "</span></button>";
       }).join("") +
       '</div><p id="humor-ok" class="humor-ok" role="status"></p></div>' +
       convidarSenha() +
