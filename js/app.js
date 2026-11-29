@@ -57,6 +57,8 @@
     inteira: '<path d="M7.8 13.6c.8 2.5 2.5 3.8 4.2 3.8s3.4-1.3 4.2-3.8z"></path>'
   };
 
+  var HUMORES = [["1", "esgotada", "Esgotada"], ["2", "cansada", "Cansada"], ["3", "empaz", "Em paz"], ["4", "bem", "Bem"], ["5", "inteira", "Inteira"]];
+
   function rosto(tipo) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><circle cx="9" cy="10" r=".6" fill="currentColor"></circle><circle cx="15" cy="10" r=".6" fill="currentColor"></circle>' + BOCAS[tipo] + "</svg>";
   }
@@ -211,11 +213,29 @@
     app.innerHTML =
       '<main class="tela">' + cabecalhoMarca() +
       (recuperar ? '<div class="card"><div class="rotulo">Você entrou</div><h2>Agora crie uma nova senha</h2><p class="suave" style="margin-top:6px">Assim, da próxima vez você entra com e-mail e senha.</p></div>' : "") +
-      '<div class="card"><div class="rotulo">Sua conta</div><h2>' + esc(user.email || "") + "</h2>" +
-      '<p class="suave" style="margin-top:6px">Mais opções de perfil e de privacidade chegam em breve.</p></div>' +
+      '<div class="card" id="cartao-voce"><div class="rotulo">Você</div><h2>' + esc(user.email || "") + "</h2></div>" +
+      '<div class="card" id="cartao-foco" hidden></div>' +
       '<div class="card" id="cartao-senha"></div>' +
+      '<div class="card"><div class="rotulo">Privacidade</div><h2>Seus dados são seus</h2>' +
+      '<p class="suave" style="margin-top:6px">O que você escreve e o que registra no Life Body só você vê. Em breve você poderá escolher, de forma anônima e sempre começando desligado, se quer ajudar a Myndra a entender melhor como o app é usado.</p></div>' +
       '<button class="sair" id="sair">Sair da conta</button></main>' + abas("perfil");
     document.getElementById("sair").addEventListener("click", sair);
+
+    (async function () {
+      try {
+        var rp = await sb.from("perfis").select("nome").eq("id", user.id).maybeSingle();
+        var nome = rp.data && rp.data.nome ? rp.data.nome : "";
+        var cv = document.getElementById("cartao-voce");
+        if (cv && nome) cv.innerHTML = '<div class="rotulo">Você</div><h2>' + esc(nome) + '</h2><p class="suave" style="margin-top:4px">' + esc(user.email || "") + "</p>";
+        var ra = await sb.from("acessos_flow").select("macrofase_id,inicio_em").eq("status", "ativo").order("inicio_em", { ascending: true }).limit(1).maybeSingle();
+        var cf = document.getElementById("cartao-foco");
+        if (cf && ra.data) {
+          var f = FOCOS.filter(function (x) { return x.id === ra.data.macrofase_id; })[0];
+          var quando = new Date(dataLocalISO(ra.data.inicio_em) + "T12:00:00").toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
+          if (f) { cf.innerHTML = '<div class="rotulo">Seu foco</div><h2>' + esc(f.nome) + '</h2><p class="suave" style="margin-top:4px">Você começou em ' + esc(quando) + ". Seis semanas, uma de cada vez.</p>"; cf.hidden = false; }
+        }
+      } catch (e) {}
+    })();
 
     function cartaoCriada(mensagem) {
       var c = document.getElementById("cartao-senha");
@@ -346,6 +366,91 @@
     return out;
   }
 
+  /* ---------- Life Flow (linha do tempo das semanas) ---------- */
+  async function telaFlow(user) {
+    telaCarregando();
+    var ra = await sb.from("acessos_flow").select("macrofase_id,inicio_em").eq("status", "ativo").order("inicio_em", { ascending: true }).limit(1).maybeSingle();
+    if (!ra.data) { location.hash = "#/escolher"; return; }
+    var foco = FOCOS.filter(function (f) { return f.id === ra.data.macrofase_id; })[0] || FOCOS[0];
+    var dias = Math.max(0, diasEntre(dataLocalISO(ra.data.inicio_em), hojeISO()));
+    var semana = Math.floor(dias / 7) + 1;
+    var registros = 0;
+    if (semana <= 6) {
+      var rr = await sb.from("rituals_semanas").select("numero").eq("macrofase_id", ra.data.macrofase_id).order("numero", { ascending: true }).limit(semana);
+      var atual = rr.data && rr.data.length ? rr.data[rr.data.length - 1] : null;
+      if (atual) { var rd = await sb.rpc("dias_com_registro", { p_semana: atual.numero }); registros = rd.data || 0; }
+    }
+    var certo = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
+    var itens = foco.semanas.map(function (palavra, i) {
+      var n = i + 1;
+      var estado = n < semana ? "feita" : (n === semana ? "atual" : "futura");
+      var sub = estado === "atual" ? (registros === 1 ? "1 dia com registro" : registros + " dias com registro")
+        : estado === "feita" ? "Semana concluída"
+        : (n === semana + 1 ? "Chega no domingo, às 18:08" : "Em breve");
+      var rot = estado === "atual" ? "Esta semana · Semana " + n : "Semana " + n;
+      var miolo = '<span class="lt-txt"><span class="lt-rot">' + esc(rot) + '</span><span class="lt-nome">' + esc(palavra) + '</span><span class="lt-sub">' + esc(sub) + "</span></span>" +
+        (estado === "atual" ? '<span class="lt-seta" aria-hidden="true">›</span>' : "");
+      return '<div class="lt-item"><span class="lt-no ' + estado + '">' + (estado === "feita" ? certo : "") + "</span>" +
+        (estado === "atual" ? '<a class="lt-cartao ' + estado + '" href="#/ritual">' + miolo + "</a>" : '<div class="lt-cartao ' + estado + '">' + miolo + "</div>") + "</div>";
+    }).join("");
+    var reflexao = '<div class="lt-item"><span class="lt-no reflexao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg></span>' +
+      '<div class="lt-cartao futura"><span class="lt-txt"><span class="lt-rot">Semana de reflexão</span><span class="lt-nome">Olhar para trás</span><span class="lt-sub">Fecha o seu Life Flow</span></span></div></div>';
+    app.innerHTML =
+      '<main class="tela">' + cabecalhoMarca() +
+      '<div class="rotulo" style="margin-top:22px">Seu primeiro Life Flow</div>' +
+      '<h1 class="titulo-pg">' + esc(foco.nome) + "</h1>" +
+      '<p class="suave" style="margin-top:8px;font-size:14.5px">Seis semanas, uma de cada vez, e uma semana final para olhar para trás. Com acesso a tudo.</p>' +
+      '<div class="linha-tempo">' + itens + reflexao + "</div>" +
+      '<div class="nota-areia">Quando as seis semanas terminarem, você decide se o Myndra365 é para você. O que você viveu fica guardado.</div>' +
+      '<p class="bordao">Todas estamos em movimento, cada uma na sua semana.</p></main>' + abas("flow");
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Life Body (humor dos últimos dias) ---------- */
+  async function telaBody(user) {
+    telaCarregando();
+    var rr = await sb.from("corpo_registros").select("data,dia_nivel").eq("perfil_id", user.id).order("data", { ascending: false }).limit(30);
+    var mapa = {};
+    (rr.data || []).forEach(function (x) { mapa[x.data] = x.dia_nivel; });
+    var hoje = hojeISO();
+    var letras = ["D", "S", "T", "Q", "Q", "S", "S"];
+    var faixa = "";
+    var total = 0;
+    for (var i = 13; i >= 0; i--) {
+      var d = new Date(new Date(hoje + "T12:00:00").getTime() - i * 86400000);
+      var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      var nivel = mapa[iso];
+      if (nivel) total++;
+      var h = nivel ? HUMORES[Number(nivel) - 1] : null;
+      faixa += '<div class="dia14' + (i === 0 ? " hoje" : "") + '"><span class="dia14-l">' + letras[d.getDay()] + '</span><span class="dia14-c' + (h ? " tem" : "") + '"' + (h ? ' aria-label="' + esc(h[2]) + '"' : "") + ">" + (h ? rosto(h[1]) : "") + "</span></div>";
+    }
+    var atual = mapa[hoje] != null ? String(mapa[hoje]) : null;
+    app.innerHTML =
+      '<main class="tela">' + cabecalhoMarca() +
+      '<div class="rotulo" style="margin-top:22px">Life Body</div>' +
+      '<h1 class="titulo-pg">Seu corpo, no seu ritmo</h1>' +
+      '<p class="suave" style="margin-top:8px;font-size:14.5px">Um espaço para observar como você está chegando, dia após dia. Só você vê.</p>' +
+      '<div class="card"><div class="rotulo">Como você está chegando hoje</div>' +
+      '<div class="humor" role="group" aria-label="Como você está chegando hoje">' +
+      HUMORES.map(function (h) {
+        return '<button type="button" data-n="' + h[0] + '" aria-pressed="' + (atual === h[0]) + '" aria-label="' + h[2] + '"><span class="em">' + rosto(h[1]) + '</span><span class="hl">' + h[2] + "</span></button>";
+      }).join("") +
+      '</div><p id="humor-ok" class="humor-ok" role="status"></p></div>' +
+      '<div class="card"><div class="rotulo">Seus últimos 14 dias</div>' +
+      '<div class="faixa14">' + faixa + "</div>" +
+      '<p class="suave" style="margin-top:12px;font-size:12.5px">' + total + (total === 1 ? " dia com registro" : " dias com registro") + ". Só você vê.</p></div>" +
+      '<p class="bordao">Observar já é cuidar.</p></main>' + abas("body");
+    app.querySelectorAll(".humor button").forEach(function (b) {
+      b.addEventListener("click", async function () {
+        var ok = document.getElementById("humor-ok");
+        var r = await sb.from("corpo_registros").upsert({ perfil_id: user.id, data: hojeISO(), dia_nivel: Number(b.dataset.n) }, { onConflict: "perfil_id,data" });
+        if (r.error) { ok.textContent = "Não consegui guardar agora. Tente de novo."; return; }
+        telaBody(user);
+      });
+    });
+    window.scrollTo(0, 0);
+  }
+
   /* ---------- Ritual da semana ---------- */
   function linhasRotuladas(txt) {
     return String(txt || "").split("\n").filter(function (l) { return l.trim(); }).map(function (l) {
@@ -373,6 +478,17 @@
       ? (r.move_titulo ? '<h3 class="move-t">' + esc(r.move_titulo) + "</h3>" : "") + (r.move_texto ? '<p class="lin">' + esc(r.move_texto) + "</p>" : "")
       : "";
 
+    var rtf = await sb.from("flow_tarefas").select("titulo,tipo,dia").eq("semana_numero", r.numero).order("dia", { ascending: true });
+    var diaHoje = (dias % 7) + 1;
+    var baseDia = new Date(dataLocalISO(ra.data.inicio_em) + "T12:00:00");
+    var nomesDia = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+    var listaDias = rtf.data && rtf.data.length
+      ? '<div class="tarefas">' + rtf.data.map(function (t) {
+          var dt = new Date(baseDia.getTime() + (t.dia - 1) * 86400000);
+          return '<div class="tarefa' + (t.dia === diaHoje ? " hoje" : "") + '"><span class="tarefa-dia">' + nomesDia[dt.getDay()].slice(0, 3) + '</span><span class="tarefa-txt"><span class="tarefa-t">' + esc(t.titulo) + '</span><span class="tarefa-s">' + nomesDia[dt.getDay()] + (t.tipo ? " · " + esc(t.tipo) : "") + (t.dia === diaHoje ? " · Hoje" : "") + "</span></span></div>";
+        }).join("") + "</div>"
+      : '<p class="lin">As tarefas desta semana estão sendo preparadas. Em breve elas aparecem aqui, uma para cada dia.</p>';
+
     app.innerHTML =
       '<main class="tela"><a class="voltar" href="#/inicio">‹ Início</a>' +
       '<div class="card"><div class="rotulo">Life Ritual · Semana ' + esc(semana) + "</div>" +
@@ -386,6 +502,7 @@
       secao("Plano da semana", linhasRotuladas(r.plano), false) +
       secao("Métrica", r.metrica ? '<p class="lin">' + esc(r.metrica) + "</p>" : "", false) +
       secao("Curadoria", linhasRotuladas(r.curadoria), false) +
+      '<div class="rotulo" style="margin:26px 0 0">Life Flow</div><h2 class="titulo-sec">Os seus 7 dias</h2><p class="suave" style="margin-top:4px">Sem pressa. Faça cada passo no dia que preferir: o que ficar para depois continua com você.</p>' + listaDias +
       (r.encerramento ? '<p class="encerra">' + esc(r.encerramento) + "</p>" : "") +
       "</main>" + abas("inicio");
     window.scrollTo(0, 0);
@@ -521,7 +638,7 @@
     var primeiroNome = d.perfil && d.perfil.nome ? d.perfil.nome.split(" ")[0] : "";
     if (!primeiroNome) { return telaNome(user); }
 
-    var humores = [["1", "esgotada", "Esgotada"], ["2", "cansada", "Cansada"], ["3", "empaz", "Em paz"], ["4", "bem", "Bem"], ["5", "inteira", "Inteira"]];
+    var humores = HUMORES;
 
     var cartaoRitual = "";
     if (!d.acesso) {
@@ -615,8 +732,8 @@
     var r = rota();
     if (r === "escolher") return telaEscolherFlow(usuario);
     if (r === "ritual") return telaRitual(usuario);
-    if (r === "flow") return telaEmBreve("flow", "Life Flow", "Aqui ficam as 7 tarefas da sua semana, uma por dia.");
-    if (r === "body") return telaEmBreve("body", "Life Body", "Seu espaço para observar corpo, humor e ciclo. Só você vê.");
+    if (r === "flow") return telaFlow(usuario);
+    if (r === "body") return telaBody(usuario);
     if (r === "perfil") return telaPerfil(usuario);
     return telaInicio(usuario);
   }

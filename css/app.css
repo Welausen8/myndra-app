@@ -38,7 +38,7 @@ button { font: inherit; cursor: pointer; }
 /* cartoes */
 .card { background: var(--card); border: 1px solid var(--borda); border-radius: 20px; padding: 18px 18px 20px; margin-top: 16px; }
 .card h2 { font-size: 24px; }
-.rotulo { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--musgo); font-weight: 600; margin-bottom: 8px; }
+.rotulo { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lavanda-escura); font-weight: 600; margin-bottom: 8px; }
 .suave { color: var(--texto-2); font-size: 14px; }
 
 .saudacao { font-family: var(--serif); font-size: 32px; line-height: 1.15; margin-top: 22px; }
@@ -72,7 +72,7 @@ button { font: inherit; cursor: pointer; }
 .pontos i.on { background: var(--dourado); }
 .pontos span { font-size: 12px; color: var(--texto-2); margin-left: 4px; }
 
-.bordao { text-align: center; font-family: var(--serif); font-size: 19px; color: var(--musgo); margin: 30px 10px 0; line-height: 1.3; }
+.bordao { text-align: center; font-family: var(--serif); font-size: 19px; color: var(--lavanda-escura); margin: 30px 10px 0; line-height: 1.3; }
 
 /* formulario / botoes */
 label { display: block; font-size: 13px; color: var(--texto-2); margin: 18px 0 6px; }
@@ -80,7 +80,7 @@ input[type="email"], input[type="text"], input[type="password"] {
   width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--borda);
   background: var(--card); font: inherit; font-size: 16px; color: var(--texto);
 }
-input:focus { outline: 2px solid var(--musgo); outline-offset: 1px; }
+input:focus { outline: 2px solid var(--lavanda); outline-offset: 1px; }
 .btn { width: 100%; margin-top: 16px; padding: 15px 18px; border-radius: 999px; border: 0; background: var(--floresta); color: var(--creme); font-weight: 600; font-size: 15px; }
 .btn:disabled { opacity: .55; }
 .btn-sec { background: transparent; color: var(--floresta); border: 1px solid var(--floresta); }
@@ -121,11 +121,11 @@ input:focus { outline: 2px solid var(--musgo); outline-offset: 1px; }
 
 /* Ritual da semana */
 .ritual-fase { font-size: 13px; color: var(--dourado); letter-spacing: .04em; margin-bottom: 4px; }
-.voltar { display: inline-block; margin-top: 18px; color: var(--musgo); font-size: 14px; text-decoration: none; }
+.voltar { display: inline-block; margin-top: 18px; color: var(--lavanda-escura); font-size: 14px; text-decoration: none; }
 .secao { background: var(--card); border: 1px solid var(--borda); border-radius: 20px; margin-top: 12px; }
 .secao summary { list-style: none; cursor: pointer; padding: 16px 18px; font-family: var(--serif); font-size: 21px; color: var(--floresta); display: flex; justify-content: space-between; align-items: center; }
 .secao summary::-webkit-details-marker { display: none; }
-.secao summary::after { content: "+"; color: var(--musgo); font-family: var(--sans, inherit); font-size: 20px; }
+.secao summary::after { content: "+"; color: var(--lavanda-escura); font-family: var(--sans, inherit); font-size: 20px; }
 .secao[open] summary::after { content: "–"; }
 .secao .corpo { padding: 0 18px 18px; }
 .secao .lin { font-size: 15px; line-height: 1.55; color: var(--texto); margin-top: 8px; }
@@ -155,3 +155,41 @@ input:focus { outline: 2px solid var(--musgo); outline-offset: 1px; }
 .semana span.passou { border-color: var(--dourado); color: var(--floresta); background: #FBF6E9; }
 .semana span.hoje { border-color: var(--lavanda); background: var(--lavanda-suave); color: var(--floresta); font-weight: 600; }
 .passo .dia { background: var(--lavanda-suave); }
+
+/* v7: Life Flow, Life Body, 7 dias */
+.titulo-pg { font-size: 38px; line-height: 1.05; margin-top: 4px; }
+.titulo-sec { font-size: 24px; margin-top: 4px; }
+.linha-tempo { position: relative; display: grid; gap: 10px; margin-top: 22px; }
+.linha-tempo::before { content: ""; position: absolute; left: 18px; top: 20px; bottom: 20px; width: 2px; background: var(--borda); }
+.lt-item { position: relative; display: flex; gap: 14px; align-items: center; }
+.lt-no { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1.5px solid #D9D2C2; position: relative; z-index: 1; }
+.lt-no svg { width: 18px; height: 18px; }
+.lt-no.feita { background: var(--floresta); border-color: var(--floresta); }
+.lt-no.atual { background: var(--lavanda-suave); border: 2px solid var(--lavanda); }
+.lt-no.atual::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--lavanda); }
+.lt-no.reflexao { border-color: var(--dourado); color: var(--dourado); }
+.lt-cartao { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 11px 14px; background: #fff; border: 1px solid var(--borda); border-radius: 16px; text-decoration: none; color: var(--texto); }
+.lt-cartao.atual { background: var(--lavanda-suave); border: 1.5px solid var(--lavanda); }
+.lt-txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.lt-rot { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--texto-2); }
+.lt-nome { font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 1.1; color: var(--floresta); }
+.lt-sub { font-size: 12.5px; color: var(--texto-2); }
+.lt-seta { color: var(--lavanda-escura); font-size: 22px; }
+.nota-areia { background: var(--areia); border-radius: 18px; padding: 14px 16px; font-size: 13.5px; line-height: 1.5; margin-top: 22px; }
+
+.faixa14 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px 4px; margin-top: 6px; }
+.dia14 { display: grid; justify-items: center; gap: 4px; }
+.dia14-l { font-size: 10.5px; color: var(--texto-2); }
+.dia14-c { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #E2DCCB; display: grid; place-items: center; color: var(--floresta); }
+.dia14-c.tem { background: var(--lavanda-suave); border-color: var(--lavanda); }
+.dia14-c svg { width: 22px; height: 22px; }
+.dia14.hoje .dia14-l { color: var(--lavanda-escura); font-weight: 600; }
+
+.tarefas { display: grid; gap: 8px; margin-top: 12px; }
+.tarefa { display: flex; gap: 12px; align-items: center; padding: 12px 14px; background: #fff; border: 1px solid var(--borda); border-radius: 16px; }
+.tarefa.hoje { background: var(--lavanda-suave); border: 1.5px solid var(--lavanda); }
+.tarefa-dia { flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--lavanda-suave); color: var(--floresta); display: grid; place-items: center; font-size: 12px; font-weight: 600; }
+.tarefa.hoje .tarefa-dia { background: #fff; }
+.tarefa-txt { display: grid; gap: 2px; min-width: 0; }
+.tarefa-t { font-size: 15px; font-weight: 600; color: var(--texto); }
+.tarefa-s { font-size: 12.5px; color: var(--texto-2); }
