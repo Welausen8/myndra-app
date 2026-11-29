@@ -406,6 +406,23 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---------- Life Body: categorias de cuidado ---------- */
+  var CATEGORIAS = [
+    [1, "Temperatura corporal", false, ["Ondas de calor", "Suor noturno", "Calafrios", "Sensação de frio"]],
+    [2, "Sono", false, ["Dificuldade para dormir", "Acordei de madrugada", "Sono leve", "Dormi bem", "Acordei cansada"]],
+    [3, "Humor e emoções", false, ["Irritação", "Ansiedade", "Tristeza", "Choro fácil", "Calma", "Alegria"]],
+    [4, "Memória e cognição", false, ["Esquecimentos", "Névoa mental", "Dificuldade de foco", "Mente clara"]],
+    [5, "Energia e disposição", false, ["Cansaço", "Disposição", "Desânimo", "Vontade de me mexer"]],
+    [6, "Dores e desconfortos", false, ["Dor de cabeça", "Dor nas articulações", "Dor muscular", "Dor nas costas", "Inchaço", "Sensibilidade nos seios"]],
+    [7, "Digestão e intestino", false, ["Estufamento", "Prisão de ventre", "Intestino solto", "Azia", "Digestão tranquila"]],
+    [8, "Peso e apetite", false, ["Mais fome", "Menos fome", "Vontade de doce", "Retenção de líquido"]],
+    [9, "Saúde íntima", true, ["Ressecamento", "Desconforto", "Coceira", "Corrimento diferente"]],
+    [10, "Saúde urinária", true, ["Urgência", "Vontade frequente", "Escape de urina", "Ardência"]],
+    [11, "Sexualidade", true, ["Desejo baixo", "Desejo alto", "Desconforto na relação", "Sem novidades"]],
+    [12, "Pele e cabelos", false, ["Pele ressecada", "Pele oleosa", "Queda de cabelo", "Cabelo ressecado", "Unhas fracas"]]
+  ];
+  var MENSTRUACAO = [["nao_menstruei", "Não menstruei"], ["comecou", "Começou hoje"], ["continua", "Continua"], ["terminou", "Terminou"], ["escape", "Escape"], ["outro_sangramento", "Outro sangramento"]];
+
   /* ---------- Life Body (humor dos últimos dias) ---------- */
   async function telaBody(user) {
     telaCarregando();
@@ -425,6 +442,23 @@
       faixa += '<div class="dia14' + (i === 0 ? " hoje" : "") + '"><span class="dia14-l">' + letras[d.getDay()] + '</span><span class="dia14-c' + (h ? " tem" : "") + '"' + (h ? ' aria-label="' + esc(h[2]) + '"' : "") + ">" + (h ? rosto(h[1]) : "") + "</span></div>";
     }
     var atual = mapa[hoje] != null ? String(mapa[hoje]) : null;
+    var rhj = await sb.from("corpo_registros").select("id,menstruacao,observacao").eq("perfil_id", user.id).eq("data", hoje).maybeSingle();
+    var regHoje = rhj.data || null;
+    var marcados = {};
+    if (regHoje) {
+      var rc = await sb.from("corpo_registro_categorias").select("categoria_id,sintomas").eq("registro_id", regHoje.id);
+      (rc.data || []).forEach(function (c) { marcados[c.categoria_id] = c.sintomas || []; });
+    }
+    var catHtml = CATEGORIAS.map(function (c) {
+      var sel = marcados[c[0]] || [];
+      return '<details class="cat"' + (sel.length ? " open" : "") + ' data-cat="' + c[0] + '"><summary><span>' + esc(c[1]) + (c[2] ? ' <em class="intima">íntima</em>' : "") + '</span><span class="cat-n">' + (sel.length ? sel.length : "") + "</span></summary>" +
+        '<div class="chips">' + c[3].map(function (sx) {
+          return '<button type="button" class="chip" aria-pressed="' + (sel.indexOf(sx) >= 0) + '" data-sx="' + esc(sx) + '">' + esc(sx) + "</button>";
+        }).join("") + "</div></details>";
+    }).join("");
+    var mensHtml = MENSTRUACAO.map(function (m) {
+      return '<button type="button" class="chip" aria-pressed="' + (regHoje && regHoje.menstruacao === m[0]) + '" data-m="' + m[0] + '">' + m[1] + "</button>";
+    }).join("");
     app.innerHTML =
       '<main class="tela">' + cabecalhoMarca() +
       '<div class="rotulo" style="margin-top:22px">Life Body</div>' +
@@ -439,7 +473,37 @@
       '<div class="card"><div class="rotulo">Seus últimos 14 dias</div>' +
       '<div class="faixa14">' + faixa + "</div>" +
       '<p class="suave" style="margin-top:12px;font-size:12.5px">' + total + (total === 1 ? " dia com registro" : " dias com registro") + ". Só você vê.</p></div>" +
+      '<div class="card"><div class="rotulo">O que você sentiu hoje</div>' +
+      '<p class="suave" style="font-size:13.5px;margin:4px 0 10px">Abra só o que fizer sentido hoje. Nada é obrigatório.</p>' + catHtml + "</div>" +
+      '<div class="card"><div class="rotulo">Menstruação</div><div class="chips" id="mens">' + mensHtml + "</div></div>" +
+      '<div class="card"><div class="rotulo">Quer anotar algo?</div><textarea id="obs" class="campo-obs" rows="3" placeholder="Um detalhe, uma percepção, uma pergunta para a consulta">' + esc(regHoje && regHoje.observacao || "") + "</textarea>" +
+      '<button type="button" class="btn" id="salvar-corpo" style="margin-top:12px">Guardar o meu dia</button><p id="corpo-ok" class="humor-ok" role="status"></p></div>' +
+      '<p class="nota-areia">O Life Body é só seu: nada daqui é compartilhado ou entra em painel. O Life Body acompanha, não diagnostica. Se algo preocupar, converse com quem cuida da sua saúde.</p>' +
       '<p class="bordao">Observar já é cuidar.</p></main>' + abas("body");
+    app.querySelectorAll(".chip").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.dataset.m) { app.querySelectorAll("#mens .chip").forEach(function (o) { o.setAttribute("aria-pressed", o === b && b.getAttribute("aria-pressed") !== "true" ? "true" : "false"); }); return; }
+        b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        var det = b.closest("details"); var n = det.querySelectorAll('.chip[aria-pressed="true"]').length;
+        det.querySelector(".cat-n").textContent = n || "";
+      });
+    });
+    document.getElementById("salvar-corpo").addEventListener("click", async function () {
+      var ok = document.getElementById("corpo-ok");
+      var mb = app.querySelector('#mens .chip[aria-pressed="true"]');
+      var linha = { perfil_id: user.id, data: hojeISO(), menstruacao: mb ? mb.dataset.m : null, observacao: document.getElementById("obs").value.trim() || null, atualizado_em: new Date().toISOString() };
+      var r = await sb.from("corpo_registros").upsert(linha, { onConflict: "perfil_id,data" }).select("id").single();
+      if (r.error) { ok.textContent = "Não consegui guardar agora. Tente de novo."; return; }
+      var rid = r.data.id;
+      await sb.from("corpo_registro_categorias").delete().eq("registro_id", rid);
+      var linhas = [];
+      app.querySelectorAll("details.cat").forEach(function (d) {
+        var sx = Array.prototype.map.call(d.querySelectorAll('.chip[aria-pressed="true"]'), function (c) { return c.dataset.sx; });
+        if (sx.length) linhas.push({ registro_id: rid, categoria_id: Number(d.dataset.cat), sintomas: sx });
+      });
+      if (linhas.length) { var r2 = await sb.from("corpo_registro_categorias").insert(linhas); if (r2.error) { ok.textContent = "Não consegui guardar agora. Tente de novo."; return; } }
+      ok.textContent = "Guardado. Obrigada por observar o seu dia.";
+    });
     app.querySelectorAll(".humor button").forEach(function (b) {
       b.addEventListener("click", async function () {
         var ok = document.getElementById("humor-ok");
