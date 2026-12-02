@@ -444,21 +444,26 @@
     inicios.forEach(function (d) { if (!ini.length || diasEntre(ini[ini.length - 1], d) >= 10) ini.push(d); });
     var duracoes = [], puladas = 0;
     for (var i = 1; i < ini.length; i++) {
-      var pulou = (naoVeio || []).some(function (n) { return n > ini[i - 1] && n < ini[i]; });
-      if (pulou) puladas++; else duracoes.push(diasEntre(ini[i - 1], ini[i]));
+      var marcas = (naoVeio || []).filter(function (n) { return n > ini[i - 1] && n < ini[i]; }).length;
+      if (marcas) puladas += marcas; else duracoes.push(diasEntre(ini[i - 1], ini[i]));
     }
     var out = { inicios: ini, duracoes: duracoes, puladas: puladas, ultimo: ini.length ? ini[ini.length - 1] : null };
     if (out.ultimo) out.dia = diasEntre(out.ultimo, hoje) + 1;
+    // cada "não veio" depois do último início desloca a previsão para a data esperada seguinte
+    var depois = (naoVeio || []).filter(function (n) { return out.ultimo && n > out.ultimo; });
+    out.base = depois.length ? depois[depois.length - 1] : out.ultimo;
+    out.semVir = depois.length;
+    out.puladas += depois.length;
     if (duracoes.length >= 2) {
       var rec = duracoes.slice(-6);
       var media = Math.round(rec.reduce(function (a, b) { return a + b; }, 0) / rec.length);
       out.media = media; out.min = Math.min.apply(null, rec); out.max = Math.max.apply(null, rec);
-      out.prevDe = somaDias(out.ultimo, out.min); out.prevAte = somaDias(out.ultimo, out.max);
-      out.prevMedia = somaDias(out.ultimo, media);
+      out.prevDe = somaDias(out.base, out.min); out.prevAte = somaDias(out.base, out.max);
+      out.prevMedia = somaDias(out.base, media);
     } else if (out.ultimo && habitual && habitual.ciclo) {
       out.habitual = true;
-      out.prevDe = somaDias(out.ultimo, habitual.ciclo - 2); out.prevAte = somaDias(out.ultimo, habitual.ciclo + 2);
-      out.prevMedia = somaDias(out.ultimo, habitual.ciclo);
+      out.prevDe = somaDias(out.base, habitual.ciclo - 2); out.prevAte = somaDias(out.base, habitual.ciclo + 2);
+      out.prevMedia = somaDias(out.base, habitual.ciclo);
     }
     return out;
   }
@@ -731,7 +736,8 @@
       var ov = somaDias(ciclo.prevMedia, -d.habitual.lutea);
       h += '<p class="lin-c"><strong>Janela fértil estimada</strong> ' + fmtCurta(somaDias(ov, -5)) + " a " + fmtCurta(somaDias(ov, 1)) + '</p><p class="suave pequeno" style="margin-top:4px">Na perimenopausa a ovulação varia e pode nem acontecer. Use como referência, não como garantia.</p>';
     }
-    if (ciclo.duracoes.length) h += '<p class="suave pequeno" style="margin-top:8px">Últimos ciclos: ' + ciclo.duracoes.slice(-4).reverse().join(", ") + " dias" + (ciclo.puladas ? " (" + ciclo.puladas + " sem menstruação, fora da média)" : "") + "</p>";
+    if (ciclo.puladas) h += '<p class="suave pequeno" style="margin-top:8px">Menstruações que não vieram: ' + ciclo.puladas + ". Elas ficam fora da média, e a previsão segue a partir da última data esperada. Vale levar esse registro para a sua consulta.</p>";
+    if (ciclo.duracoes.length) h += '<p class="suave pequeno" style="margin-top:8px">Últimos ciclos: ' + ciclo.duracoes.slice(-4).reverse().join(", ") + " dias" + "</p>";
     return h;
   }
 
