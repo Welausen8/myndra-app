@@ -62,7 +62,7 @@
     inteira: '<path d="M7.8 13.6c.8 2.5 2.5 3.8 4.2 3.8s3.4-1.3 4.2-3.8z"></path>'
   };
 
-  var HUMORES = [["1", "esgotada", "Muito ruim"], ["2", "cansada", "Ruim"], ["3", "empaz", "Regular"], ["4", "bem", "Bom"], ["5", "inteira", "Muito bom"]];
+  var HUMORES = [["1", "esgotada", "Esgotada"], ["2", "cansada", "Cansada"], ["3", "empaz", "Em paz"], ["4", "bem", "Bem"], ["5", "inteira", "Inteira"]];
 
   function rosto(tipo) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><circle cx="9" cy="10" r=".6" fill="currentColor"></circle><circle cx="15" cy="10" r=".6" fill="currentColor"></circle>' + BOCAS[tipo] + "</svg>";
@@ -464,7 +464,7 @@
     return Number(p[2]) + " de " + m[Number(p[1]) - 1] + " de " + p[0];
   }
 
-  async function telaBody(user) {
+  async function telaSintomas(user) {
     telaCarregando();
     var hoje = hojeISO();
     var rhj = await sb.from("corpo_registros").select("id,dia_nivel,menstruacao,observacao").eq("perfil_id", user.id).eq("data", hoje).maybeSingle();
@@ -474,7 +474,6 @@
       var rc = await sb.from("corpo_registro_categorias").select("categoria_id,sintomas").eq("registro_id", reg.id);
       (rc.data || []).forEach(function (c) { sel[c.categoria_id] = (c.sintomas || []).slice(); });
     }
-    var nivel = reg && reg.dia_nivel ? String(reg.dia_nivel) : null;
     var mens = reg ? reg.menstruacao : null;
     var dataTxt = new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
 
@@ -486,14 +485,11 @@
     }
 
     app.innerHTML =
-      '<main class="tela">' + cabecalhoMarca() +
-      '<div class="rotulo" style="margin-top:22px">Life Body · ' + esc(dataTxt) + "</div>" +
-      '<h1 class="titulo-pg">Como você está hoje?</h1>' +
+      '<main class="tela">' + cabecalhoMarca() + voltarBody() +
+      '<div class="rotulo" style="margin-top:14px">Life Body · ' + esc(dataTxt) + "</div>" +
+      '<h1 class="titulo-pg">Meus sintomas</h1>' +
       '<p class="suave" style="margin-top:8px;font-size:14.5px">Observe seu corpo, suas emoções e sua energia.</p>' +
       '<p class="so-voce">' + svgi('<rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>') + "Só você vê o Life Body. Ele nunca é compartilhado.</p>" +
-      '<h2 class="titulo-sec">Como foi o seu dia?</h2>' +
-      '<div class="escala" role="group" aria-label="Como foi o seu dia?">' +
-      HUMORES.map(function (h) { return '<button type="button" data-n="' + h[0] + '" aria-pressed="' + (nivel === h[0]) + '">' + esc(h[2]) + "</button>"; }).join("") + "</div>" +
       '<h2 class="titulo-sec">O que você sentiu hoje?</h2><p class="suave pequeno">Toque numa categoria para ver os sintomas.</p>' +
       '<div class="cat-grade" id="cat-grade">' + desenharCats() + "</div>" +
       '<h2 class="titulo-sec">Você menstruou hoje?</h2>' +
@@ -501,23 +497,9 @@
       '<h2 class="titulo-sec">Algo mais que você gostaria de registrar?</h2>' +
       '<textarea id="obs" class="campo-obs" rows="3" placeholder="Como você se sentiu, o que percebeu de diferente...">' + esc(reg && reg.observacao || "") + "</textarea>" +
       '<button type="button" class="btn" id="salvar-corpo">Salvar meu registro</button><p id="corpo-ok" class="humor-ok" role="status"></p>' +
-      '<h2 class="titulo-sec" style="margin-top:28px">Mais no Life Body</h2>' +
-      '<div class="lista-body">' +
-      linkBody("ciclo", '<rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path>', "Meu ciclo", "Previsto e registrado") +
-      linkBody("medicamentos", '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"></path><path d="m8.5 8.5 7 7"></path>', "Medicamentos e suplementos", "Sua linha do tempo de tratamento") +
-      linkBody("historico", '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path>', "Meus registros", "Os dias que você já observou") +
-      "</div>" +
-      '<p class="nota-areia">O Life Body acompanha, não diagnostica. Se algo preocupar, converse com quem cuida da sua saúde. <a href="#/perfil" class="link-lav">Ver privacidade</a></p>' +
-      '<p class="bordao">Observar já é cuidar.</p></main>' + abas("body") +
+      '<p class="nota-areia">O Life Body acompanha, não diagnostica. Se algo preocupar, converse com quem cuida da sua saúde. <a href="#/perfil" class="link-lav">Ver privacidade</a></p></main>' + abas("body") +
       '<div class="folha" id="folha-sx" hidden><div class="folha-caixa"><h2 id="sx-titulo" class="titulo-sec" style="margin:0"></h2><div class="chips" id="sx-chips" style="padding-top:14px"></div><button type="button" class="btn" id="sx-ok">Pronto</button></div></div>';
 
-    // humor
-    app.querySelectorAll(".escala button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        nivel = b.dataset.n;
-        app.querySelectorAll(".escala button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
-      });
-    });
     // menstruacao
     app.querySelectorAll("#mens button").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -560,7 +542,6 @@
     document.getElementById("salvar-corpo").addEventListener("click", async function () {
       var ok = document.getElementById("corpo-ok");
       var linha = { perfil_id: user.id, data: hojeISO(), menstruacao: mens, observacao: document.getElementById("obs").value.trim() || null, atualizado_em: new Date().toISOString() };
-      if (nivel) linha.dia_nivel = Number(nivel);
       var r = await sb.from("corpo_registros").upsert(linha, { onConflict: "perfil_id,data" }).select("id").single();
       if (r.error) { ok.textContent = "Não consegui guardar agora. Tente de novo."; return; }
       var rid = r.data.id;
@@ -572,8 +553,162 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---------- Life Body: painel (favoritos) ---------- */
+  var FUNCOES = [
+    ["sintomas", "Meus sintomas", "Observe o que sentiu", '<path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>'],
+    ["ciclo", "Meu ciclo", "Previsto e registrado", '<rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path>'],
+    ["medicamentos", "Medicamentos e suplementos", "Seus tratamentos", '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"></path><path d="m8.5 8.5 7 7"></path>'],
+    ["habitos", "Hábitos de saúde", "Seu cuidado cotidiano", '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M3.2 12h4l1.5-3 2.5 6 1.5-3h4"></path>'],
+    ["anotacoes", "Minhas anotações", "Percepções pessoais", '<path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>'],
+    ["historico", "Meu histórico", "Observe seus registros", '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path>']
+  ];
+  var FAVORITOS_PADRAO = ["sintomas", "ciclo", "medicamentos", "historico"];
+
+  function cartaoFuncao(f) {
+    return '<a class="fav-card" href="#/body/' + f[0] + '"><span class="fav-ic">' + svgi(f[3]) + '</span><span class="fav-t">' + esc(f[1]) + '</span><span class="fav-s">' + esc(f[2]) + "</span></a>";
+  }
+
+  async function telaBody(user) {
+    telaCarregando();
+    var hoje = hojeISO();
+    var rp = await sb.from("perfis").select("body_favoritos").eq("id", user.id).maybeSingle();
+    var favs = rp.data && rp.data.body_favoritos ? rp.data.body_favoritos : FAVORITOS_PADRAO.slice();
+    var rh = await sb.from("corpo_registros").select("dia_nivel").eq("perfil_id", user.id).eq("data", hoje).maybeSingle();
+    var nivel = rh.data && rh.data.dia_nivel ? String(rh.data.dia_nivel) : null;
+    var dataTxt = new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
+    var escolhidas = FUNCOES.filter(function (f) { return favs.indexOf(f[0]) >= 0; });
+
+    app.innerHTML =
+      '<main class="tela">' + cabecalhoMarca() +
+      '<div class="rotulo" style="margin-top:22px">Life Body · ' + esc(dataTxt) + "</div>" +
+      '<h1 class="titulo-pg">Seu corpo, no seu ritmo.</h1>' +
+      '<p class="suave" style="margin-top:8px;font-size:14.5px">Observe seu corpo, suas emoções e sua energia.</p>' +
+      '<p class="so-voce">' + svgi('<rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>') + "Seus registros são privados.</p>" +
+      '<h2 class="titulo-sec">Como você está chegando hoje?</h2>' +
+      '<div class="escala" role="group" aria-label="Como você está chegando hoje?">' +
+      HUMORES.map(function (h) { return '<button type="button" data-n="' + h[0] + '" aria-pressed="' + (nivel === h[0]) + '">' + esc(h[2]) + "</button>"; }).join("") + "</div>" +
+      '<p id="humor-ok" class="humor-ok" role="status"></p>' +
+      '<div class="rot-cab"><h2 class="titulo-sec" style="margin:0">Minha rotina</h2><button type="button" class="personalizar" id="btn-pers">' + svgi('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path>') + "Personalizar</button></div>" +
+      (escolhidas.length ? '<div class="fav-grade">' + escolhidas.map(cartaoFuncao).join("") + "</div>" : '<p class="suave pequeno" style="margin-top:10px">Você ainda não escolheu favoritos. Toque em Personalizar ou veja todas as funcionalidades.</p>') +
+      '<a class="todas" href="#/body/todas">Todas as funcionalidades ' + SETA + "</a>" +
+      '<p class="bordao">Observar já é cuidar.</p></main>' + abas("body") +
+      '<div class="folha" id="folha-pers" hidden><div class="folha-caixa"><h2 class="titulo-sec" style="margin:0">Minha rotina</h2><p class="suave pequeno" style="margin-top:6px">Escolha o que fica à mão. O resto continua disponível em "Todas as funcionalidades", e nada do que você registrou se perde.</p>' +
+      '<div class="pers-lista">' + FUNCOES.map(function (f) { return '<button type="button" class="pers-item" data-f="' + f[0] + '" aria-pressed="' + (favs.indexOf(f[0]) >= 0) + '"><span class="pers-ic">' + svgi(f[3]) + '</span><span class="pers-t">' + esc(f[1]) + '</span><span class="pers-chk"></span></button>'; }).join("") + "</div>" +
+      '<button type="button" class="btn" id="pers-ok">Pronto</button><p id="pers-msg" class="humor-ok" role="status"></p></div></div>';
+
+    app.querySelectorAll(".escala button").forEach(function (b) {
+      b.addEventListener("click", async function () {
+        var ok = document.getElementById("humor-ok");
+        var r = await sb.from("corpo_registros").upsert({ perfil_id: user.id, data: hojeISO(), dia_nivel: Number(b.dataset.n), atualizado_em: new Date().toISOString() }, { onConflict: "perfil_id,data" });
+        if (r.error) { ok.textContent = "Não consegui guardar agora. Tente de novo."; return; }
+        app.querySelectorAll(".escala button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        ok.textContent = "Guardado.";
+      });
+    });
+    var folha = document.getElementById("folha-pers");
+    document.getElementById("btn-pers").addEventListener("click", function () { folha.hidden = false; });
+    app.querySelectorAll(".pers-item").forEach(function (b) {
+      b.addEventListener("click", function () { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); });
+    });
+    async function fecharPers() {
+      var novos = Array.prototype.map.call(app.querySelectorAll('.pers-item[aria-pressed="true"]'), function (x) { return x.dataset.f; });
+      var r = await sb.from("perfis").update({ body_favoritos: novos }).eq("id", user.id);
+      if (r.error) { document.getElementById("pers-msg").textContent = "Não consegui guardar agora. Tente de novo."; return; }
+      telaBody(user);
+    }
+    document.getElementById("pers-ok").addEventListener("click", fecharPers);
+    folha.addEventListener("click", function (e) { if (e.target === folha) folha.hidden = true; });
+    window.scrollTo(0, 0);
+  }
+
+  async function telaTodas(user) {
+    app.innerHTML = '<main class="tela">' + cabecalhoMarca() + voltarBody() +
+      '<div class="rotulo" style="margin-top:14px">Life Body</div><h1 class="titulo-pg">Todas as funcionalidades</h1>' +
+      '<div class="lista-body">' + FUNCOES.map(function (f) { return linkBody(f[0], f[3], f[1], f[2]); }).join("") + "</div></main>" + abas("body");
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Life Body: Hábitos de saúde ---------- */
+  var HABITOS = ["Bebi água", "Me movimentei", "Tomei um pouco de sol", "Dormi no meu horário", "Fiz uma pausa", "Comi com atenção"];
+  async function telaHabitos(user) {
+    telaCarregando();
+    var hoje = hojeISO();
+    var rr = await sb.from("corpo_habitos").select("habito").eq("perfil_id", user.id).eq("data", hoje);
+    var marcados = {}; (rr.data || []).forEach(function (x) { marcados[x.habito] = true; });
+    app.innerHTML = '<main class="tela">' + cabecalhoMarca() + voltarBody() +
+      '<div class="rotulo" style="margin-top:14px">Life Body</div><h1 class="titulo-pg">Hábitos de saúde</h1>' +
+      '<p class="suave" style="margin-top:8px;font-size:14.5px">O que você fez por você hoje. Toque para marcar, sem meta e sem cobrança.</p>' +
+      '<div class="hab-lista">' + HABITOS.map(function (h) { return '<button type="button" class="hab" data-h="' + esc(h) + '" aria-pressed="' + (!!marcados[h]) + '"><span class="hab-chk"></span>' + esc(h) + "</button>"; }).join("") + "</div>" +
+      '<p id="hab-msg" class="humor-ok" role="status"></p></main>' + abas("body");
+    app.querySelectorAll(".hab").forEach(function (b) {
+      b.addEventListener("click", async function () {
+        var ligar = b.getAttribute("aria-pressed") !== "true";
+        var r = ligar
+          ? await sb.from("corpo_habitos").insert({ perfil_id: user.id, data: hojeISO(), habito: b.dataset.h })
+          : await sb.from("corpo_habitos").delete().eq("perfil_id", user.id).eq("data", hojeISO()).eq("habito", b.dataset.h);
+        var m = document.getElementById("hab-msg");
+        if (r.error) { m.textContent = "Não consegui guardar agora. Tente de novo."; return; }
+        b.setAttribute("aria-pressed", ligar ? "true" : "false");
+        m.textContent = "Guardado.";
+      });
+    });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Life Body: Minhas anotações ---------- */
+  async function telaAnotacoes(user) {
+    telaCarregando();
+    var hoje = hojeISO();
+    var rr = await sb.from("corpo_registros").select("data,observacao").eq("perfil_id", user.id).not("observacao", "is", null).order("data", { ascending: false }).limit(30);
+    var regs = rr.data || [];
+    var deHoje = regs.filter(function (r) { return r.data === hoje; })[0];
+    var antigas = regs.filter(function (r) { return r.data !== hoje; });
+    app.innerHTML = '<main class="tela">' + cabecalhoMarca() + voltarBody() +
+      '<div class="rotulo" style="margin-top:14px">Life Body</div><h1 class="titulo-pg">Minhas anotações</h1>' +
+      '<p class="suave" style="margin-top:8px;font-size:14.5px">Percepções e perguntas para levar à consulta. Só você vê.</p>' +
+      '<div class="card"><div class="rotulo">Hoje</div><textarea id="obs" class="campo-obs" rows="4" placeholder="Como você se sentiu, o que percebeu de diferente...">' + esc(deHoje ? deHoje.observacao : "") + '</textarea><button type="button" class="btn" id="obs-ok">Guardar anotação</button><p id="obs-msg" class="humor-ok" role="status"></p></div>' +
+      antigas.map(function (r) { return '<div class="hist-item"><div class="hist-d">' + esc(datasLonga(r.data)) + '</div><div class="hist-o">' + esc(r.observacao) + "</div></div>"; }).join("") + "</main>" + abas("body");
+    document.getElementById("obs-ok").addEventListener("click", async function () {
+      var m = document.getElementById("obs-msg");
+      var r = await sb.from("corpo_registros").upsert({ perfil_id: user.id, data: hojeISO(), observacao: document.getElementById("obs").value.trim() || null, atualizado_em: new Date().toISOString() }, { onConflict: "perfil_id,data" });
+      if (r.error) { m.textContent = "Não consegui guardar agora. Tente de novo."; return; }
+      m.textContent = "Guardado.";
+    });
+    window.scrollTo(0, 0);
+  }
+
   /* ---------- Life Body: Meu ciclo ---------- */
-  async function telaCiclo(user) {
+  async function calendarioCiclo(user, ciclo, mesRef) {
+    var hoje = hojeISO();
+    var ref = mesRef || hoje.slice(0, 7);
+    var ano = Number(ref.slice(0, 4)), mes = Number(ref.slice(5, 7));
+    var ultimoDia = new Date(ano, mes, 0).getDate();
+    var p2 = function (n) { return (n < 10 ? "0" : "") + n; };
+    var ini = ano + "-" + p2(mes) + "-01", fim = ano + "-" + p2(mes) + "-" + p2(ultimoDia);
+    var rr = await sb.from("corpo_registros").select("data,menstruacao,dia_nivel").eq("perfil_id", user.id).gte("data", ini).lte("data", fim);
+    var por = {}; (rr.data || []).forEach(function (x) { por[x.data] = x; });
+    var anterior = mes === 1 ? (ano - 1) + "-12" : ano + "-" + p2(mes - 1);
+    var proximo = mes === 12 ? (ano + 1) + "-01" : ano + "-" + p2(mes + 1);
+    var nomeMes = new Date(ano, mes - 1, 1).toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+    var primeiroSem = new Date(ano, mes - 1, 1).getDay();
+    var cel = "";
+    for (var i = 0; i < primeiroSem; i++) cel += '<span class="cal-v"></span>';
+    for (var d = 1; d <= ultimoDia; d++) {
+      var iso = ano + "-" + p2(mes) + "-" + p2(d);
+      var r = por[iso], cls = "cal-d";
+      if (r && (r.menstruacao === "comecou" || r.menstruacao === "continua" || r.menstruacao === "terminou")) cls += " cal-mens";
+      else if (r && (r.menstruacao === "escape" || r.menstruacao === "outro_sangramento")) cls += " cal-esc";
+      else if (ciclo && ciclo.prevDe && iso >= ciclo.prevDe && iso <= ciclo.prevAte) cls += " cal-prev";
+      if (iso === hoje) cls += " cal-hoje";
+      cel += '<span class="' + cls + '">' + d + (r && (r.dia_nivel || r.menstruacao) && cls.indexOf("cal-mens") < 0 ? '<i class="cal-pt"></i>' : "") + "</span>";
+    }
+    return '<div class="cal-cab"><button type="button" class="cal-nav" data-mes="' + anterior + '" aria-label="Mês anterior">‹</button><span class="cal-mes">' + esc(nomeMes) + '</span><button type="button" class="cal-nav" data-mes="' + proximo + '" aria-label="Próximo mês">›</button></div>' +
+      '<div class="cal-sem"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>' +
+      '<div class="cal-grade">' + cel + "</div>" +
+      '<div class="cal-leg"><span><i class="lg lg-mens"></i>Menstruação</span><span><i class="lg lg-prev"></i>Previsto</span><span><i class="lg lg-pt"></i>Dia registrado</span></div>';
+  }
+
+  async function telaCiclo(user, mesRef) {
     telaCarregando();
     var hoje = hojeISO();
     var rci = await sb.from("corpo_registros").select("data").eq("perfil_id", user.id).eq("menstruacao", "comecou").order("data", { ascending: true }).limit(60);
@@ -594,8 +729,12 @@
     app.innerHTML = '<main class="tela">' + cabecalhoMarca() + voltarBody() +
       '<div class="rotulo" style="margin-top:14px">Life Body</div><h1 class="titulo-pg">Meu ciclo</h1>' +
       '<div class="card">' + corpo + "</div>" +
+      '<div class="card" id="cal-card">' + await calendarioCiclo(user, ciclo, mesRef) + "</div>" +
       '<div class="card"><label class="rotulo" for="ini-data">Registrar um início em outra data</label><div class="ciclo-linha"><input type="date" id="ini-data" max="' + hoje + '"><button type="button" class="chip" id="ini-ok">Guardar</button></div><p id="ini-msg" class="humor-ok" role="status"></p></div>' +
       '<p class="nota-areia">A previsão é uma estimativa. Não é método contraceptivo nem diagnóstico.</p></main>' + abas("body");
+    app.querySelectorAll(".cal-nav").forEach(function (b) {
+      b.addEventListener("click", function () { telaCiclo(user, b.dataset.mes); });
+    });
     document.getElementById("ini-ok").addEventListener("click", async function () {
       var v = document.getElementById("ini-data").value; var m = document.getElementById("ini-msg");
       if (!v || v > hoje) { m.textContent = "Escolha uma data até hoje."; return; }
@@ -628,7 +767,7 @@
         (r.observacao ? '<div class="hist-o">' + esc(r.observacao) + "</div>" : "") + "</div>";
     }).join("");
     app.innerHTML = '<main class="tela">' + cabecalhoMarca() + voltarBody() +
-      '<div class="rotulo" style="margin-top:14px">Life Body</div><h1 class="titulo-pg">Meus registros</h1>' +
+      '<div class="rotulo" style="margin-top:14px">Life Body</div><h1 class="titulo-pg">Meu histórico</h1>' +
       '<p class="suave" style="margin-top:8px;font-size:14.5px">Os dias que você observou. Só você vê.</p>' +
       (itens || '<div class="card"><p class="suave">Quando você guardar o seu primeiro dia, ele aparece aqui.</p></div>') + "</main>" + abas("body");
     window.scrollTo(0, 0);
@@ -969,6 +1108,10 @@
     if (r === "escolher") return telaEscolherFlow(usuario);
     if (r === "ritual") return telaRitual(usuario);
     if (r === "flow") return telaFlow(usuario);
+    if (r === "body/sintomas") return telaSintomas(usuario);
+    if (r === "body/todas") return telaTodas(usuario);
+    if (r === "body/habitos") return telaHabitos(usuario);
+    if (r === "body/anotacoes") return telaAnotacoes(usuario);
     if (r === "body/ciclo") return telaCiclo(usuario);
     if (r === "body/medicamentos") return telaMedicamentos(usuario);
     if (r === "body/historico") return telaHistorico(usuario);
