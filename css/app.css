@@ -103,7 +103,7 @@ input:focus { outline: 2px solid var(--lavanda); outline-offset: 1px; }
 .abas a[aria-current="page"] { color: var(--floresta); font-weight: 600; }
 
 .carregando { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 100dvh; color: var(--texto-2); font-family: var(--serif); font-size: 22px; }
-.carregando img { width: 170px; height: auto; }
+.carregando img { width: 190px; height: auto; }
 .sair { background: none; border: 0; color: var(--texto-2); font-size: 13px; text-decoration: underline; margin-top: 26px; width: 100%; }
 
 /* escolha do Flow */
@@ -135,7 +135,7 @@ input:focus { outline: 2px solid var(--lavanda); outline-offset: 1px; }
 
 /* v6: topo, Ritual em destaque, semana, cores Myndra */
 .topo { display: flex; justify-content: space-between; align-items: center; }
-.topo .logo-img { width: 150px; height: auto; display: block; }
+.topo .logo-img { width: 170px; height: auto; display: block; }
 .topo .lema { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--dourado); margin: 2px 0 0 28px; }
 .avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--floresta); color: #fff; display: grid; place-items: center; font-size: 16px; font-weight: 600; text-decoration: none; border: 2px solid var(--lavanda-suave); box-shadow: 0 0 0 1px var(--lavanda); }
 .data-hoje { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-2); margin-top: 22px; }
@@ -228,3 +228,6 @@ input:focus { outline: 2px solid var(--lavanda); outline-offset: 1px; }
 .avatar-l { font-size: 11px; color: var(--lavanda-escura); letter-spacing: .04em; }
 .atalho-perfil, .link-lav { color: var(--lavanda-escura); }
 .atalho-perfil { display: block; text-align: center; margin-top: 20px; font-size: 14px; }
+
+/* v10: lavanda como assinatura no fim das abas */
+.bordao::before { content: ""; display: block; width: 64px; height: 64px; margin: 0 auto 10px; background: url(../icons/lavanda.png) no-repeat center / contain; opacity: .55; }
