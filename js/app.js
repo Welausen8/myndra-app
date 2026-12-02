@@ -437,13 +437,17 @@
     var d = new Date(new Date(iso + "T12:00:00").getTime() + n * 86400000);
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
-  function cicloResumo(inicios, hoje) {
+  function cicloResumo(inicios, hoje, naoVeio, habitual) {
     // inicios: datas ISO ordenadas; ignora inícios a menos de 10 dias do anterior
+    // naoVeio: dias marcados como "não veio"; o ciclo que os contém não entra na média
     var ini = [];
     inicios.forEach(function (d) { if (!ini.length || diasEntre(ini[ini.length - 1], d) >= 10) ini.push(d); });
-    var duracoes = [];
-    for (var i = 1; i < ini.length; i++) duracoes.push(diasEntre(ini[i - 1], ini[i]));
-    var out = { inicios: ini, duracoes: duracoes, ultimo: ini.length ? ini[ini.length - 1] : null };
+    var duracoes = [], puladas = 0;
+    for (var i = 1; i < ini.length; i++) {
+      var pulou = (naoVeio || []).some(function (n) { return n > ini[i - 1] && n < ini[i]; });
+      if (pulou) puladas++; else duracoes.push(diasEntre(ini[i - 1], ini[i]));
+    }
+    var out = { inicios: ini, duracoes: duracoes, puladas: puladas, ultimo: ini.length ? ini[ini.length - 1] : null };
     if (out.ultimo) out.dia = diasEntre(out.ultimo, hoje) + 1;
     if (duracoes.length >= 2) {
       var rec = duracoes.slice(-6);
@@ -451,6 +455,10 @@
       out.media = media; out.min = Math.min.apply(null, rec); out.max = Math.max.apply(null, rec);
       out.prevDe = somaDias(out.ultimo, out.min); out.prevAte = somaDias(out.ultimo, out.max);
       out.prevMedia = somaDias(out.ultimo, media);
+    } else if (out.ultimo && habitual && habitual.ciclo) {
+      out.habitual = true;
+      out.prevDe = somaDias(out.ultimo, habitual.ciclo - 2); out.prevAte = somaDias(out.ultimo, habitual.ciclo + 2);
+      out.prevMedia = somaDias(out.ultimo, habitual.ciclo);
     }
     return out;
   }
@@ -689,6 +697,44 @@
   }
 
   /* ---------- Life Body: Meu ciclo ---------- */
+  var ESTADOS_DIA = ["comecou", "continua", "nao_menstruei"];
+  var CLASSE_DIA = { comecou: "cal-roxo", continua: "cal-verde", nao_menstruei: "cal-amarelo" };
+
+  async function dadosCiclo(user) {
+    var hoje = hojeISO();
+    var rp = await sb.from("perfis").select("ciclo_duracao,menstruacao_duracao,lutea_duracao").eq("id", user.id).maybeSingle();
+    var habitual = { ciclo: rp.data && rp.data.ciclo_duracao ? Number(rp.data.ciclo_duracao) : null, mens: rp.data && rp.data.menstruacao_duracao ? Number(rp.data.menstruacao_duracao) : null, lutea: rp.data && rp.data.lutea_duracao ? Number(rp.data.lutea_duracao) : 14 };
+    var rci = await sb.from("corpo_registros").select("data,menstruacao").eq("perfil_id", user.id).in("menstruacao", ["comecou", "nao_menstruei"]).order("data", { ascending: true }).limit(120);
+    var linhas = rci.data || [];
+    var inicios = linhas.filter(function (x) { return x.menstruacao === "comecou"; }).map(function (x) { return x.data; });
+    var naoVeio = linhas.filter(function (x) { return x.menstruacao === "nao_menstruei"; }).map(function (x) { return x.data; });
+    return { habitual: habitual, ciclo: cicloResumo(inicios, hoje, naoVeio, habitual) };
+  }
+
+  function resumoCicloHtml(d) {
+    var ciclo = d.ciclo, hoje = hojeISO();
+    if (!ciclo.ultimo) {
+      return '<p class="suave" style="font-size:14.5px;margin-top:8px">Toque no dia em que sua última menstruação começou, no calendário abaixo. Com isso, o seu ciclo passa a aparecer aqui.</p>';
+    }
+    var h = '<div class="ciclo-grade"><div><span class="ciclo-n">' + ciclo.dia + '</span><span class="ciclo-l">dia do ciclo</span></div>' +
+      '<div><span class="ciclo-n">' + (ciclo.media ? ciclo.media : (d.habitual.ciclo || "–")) + '</span><span class="ciclo-l">' + (ciclo.media ? "dias, em média" : "dias, habitual") + "</span></div></div>" +
+      '<p class="lin-c"><strong>Último início</strong> ' + datasLonga(ciclo.ultimo) + "</p>";
+    if (ciclo.prevDe) {
+      h += '<p class="lin-c"><strong>Previsto</strong> entre ' + fmtCurta(ciclo.prevDe) + " e " + fmtCurta(ciclo.prevAte) + "</p>";
+      if (hoje > ciclo.prevAte) h += '<p class="suave pequeno" style="margin-top:6px">Essa data já passou. Se não veio, toque no dia no calendário até ficar amarelo. Se desceu, marque o dia em roxo.</p>';
+      else if (ciclo.habitual) h += '<p class="suave pequeno" style="margin-top:6px">Previsão a partir do seu ciclo habitual. Ela se ajusta quando você registrar mais ciclos.</p>';
+      else if (ciclo.max - ciclo.min >= 7) h += '<p class="suave pequeno" style="margin-top:6px">Seus ciclos têm variado, o que é comum nessa fase. A previsão é só uma estimativa.</p>';
+    } else {
+      h += '<p class="suave pequeno" style="margin-top:8px">Informe seu ciclo habitual abaixo, ou registre mais um início, para o app mostrar uma previsão.</p>';
+    }
+    if (ciclo.prevMedia && hoje <= ciclo.prevAte) {
+      var ov = somaDias(ciclo.prevMedia, -d.habitual.lutea);
+      h += '<p class="lin-c"><strong>Janela fértil estimada</strong> ' + fmtCurta(somaDias(ov, -5)) + " a " + fmtCurta(somaDias(ov, 1)) + '</p><p class="suave pequeno" style="margin-top:4px">Na perimenopausa a ovulação varia e pode nem acontecer. Use como referência, não como garantia.</p>';
+    }
+    if (ciclo.duracoes.length) h += '<p class="suave pequeno" style="margin-top:8px">Últimos ciclos: ' + ciclo.duracoes.slice(-4).reverse().join(", ") + " dias" + (ciclo.puladas ? " (" + ciclo.puladas + " sem menstruação, fora da média)" : "") + "</p>";
+    return h;
+  }
+
   async function calendarioCiclo(user, ciclo, mesRef) {
     var hoje = hojeISO();
     var ref = mesRef || hoje.slice(0, 7);
@@ -707,51 +753,77 @@
     for (var d = 1; d <= ultimoDia; d++) {
       var iso = ano + "-" + p2(mes) + "-" + p2(d);
       var r = por[iso], cls = "cal-d";
-      if (r && (r.menstruacao === "comecou" || r.menstruacao === "continua" || r.menstruacao === "terminou")) cls += " cal-mens";
+      if (r && CLASSE_DIA[r.menstruacao]) cls += " " + CLASSE_DIA[r.menstruacao];
       else if (r && (r.menstruacao === "escape" || r.menstruacao === "outro_sangramento")) cls += " cal-esc";
       else if (ciclo && ciclo.prevDe && iso >= ciclo.prevDe && iso <= ciclo.prevAte) cls += " cal-prev";
       if (iso === hoje) cls += " cal-hoje";
-      cel += '<span class="' + cls + '">' + d + (r && (r.dia_nivel || r.menstruacao) && cls.indexOf("cal-mens") < 0 ? '<i class="cal-pt"></i>' : "") + "</span>";
+      var marcavel = iso <= hoje;
+      cel += '<' + (marcavel ? 'button type="button"' : "span") + ' class="' + cls + '"' + (marcavel ? ' data-d="' + iso + '" aria-label="Dia ' + d + '"' : "") + ">" + d + (r && r.dia_nivel && !CLASSE_DIA[r.menstruacao] ? '<i class="cal-pt"></i>' : "") + "</" + (marcavel ? "button" : "span") + ">";
     }
     return '<div class="cal-cab"><button type="button" class="cal-nav" data-mes="' + anterior + '" aria-label="Mês anterior">‹</button><span class="cal-mes">' + esc(nomeMes) + '</span><button type="button" class="cal-nav" data-mes="' + proximo + '" aria-label="Próximo mês">›</button></div>' +
       '<div class="cal-sem"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>' +
       '<div class="cal-grade">' + cel + "</div>" +
-      '<div class="cal-leg"><span><i class="lg lg-mens"></i>Menstruação</span><span><i class="lg lg-prev"></i>Previsto</span><span><i class="lg lg-pt"></i>Dia registrado</span></div>';
+      '<p class="suave pequeno" style="margin-top:12px">Toque no dia até chegar na cor do que aconteceu. Mais um toque limpa o dia.</p>' +
+      '<div class="cal-leg"><span><i class="lg lg-roxo"></i>Desceu</span><span><i class="lg lg-verde"></i>Continuou</span><span><i class="lg lg-amarelo"></i>Não veio</span><span><i class="lg lg-prev"></i>Previsto</span></div>';
   }
 
   async function telaCiclo(user, mesRef) {
     telaCarregando();
-    var hoje = hojeISO();
-    var rci = await sb.from("corpo_registros").select("data").eq("perfil_id", user.id).eq("menstruacao", "comecou").order("data", { ascending: true }).limit(60);
-    var ciclo = cicloResumo((rci.data || []).map(function (x) { return x.data; }), hoje);
-    var corpo;
-    if (!ciclo.ultimo) {
-      corpo = '<p class="suave" style="font-size:14.5px;margin-top:8px">Quando você marcar "Minha menstruação começou" no registro do dia, o seu ciclo passa a aparecer aqui. Se quiser, registre também o início da última menstruação.</p>';
-    } else {
-      corpo = '<div class="ciclo-grade"><div><span class="ciclo-n">' + ciclo.dia + '</span><span class="ciclo-l">dia do ciclo</span></div>' +
-        '<div><span class="ciclo-n">' + (ciclo.media ? ciclo.media : "–") + '</span><span class="ciclo-l">dias, em média</span></div></div>' +
-        '<p class="lin-c"><strong>Último início</strong> ' + datasLonga(ciclo.ultimo) + "</p>" +
-        (ciclo.prevDe
-          ? '<p class="lin-c"><strong>Previsto</strong> entre ' + fmtCurta(ciclo.prevDe) + " e " + fmtCurta(ciclo.prevAte) + "</p>" +
-            (ciclo.max - ciclo.min >= 7 ? '<p class="suave pequeno" style="margin-top:6px">Seus ciclos têm variado bastante, e isso faz parte de várias fases. A previsão é só uma estimativa.</p>' : "")
-          : '<p class="suave pequeno" style="margin-top:8px">Com mais dois inícios registrados, o app mostra uma previsão.</p>') +
-        (ciclo.duracoes.length ? '<p class="suave pequeno" style="margin-top:8px">Últimos ciclos: ' + ciclo.duracoes.slice(-4).reverse().join(", ") + " dias</p>" : "");
-    }
+    var dados = await dadosCiclo(user);
+    var hab = dados.habitual;
     app.innerHTML = '<main class="tela">' + cabecalhoMarca() + voltarBody() +
       '<div class="rotulo" style="margin-top:14px">Life Body</div><h1 class="titulo-pg">Meu ciclo</h1>' +
-      '<div class="card">' + corpo + "</div>" +
-      '<div class="card" id="cal-card">' + await calendarioCiclo(user, ciclo, mesRef) + "</div>" +
-      '<div class="card"><label class="rotulo" for="ini-data">Registrar um início em outra data</label><div class="ciclo-linha"><input type="date" id="ini-data" max="' + hoje + '"><button type="button" class="chip" id="ini-ok">Guardar</button></div><p id="ini-msg" class="humor-ok" role="status"></p></div>' +
+      '<div class="card" id="resumo-card"></div>' +
+      '<div class="card" id="cal-card"></div>' +
+      '<div class="card"><div class="rotulo">Seu ciclo habitual</div><p class="suave pequeno" style="margin:0 0 10px">Informe uma vez. Serve de ponto de partida para a previsão, até você registrar seus próprios ciclos.</p>' +
+      '<div class="hab-campos"><label>Seu ciclo costuma durar<span class="hab-un"><input type="number" inputmode="numeric" id="hab-ciclo" min="15" max="90" placeholder="28" value="' + (hab.ciclo || "") + '"> dias</span></label>' +
+      '<label>A menstruação costuma durar<span class="hab-un"><input type="number" inputmode="numeric" id="hab-mens" min="1" max="15" placeholder="5" value="' + (hab.mens || "") + '"> dias</span></label>' +
+      '<label>Fase lútea (da ovulação à menstruação)<span class="hab-un"><input type="number" inputmode="numeric" id="hab-lut" min="8" max="20" placeholder="14" value="' + (hab.lutea || 14) + '"> dias</span></label></div>' +
+      '<button type="button" class="chip" id="hab-ok">Guardar</button><p id="hab-msg" class="humor-ok" role="status"></p></div>' +
+      '<div class="card"><label class="rotulo" for="ini-data">Registrar um início em outra data</label><div class="ciclo-linha"><input type="date" id="ini-data" max="' + hojeISO() + '"><button type="button" class="chip" id="ini-ok">Guardar</button></div><p id="ini-msg" class="humor-ok" role="status"></p></div>' +
       '<p class="nota-areia">A previsão é uma estimativa. Não é método contraceptivo nem diagnóstico.</p></main>' + abas("body");
-    app.querySelectorAll(".cal-nav").forEach(function (b) {
-      b.addEventListener("click", function () { telaCiclo(user, b.dataset.mes); });
+
+    var mesAtual = mesRef || hojeISO().slice(0, 7);
+    async function montar() {
+      var d = await dadosCiclo(user);
+      document.getElementById("resumo-card").innerHTML = resumoCicloHtml(d);
+      document.getElementById("cal-card").innerHTML = await calendarioCiclo(user, d.ciclo, mesAtual);
+      app.querySelectorAll(".cal-nav").forEach(function (b) {
+        b.addEventListener("click", function () { mesAtual = b.dataset.mes; montar(); });
+      });
+      app.querySelectorAll(".cal-d[data-d]").forEach(function (b) {
+        b.addEventListener("click", async function () {
+          var iso = b.dataset.d;
+          var atual = ESTADOS_DIA.filter(function (e) { return b.classList.contains(CLASSE_DIA[e]); })[0];
+          var prox = !atual ? ESTADOS_DIA[0] : (ESTADOS_DIA.indexOf(atual) + 1 < ESTADOS_DIA.length ? ESTADOS_DIA[ESTADOS_DIA.indexOf(atual) + 1] : null);
+          ESTADOS_DIA.forEach(function (e) { b.classList.remove(CLASSE_DIA[e]); });
+          b.classList.remove("cal-prev", "cal-esc");
+          if (prox) b.classList.add(CLASSE_DIA[prox]);
+          var r = await sb.from("corpo_registros").upsert({ perfil_id: user.id, data: iso, menstruacao: prox, atualizado_em: new Date().toISOString() }, { onConflict: "perfil_id,data" });
+          if (r.error) { b.classList.remove(CLASSE_DIA[prox] || "x"); document.getElementById("ini-msg").textContent = "Não consegui guardar agora. Tente de novo."; return; }
+          var d2 = await dadosCiclo(user);
+          document.getElementById("resumo-card").innerHTML = resumoCicloHtml(d2);
+        });
+      });
+    }
+    await montar();
+
+    document.getElementById("hab-ok").addEventListener("click", async function () {
+      var m = document.getElementById("hab-msg");
+      var c = parseInt(document.getElementById("hab-ciclo").value, 10), n = parseInt(document.getElementById("hab-mens").value, 10), l = parseInt(document.getElementById("hab-lut").value, 10);
+      if ((c && (c < 15 || c > 90)) || (n && (n < 1 || n > 15)) || (l && (l < 8 || l > 20))) { m.textContent = "Confira os números: ciclo entre 15 e 90 dias, menstruação entre 1 e 15, fase lútea entre 8 e 20."; return; }
+      var r = await sb.from("perfis").update({ ciclo_duracao: c || null, menstruacao_duracao: n || null, lutea_duracao: l || null }).eq("id", user.id);
+      if (r.error) { m.textContent = "Não consegui guardar agora. Tente de novo."; return; }
+      m.textContent = "Guardado.";
+      montar();
     });
     document.getElementById("ini-ok").addEventListener("click", async function () {
       var v = document.getElementById("ini-data").value; var m = document.getElementById("ini-msg");
-      if (!v || v > hoje) { m.textContent = "Escolha uma data até hoje."; return; }
+      if (!v || v > hojeISO()) { m.textContent = "Escolha uma data até hoje."; return; }
       var r = await sb.from("corpo_registros").upsert({ perfil_id: user.id, data: v, menstruacao: "comecou", atualizado_em: new Date().toISOString() }, { onConflict: "perfil_id,data" });
       if (r.error) { m.textContent = "Não consegui guardar agora. Tente de novo."; return; }
-      telaCiclo(user);
+      m.textContent = "Guardado.";
+      montar();
     });
     window.scrollTo(0, 0);
   }

@@ -340,3 +340,16 @@ input[type="date"].campo-lin, .ciclo-linha input[type="date"] { min-height: 46px
 .pers-chk { display: grid; place-items: center; color: #fff; }
 .pers-item[aria-pressed="true"] .pers-chk { border: 0; background: var(--salvia-borda); }
 .pers-item[aria-pressed="true"] .pers-chk::after { content: "✓"; font-size: 13px; line-height: 1; }
+
+/* ciclo v16: toque alterna a cor */
+button.cal-d { border: 0; background: none; font: inherit; font-size: 14px; color: var(--texto); cursor: pointer; padding: 0; }
+.cal-roxo { background: var(--lavanda-escura) !important; color: #fff !important; font-weight: 600; }
+.cal-verde { background: var(--salvia-borda) !important; color: #fff !important; font-weight: 600; }
+.cal-amarelo { background: #E8C766 !important; color: var(--floresta) !important; font-weight: 600; }
+.lg-roxo { background: var(--lavanda-escura); }
+.lg-verde { background: var(--salvia-borda); }
+.lg-amarelo { background: #E8C766; }
+.hab-campos { display: grid; gap: 12px; margin-bottom: 12px; }
+.hab-campos label { display: grid; gap: 6px; font-size: 14px; color: var(--texto); }
+.hab-un { display: flex; align-items: center; gap: 8px; color: var(--texto-2); }
+.hab-un input { width: 84px; padding: 10px 12px; font: inherit; font-size: 16px; border: 1.5px solid #E2DCCB; border-radius: 12px; background: #fff; }
