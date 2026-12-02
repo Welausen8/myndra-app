@@ -96,7 +96,7 @@
     } catch (e) {}
     app.innerHTML =
       '<main class="centro">' +
-      cabecalhoMarca() +
+      marcaCentral() +
       '<h1 style="font-size:30px;margin-top:34px;text-align:center">Todas estamos em movimento, cada uma na sua semana.</h1>' +
       '<p id="intro" class="suave" style="text-align:center;margin-top:12px">' +
       (senha ? "Entre com o seu e-mail e a sua senha." : "Digite seu e-mail e enviamos um código para você entrar. Sem senha.") + "</p>" +
