@@ -45,6 +45,9 @@
     app.innerHTML = '<div class="carregando"><img src="icons/logo-myndra.png" alt="Myndra" width="170"><span>Rotina com Alma</span></div>';
   }
 
+  function marcaCentral() {
+    return '<div class="marca"><img class="logo-img" src="icons/logo-myndra.png" alt="Myndra" width="190"><div class="lema">Rotina com Alma</div></div>';
+  }
   var inicialNome = "";
   function cabecalhoMarca() {
     return '<div class="topo"><div><img class="logo-img" src="icons/logo-myndra.png" alt="Myndra" width="150"><div class="lema">Rotina com Alma</div></div>' +
@@ -714,7 +717,7 @@
   /* ---------- Boas-vindas: primeiro nome ---------- */
   function telaNome(user) {
     app.innerHTML =
-      '<main class="centro">' + cabecalhoMarca() +
+      '<main class="centro">' + marcaCentral() +
       '<h1 style="font-size:30px;margin-top:34px;text-align:center">Que bom ter você aqui.</h1>' +
       '<p class="suave" style="text-align:center;margin-top:12px">Como você gosta de ser chamada?</p>' +
       '<form id="f-nome" novalidate>' +
