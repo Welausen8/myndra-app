@@ -353,3 +353,9 @@ button.cal-d { border: 0; background: none; font: inherit; font-size: 14px; colo
 .hab-campos label { display: grid; gap: 6px; font-size: 14px; color: var(--texto); }
 .hab-un { display: flex; align-items: center; gap: 8px; color: var(--texto-2); }
 .hab-un input { width: 84px; padding: 10px 12px; font: inherit; font-size: 16px; border: 1.5px solid #E2DCCB; border-radius: 12px; background: #fff; }
+
+.cal-prevm { border: 2px dashed #B89B5E !important; background: #F3E6C4 !important; font-weight: 600; }
+.lg-prevm { border: 2px dashed #B89B5E; background: #F3E6C4; }
+button.cal-prev { border: 1.5px dashed #B89B5E; background: #FBF6EA; }
+button.cal-esc { border: 1.5px solid var(--salvia-borda); }
+button.cal-d { transition: background .12s; }
