@@ -458,7 +458,7 @@
   function linkBody(rota, icone, titulo, sub) {
     return '<a class="item-body" href="#/body/' + rota + '"><span class="ib-ic">' + svgi(icone) + '</span><span class="ib-tx"><span class="ib-t">' + esc(titulo) + '</span><span class="ib-s">' + esc(sub) + '</span></span><span class="ib-seta">' + SETA + "</span></a>";
   }
-  function voltarBody() { return '<a class="voltar" href="#/body">← Life Body</a>'; }
+  function voltarBody() { return '<a class="voltar" href="#/body">' + svgi('<path d="m15 18-6-6 6-6"></path>') + "Voltar ao Life Body</a>"; }
   function datasLonga(iso) {
     var p = iso.split("-"); var m = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
     return Number(p[2]) + " de " + m[Number(p[1]) - 1] + " de " + p[0];
@@ -568,6 +568,10 @@
     return '<a class="fav-card" href="#/body/' + f[0] + '"><span class="fav-ic">' + svgi(f[3]) + '</span><span class="fav-t">' + esc(f[1]) + '</span><span class="fav-s">' + esc(f[2]) + "</span></a>";
   }
 
+  function gradeFavoritos(lista) {
+    return lista.length ? '<div class="fav-grade">' + lista.map(cartaoFuncao).join("") + "</div>" : '<p class="suave pequeno" style="margin-top:10px">Você ainda não escolheu favoritos. Toque em Personalizar ou veja todas as funcionalidades.</p>';
+  }
+
   async function telaBody(user) {
     telaCarregando();
     var hoje = hojeISO();
@@ -580,19 +584,19 @@
 
     app.innerHTML =
       '<main class="tela">' + cabecalhoMarca() +
-      '<div class="rotulo" style="margin-top:22px">Life Body · ' + esc(dataTxt) + "</div>" +
-      '<h1 class="titulo-pg">Seu corpo, no seu ritmo.</h1>' +
-      '<p class="suave" style="margin-top:8px;font-size:14.5px">Observe seu corpo, suas emoções e sua energia.</p>' +
+      '<div class="rotulo hub-data">Life Body · ' + esc(dataTxt) + "</div>" +
+      '<h1 class="titulo-pg hub-titulo">Seu corpo, no seu ritmo.</h1>' +
+      '<p class="suave hub-sub">Observe seu corpo, suas emoções e sua energia.</p>' +
       '<p class="so-voce">' + svgi('<rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>') + "Seus registros são privados.</p>" +
       '<h2 class="titulo-sec">Como você está chegando hoje?</h2>' +
       '<div class="escala" role="group" aria-label="Como você está chegando hoje?">' +
       HUMORES.map(function (h) { return '<button type="button" data-n="' + h[0] + '" aria-pressed="' + (nivel === h[0]) + '">' + esc(h[2]) + "</button>"; }).join("") + "</div>" +
       '<p id="humor-ok" class="humor-ok" role="status"></p>' +
       '<div class="rot-cab"><h2 class="titulo-sec" style="margin:0">Minha rotina</h2><button type="button" class="personalizar" id="btn-pers">' + svgi('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path>') + "Personalizar</button></div>" +
-      (escolhidas.length ? '<div class="fav-grade">' + escolhidas.map(cartaoFuncao).join("") + "</div>" : '<p class="suave pequeno" style="margin-top:10px">Você ainda não escolheu favoritos. Toque em Personalizar ou veja todas as funcionalidades.</p>') +
+      '<div id="fav-area">' + gradeFavoritos(escolhidas) + "</div>" +
       '<a class="todas" href="#/body/todas">Todas as funcionalidades ' + SETA + "</a>" +
       '<p class="bordao">Observar já é cuidar.</p></main>' + abas("body") +
-      '<div class="folha" id="folha-pers" hidden><div class="folha-caixa"><h2 class="titulo-sec" style="margin:0">Minha rotina</h2><p class="suave pequeno" style="margin-top:6px">Escolha o que fica à mão. O resto continua disponível em "Todas as funcionalidades", e nada do que você registrou se perde.</p>' +
+      '<div class="folha" id="folha-pers" hidden><div class="folha-caixa"><h2 class="titulo-sec" style="margin:0">Minha rotina</h2><p class="suave pequeno" style="margin-top:6px">Toque para marcar o que você quer ter à mão. Cada item marcado aparece no painel. O resto continua em "Todas as funcionalidades", e nada do que você registrou se perde.</p><button type="button" class="link-lav pers-todas" id="pers-todas">Marcar ou desmarcar todas</button>' +
       '<div class="pers-lista">' + FUNCOES.map(function (f) { return '<button type="button" class="pers-item" data-f="' + f[0] + '" aria-pressed="' + (favs.indexOf(f[0]) >= 0) + '"><span class="pers-ic">' + svgi(f[3]) + '</span><span class="pers-t">' + esc(f[1]) + '</span><span class="pers-chk"></span></button>'; }).join("") + "</div>" +
       '<button type="button" class="btn" id="pers-ok">Pronto</button><p id="pers-msg" class="humor-ok" role="status"></p></div></div>';
 
@@ -612,10 +616,17 @@
     });
     async function fecharPers() {
       var novos = Array.prototype.map.call(app.querySelectorAll('.pers-item[aria-pressed="true"]'), function (x) { return x.dataset.f; });
+      document.getElementById("fav-area").innerHTML = gradeFavoritos(FUNCOES.filter(function (f) { return novos.indexOf(f[0]) >= 0; }));
+      folha.hidden = true;
       var r = await sb.from("perfis").update({ body_favoritos: novos }).eq("id", user.id);
-      if (r.error) { document.getElementById("pers-msg").textContent = "Não consegui guardar agora. Tente de novo."; return; }
-      telaBody(user);
+      var ok = document.getElementById("humor-ok");
+      if (r.error && ok) ok.textContent = "Não consegui guardar sua rotina agora. Ela volta ao padrão na próxima vez.";
     }
+    document.getElementById("pers-todas").addEventListener("click", function () {
+      var itens = app.querySelectorAll(".pers-item");
+      var todas = Array.prototype.every.call(itens, function (x) { return x.getAttribute("aria-pressed") === "true"; });
+      itens.forEach(function (x) { x.setAttribute("aria-pressed", todas ? "false" : "true"); });
+    });
     document.getElementById("pers-ok").addEventListener("click", fecharPers);
     folha.addEventListener("click", function (e) { if (e.target === folha) folha.hidden = true; });
     window.scrollTo(0, 0);
