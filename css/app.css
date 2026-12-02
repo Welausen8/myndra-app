@@ -359,3 +359,10 @@ button.cal-d { border: 0; background: none; font: inherit; font-size: 14px; colo
 button.cal-prev { border: 1.5px dashed #B89B5E; background: #FBF6EA; }
 button.cal-esc { border: 1.5px solid var(--salvia-borda); }
 button.cal-d { transition: background .12s; }
+
+/* previsto: um único estilo, mais visível */
+button.cal-prev, button.cal-prevm, .cal-prev, .cal-prevm { border: 2px dashed #A8832F !important; background: #F6E7B8 !important; color: #5B4410 !important; font-weight: 600; }
+.lg-prev, .lg-prevm { width: 14px; height: 14px; border: 2px dashed #A8832F; background: #F6E7B8; }
+/* previsto = roxo tracejado, sem preenchimento (o roxo cheio é "desceu") */
+button.cal-prev, button.cal-prevm, .cal-prev, .cal-prevm { border: 2px dashed #6A5BB5 !important; background: #fff !important; color: #6A5BB5 !important; font-weight: 600; }
+.lg-prev, .lg-prevm { width: 14px; height: 14px; border: 2px dashed #6A5BB5; background: #fff; }

@@ -776,8 +776,8 @@
     return '<div class="cal-cab"><button type="button" class="cal-nav" data-mes="' + anterior + '" aria-label="Mês anterior">‹</button><span class="cal-mes">' + esc(nomeMes) + '</span><button type="button" class="cal-nav" data-mes="' + proximo + '" aria-label="Próximo mês">›</button></div>' +
       '<div class="cal-sem"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>' +
       '<div class="cal-grade">' + cel + "</div>" +
-      '<p class="suave pequeno" style="margin-top:12px">Dias que já passaram: toque até chegar na cor do que aconteceu. Dias que ainda vão chegar: toque para marcar quando você acha que vai descer. Mais um toque limpa o dia.</p>' +
-      '<div class="cal-leg"><span><i class="lg lg-roxo"></i>Desceu</span><span><i class="lg lg-verde"></i>Continuou</span><span><i class="lg lg-amarelo"></i>Não veio</span><span><i class="lg lg-prev"></i>Previsto pelo app</span><span><i class="lg lg-prevm"></i>Previsto por mim</span></div>';
+      '<p class="suave pequeno" style="margin-top:12px">Dias que já passaram: toque até chegar na cor do que aconteceu. Dias que ainda vão chegar: o app sugere uma data, e você pode tocar em outro dia para marcar quando acha que vai descer. Mais um toque limpa o dia.</p>' +
+      '<div class="cal-leg"><span><i class="lg lg-roxo"></i>Desceu</span><span><i class="lg lg-verde"></i>Continuou</span><span><i class="lg lg-amarelo"></i>Não veio</span><span><i class="lg lg-prev"></i>Previsto</span></div>';
   }
 
   async function telaCiclo(user, mesRef) {
