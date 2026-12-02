@@ -221,3 +221,10 @@ input:focus { outline: 2px solid var(--lavanda); outline-offset: 1px; }
 .ciclo-retro label { font-size: 13px; color: var(--texto-2); }
 .ciclo-linha { display: flex; gap: 8px; margin-top: 6px; align-items: center; }
 .ciclo-linha input { flex: 1; border: 1.5px solid #E2DCCB; border-radius: 12px; padding: 9px 10px; font: inherit; font-size: 15px; }
+
+/* v9: avatar em todas as abas, tocavel */
+.avatar-wrap { display: grid; justify-items: center; gap: 3px; text-decoration: none; }
+.avatar-wrap .avatar { width: 44px; height: 44px; border: 2.5px solid var(--lavanda); box-shadow: 0 0 0 3px var(--lavanda-suave); }
+.avatar-l { font-size: 11px; color: var(--lavanda-escura); letter-spacing: .04em; }
+.atalho-perfil, .link-lav { color: var(--lavanda-escura); }
+.atalho-perfil { display: block; text-align: center; margin-top: 20px; font-size: 14px; }

@@ -45,8 +45,10 @@
     app.innerHTML = '<div class="carregando"><img src="icons/logo-myndra.png" alt="Myndra" width="170"><span>Rotina com Alma</span></div>';
   }
 
+  var inicialNome = "";
   function cabecalhoMarca() {
-    return '<div class="marca"><img class="logo-img" src="icons/logo-myndra.png" alt="Myndra" width="190"><div class="lema">Rotina com Alma</div></div>';
+    return '<div class="topo"><div><img class="logo-img" src="icons/logo-myndra.png" alt="Myndra" width="150"><div class="lema">Rotina com Alma</div></div>' +
+      '<a class="avatar-wrap" href="#/perfil" aria-label="Abrir o meu perfil"><span class="avatar">' + esc(inicialNome || "·") + '</span><span class="avatar-l">Perfil</span></a></div>';
   }
 
   var BOCAS = {
@@ -64,9 +66,8 @@
   }
 
   function topoInicio(nome) {
-    var ini = nome ? nome.trim().charAt(0).toUpperCase() : "";
-    return '<div class="topo"><div><img class="logo-img" src="icons/logo-myndra.png" alt="Myndra" width="150"><div class="lema">Rotina com Alma</div></div>' +
-      '<a class="avatar" href="#/perfil" aria-label="Abrir o meu perfil">' + esc(ini || "·") + "</a></div>";
+    if (nome) inicialNome = nome.trim().charAt(0).toUpperCase();
+    return cabecalhoMarca();
   }
 
   function dataPorExtenso() {
@@ -307,8 +308,7 @@
     var itens = [
       ["inicio", "Início"],
       ["flow", "Life Flow"],
-      ["body", "Life Body"],
-      ["perfil", "Perfil"]
+      ["body", "Life Body"]
     ];
     return (
       '<nav class="abas" aria-label="Navegação">' +
@@ -523,7 +523,7 @@
       '<div class="card"><div class="rotulo">Seu ciclo</div>' + cicloHtml + "</div>" +
       '<div class="card"><div class="rotulo">Quer anotar algo?</div><textarea id="obs" class="campo-obs" rows="3" placeholder="Um detalhe, uma percepção, uma pergunta para a consulta">' + esc(regHoje && regHoje.observacao || "") + "</textarea>" +
       '<button type="button" class="btn" id="salvar-corpo" style="margin-top:12px">Guardar o meu dia</button><p id="corpo-ok" class="humor-ok" role="status"></p></div>' +
-      '<p class="nota-areia">O Life Body é só seu: nada daqui é compartilhado ou entra em painel. O Life Body acompanha, não diagnostica. Se algo preocupar, converse com quem cuida da sua saúde.</p>' +
+      '<p class="nota-areia">O Life Body é só seu: nada daqui é compartilhado ou entra em painel. O Life Body acompanha, não diagnostica. Se algo preocupar, converse com quem cuida da sua saúde. <a href="#/perfil" class="link-lav">Ver privacidade</a></p>' +
       '<p class="bordao">Observar já é cuidar.</p></main>' + abas("body");
     app.querySelectorAll(".chip").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -804,6 +804,7 @@
       '</div><p id="humor-ok" class="humor-ok" role="status"></p></div>' +
       convidarSenha() +
       '<p class="bordao">Todas estamos em movimento, cada uma na sua semana.</p>' +
+      '<a class="atalho-perfil" href="#/perfil">Seu perfil, privacidade e acesso</a>' +
       '<button class="sair" id="sair">Sair da conta</button></main>' + abas("inicio");
 
     document.getElementById("sair").addEventListener("click", sair);
@@ -845,6 +846,9 @@
     var recuperando = false;
     try { recuperando = sessionStorage.getItem("myndra_recuperar") === "1"; if (recuperando) sessionStorage.removeItem("myndra_recuperar"); } catch (e) {}
     if (recuperando) { location.hash = "#/perfil"; return telaPerfil(usuario, { recuperar: true }); }
+    if (!inicialNome) {
+      try { var rn = await sb.from("perfis").select("nome").eq("id", usuario.id).maybeSingle(); var nn = rn.data && rn.data.nome ? rn.data.nome : (usuario.email || ""); inicialNome = nn.trim().charAt(0).toUpperCase(); } catch (e) {}
+    }
     var r = rota();
     if (r === "escolher") return telaEscolherFlow(usuario);
     if (r === "ritual") return telaRitual(usuario);
