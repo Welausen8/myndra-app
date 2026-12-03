@@ -592,10 +592,9 @@
     ["ciclo", "Meu ciclo", "Previsto e registrado", '<rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path>'],
     ["medicamentos", "Medicamentos e suplementos", "Seus tratamentos", '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"></path><path d="m8.5 8.5 7 7"></path>'],
     ["habitos", "Hábitos de saúde", "Seu cuidado cotidiano", '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M3.2 12h4l1.5-3 2.5 6 1.5-3h4"></path>'],
-    ["anotacoes", "Minhas anotações", "Percepções pessoais", '<path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>'],
-    ["historico", "Meu histórico", "Observe seus registros", '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path>']
+    ["anotacoes", "Minhas anotações", "Percepções pessoais", '<path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>']
   ];
-  var FAVORITOS_PADRAO = ["sintomas", "ciclo", "medicamentos", "historico"];
+  var FAVORITOS_PADRAO = ["sintomas", "ciclo", "medicamentos", "habitos"];
 
   function cartaoFuncao(f) {
     return '<a class="fav-card" href="#/body/' + f[0] + '"><span class="fav-ic">' + svgi(f[3]) + '</span><span class="fav-t">' + esc(f[1]) + '</span><span class="fav-s">' + esc(f[2]) + "</span></a>";
