@@ -773,6 +773,12 @@
     return { habitual: habitual, ciclo: cicloResumo(inicios, hoje, naoVeio, habitual, previstos), corridas: corridas };
   }
 
+  function janelaFertil(ciclo, lutea, hoje) {
+    if (!ciclo || !ciclo.prevMedia || ciclo.semVir || hoje > ciclo.prevAte) return null;
+    var ov = somaDias(ciclo.prevMedia, -(lutea || 14));
+    return { ov: ov, de: somaDias(ov, -5), ate: somaDias(ov, 1) };
+  }
+
   function resumoCicloHtml(d) {
     var ciclo = d.ciclo, hoje = hojeISO();
     if (!ciclo.ultimo) {
@@ -793,8 +799,8 @@
     if (ciclo.prevMedia && hoje <= ciclo.prevAte && ciclo.semVir) {
       h += '<p class="suave pequeno" style="margin-top:8px">Com uma menstruação que não veio, o app não estima a janela fértil. Ela fica incerta nessa fase.</p>';
     } else if (ciclo.prevMedia && hoje <= ciclo.prevAte) {
-      var ov = somaDias(ciclo.prevMedia, -d.habitual.lutea);
-      h += '<p class="lin-c"><strong>Janela fértil estimada</strong> ' + fmtCurta(somaDias(ov, -5)) + " a " + fmtCurta(somaDias(ov, 1)) + '</p><p class="suave pequeno" style="margin-top:4px">Na perimenopausa a ovulação varia e pode nem acontecer. Use como referência, não como garantia.</p>';
+      var jf = janelaFertil(ciclo, d.habitual.lutea, hoje);
+      h += '<p class="lin-c"><strong>Janela fértil estimada</strong> ' + fmtCurta(jf.de) + " a " + fmtCurta(jf.ate) + '</p><p class="suave pequeno" style="margin-top:4px">Na perimenopausa a ovulação varia e pode nem acontecer. Use como referência, não como garantia.</p>';
     }
     if (ciclo.puladas) h += '<p class="suave pequeno" style="margin-top:8px">Menstruações que não vieram: ' + ciclo.puladas + ". Elas ficam fora da média, e a previsão segue a partir da última data esperada. Vale levar esse registro para a sua consulta.</p>";
     if (ciclo.duracoes.length) h += '<p class="suave pequeno" style="margin-top:8px">Últimos ciclos: ' + ciclo.duracoes.slice(-4).reverse().join(", ") + " dias" + "</p>";
@@ -821,7 +827,8 @@
     return h;
   }
 
-  async function calendarioCiclo(user, ciclo, mesRef) {
+  async function calendarioCiclo(user, ciclo, mesRef, lutea) {
+    var jf = janelaFertil(ciclo, lutea, hojeISO());
     var hoje = hojeISO();
     var ref = mesRef || hoje.slice(0, 7);
     var ano = Number(ref.slice(0, 4)), mes = Number(ref.slice(5, 7));
@@ -842,6 +849,7 @@
       if (r && CLASSE_DIA[r.menstruacao]) cls += " " + CLASSE_DIA[r.menstruacao];
       else if (r && (r.menstruacao === "escape" || r.menstruacao === "outro_sangramento")) cls += " cal-esc";
       else if (ciclo && !ciclo.manual && ciclo.prevDe && iso >= ciclo.prevDe && iso <= ciclo.prevAte) cls += " cal-prev";
+      if (jf && cls === "cal-d" && iso >= jf.de && iso <= jf.ate) cls += " cal-fert";
       if (iso === hoje) cls += " cal-hoje";
       cel += '<button type="button" class="' + cls + '" data-d="' + iso + '" aria-label="Dia ' + d + '">' + d + (r && r.dia_nivel && !CLASSE_DIA[r.menstruacao] ? '<i class="cal-pt"></i>' : "") + "</button>";
     }
@@ -849,7 +857,7 @@
       '<div class="cal-sem"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>' +
       '<div class="cal-grade">' + cel + "</div>" +
       '<p class="suave pequeno" style="margin-top:12px">Dias que já passaram: toque em cada dia em que a menstruação desceu (roxo). Se era esperada e não veio, toque de novo (amarelo). Dias que ainda vão chegar: o app sugere uma data, e você pode tocar em outro dia para marcar quando acha que vai descer. Mais um toque limpa o dia.</p>' +
-      '<div class="cal-leg"><span><i class="lg lg-roxo"></i>Desceu</span><span><i class="lg lg-amarelo"></i>Não veio</span><span><i class="lg lg-prev"></i>Previsto</span></div>';
+      '<div class="cal-leg"><span><i class="lg lg-roxo"></i>Desceu</span><span><i class="lg lg-amarelo"></i>Não veio</span><span><i class="lg lg-prev"></i>Previsto</span>' + (jf ? '<span><i class="lg lg-fert"></i>Janela fértil</span>' : "") + "</div>";
   }
 
   function resumoHabitual(h) {
@@ -880,7 +888,7 @@
       var d = await dadosCiclo(user);
       document.getElementById("resumo-card").innerHTML = resumoCicloHtml(d);
       document.getElementById("analise-card").innerHTML = analiseCicloHtml(d);
-      document.getElementById("cal-card").innerHTML = await calendarioCiclo(user, d.ciclo, mesAtual) + '<p id="cal-msg" class="humor-ok" role="status"></p>';
+      document.getElementById("cal-card").innerHTML = await calendarioCiclo(user, d.ciclo, mesAtual, d.habitual.lutea) + '<p id="cal-msg" class="humor-ok" role="status"></p>';
       app.querySelectorAll(".cal-nav").forEach(function (b) {
         b.addEventListener("click", function () { mesAtual = b.dataset.mes; montar(); });
       });
@@ -900,9 +908,11 @@
           document.getElementById("resumo-card").innerHTML = resumoCicloHtml(d2);
           document.getElementById("analise-card").innerHTML = analiseCicloHtml(d2);
           var luz = !d2.ciclo.manual && d2.ciclo.prevDe;
+          var jf2 = janelaFertil(d2.ciclo, d2.habitual.lutea, hojeISO());
           app.querySelectorAll(".cal-d[data-d]").forEach(function (c) {
             var colorido = Object.keys(CLASSE_DIA).some(function (k) { return c.classList.contains(CLASSE_DIA[k]); }) || c.classList.contains("cal-esc");
             c.classList.toggle("cal-prev", !!(luz && !colorido && c.dataset.d >= d2.ciclo.prevDe && c.dataset.d <= d2.ciclo.prevAte));
+            c.classList.toggle("cal-fert", !!(jf2 && !colorido && !c.classList.contains("cal-prev") && c.dataset.d >= jf2.de && c.dataset.d <= jf2.ate));
           });
         });
       });
