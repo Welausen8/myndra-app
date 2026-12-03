@@ -478,6 +478,17 @@
   function linkBody(rota, icone, titulo, sub) {
     return '<a class="item-body" href="#/body/' + rota + '"><span class="ib-ic">' + svgi(icone) + '</span><span class="ib-tx"><span class="ib-t">' + esc(titulo) + '</span><span class="ib-s">' + esc(sub) + '</span></span><span class="ib-seta">' + SETA + "</span></a>";
   }
+  var CUIDADO_BASE = "O Life Body é um apoio para acompanhar esta fase tão importante da sua vida. Ele não faz diagnóstico e não substitui consulta, exame ou tratamento. Leve seus registros para conversar com sua médica ou seu médico e busque ajuda profissional sempre que precisar.";
+  var CUIDADO_EXTRA = {
+    sintomas: "Se algum sintoma for novo, piorar ou atrapalhar o seu dia, procure atendimento. Dor forte, falta de ar ou dor no peito pedem um serviço de urgência. Se a tristeza ou a ansiedade estiverem pesadas, busque ajuda profissional. No Brasil, o CVV atende pelo 188, a qualquer hora.",
+    ciclo: "A previsão é uma estimativa e não é método contraceptivo. Atrasos longos, sangramento fora do padrão ou qualquer mudança que preocupe merecem uma conversa com sua médica ou seu médico. Leve este histórico para a consulta.",
+    medicamentos: "O app guarda o que você anota e não orienta doses nem trocas. Não comece, pare ou mude medicamento ou suplemento sem orientação de quem acompanha a sua saúde.",
+    habitos: "Hábitos ajudam no dia a dia, mas não substituem tratamento. Antes de começar uma atividade física nova ou mudar a alimentação, converse com quem acompanha a sua saúde.",
+    anotacoes: "Use suas anotações como roteiro para a consulta. Dúvidas sobre o que você sente devem ser levadas a um profissional de saúde."
+  };
+  function avisoCuidado(chave, privacidade) {
+    return '<div class="nota-areia aviso-cuidado"><p>' + CUIDADO_BASE + "</p>" + (chave && CUIDADO_EXTRA[chave] ? "<p>" + CUIDADO_EXTRA[chave] + "</p>" : "") + (privacidade ? '<p><a href="#/perfil" class="link-lav">Ver privacidade</a></p>' : "") + "</div>";
+  }
   function voltarBody() { return '<a class="voltar" href="#/body">' + svgi('<path d="m15 18-6-6 6-6"></path>') + "Voltar ao Life Body</a>"; }
   function datasLonga(iso) {
     var p = iso.split("-"); var m = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -515,7 +526,7 @@
       '<h2 class="titulo-sec">Algo mais que você gostaria de registrar?</h2>' +
       '<textarea id="obs" class="campo-obs" rows="3" placeholder="Como você se sentiu, o que percebeu de diferente...">' + esc(reg && reg.observacao || "") + "</textarea>" +
       '<button type="button" class="btn" id="salvar-corpo">Salvar meu registro</button><p id="corpo-ok" class="humor-ok" role="status"></p>' +
-      '<p class="nota-areia">O Life Body acompanha, não diagnostica. Se algo preocupar, converse com quem cuida da sua saúde. <a href="#/perfil" class="link-lav">Ver privacidade</a></p></main>' + abas("body") +
+      avisoCuidado("sintomas", true) + '</main>' + abas("body") +
       '<div class="folha" id="folha-sx" hidden><div class="folha-caixa"><h2 id="sx-titulo" class="titulo-sec" style="margin:0"></h2><div class="chips" id="sx-chips" style="padding-top:14px"></div><p id="sx-aviso" class="aviso-sx" hidden></p><button type="button" class="btn" id="sx-ok">Pronto</button></div></div>';
 
     // categorias: folha de sintomas
@@ -618,7 +629,7 @@
       '<div class="rot-cab"><h2 class="titulo-sec" style="margin:0">Minha rotina</h2><button type="button" class="personalizar" id="btn-pers">' + svgi('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path>') + "Personalizar</button></div>" +
       '<div id="fav-area">' + gradeFavoritos(escolhidas) + "</div>" +
       '<a class="todas" href="#/body/todas">Todas as funcionalidades ' + SETA + "</a>" +
-      '<p class="bordao">Observar já é cuidar.</p></main>' + abas("body") +
+      '<p class="bordao">Observar já é cuidar.</p>' + avisoCuidado() + '</main>' + abas("body") +
       '<div class="folha" id="folha-pers" hidden><div class="folha-caixa"><h2 class="titulo-sec" style="margin:0">Minha rotina</h2><p class="suave pequeno" style="margin-top:6px">Toque para marcar o que você quer ter à mão. Cada item marcado aparece no painel. O resto continua em "Todas as funcionalidades", e nada do que você registrou se perde.</p><button type="button" class="link-lav pers-todas" id="pers-todas">Marcar ou desmarcar todas</button>' +
       '<div class="pers-lista">' + FUNCOES.map(function (f) { return '<button type="button" class="pers-item" data-f="' + f[0] + '" aria-pressed="' + (favs.indexOf(f[0]) >= 0) + '"><span class="pers-ic">' + svgi(f[3]) + '</span><span class="pers-t">' + esc(f[1]) + '</span><span class="pers-chk"></span></button>'; }).join("") + "</div>" +
       '<button type="button" class="btn" id="pers-ok">Pronto</button><p id="pers-msg" class="humor-ok" role="status"></p></div></div>';
@@ -693,7 +704,7 @@
       '<h2 class="titulo-sec">O que você fez por você hoje?</h2><p class="suave pequeno">Toque numa categoria para marcar.</p>' +
       '<div class="cat-grade" id="hab-grade">' + desenharCats() + "</div>" +
       '<p id="hab-msg" class="humor-ok" role="status"></p>' +
-      '<p class="nota-areia">O Life Body acompanha, não diagnostica. Cada pessoa tem o seu ritmo, e fazer pouco também conta.</p></main>' + abas("body") +
+      '<p class="suave pequeno" style="margin-top:14px">Cada pessoa tem o seu ritmo, e fazer pouco também conta.</p>' + avisoCuidado("habitos") + '</main>' + abas("body") +
       '<div class="folha" id="folha-hab" hidden><div class="folha-caixa"><h2 id="hab-titulo" class="titulo-sec" style="margin:0"></h2><p id="hab-sub" class="suave pequeno" style="margin:6px 0 0"></p><div class="chips" id="hab-chips" style="padding-top:14px"></div><button type="button" class="btn" id="hab-ok">Pronto</button></div></div>';
     var folha = document.getElementById("folha-hab"), atual = null;
     function ligar() {
@@ -738,7 +749,7 @@
       '<div class="rotulo" style="margin-top:14px">Life Body</div><h1 class="titulo-pg">Minhas anotações</h1>' +
       '<p class="suave" style="margin-top:8px;font-size:14.5px">Percepções e perguntas para levar à consulta. Só você vê.</p>' +
       '<div class="card"><div class="rotulo">Hoje</div><textarea id="obs" class="campo-obs" rows="4" placeholder="Como você se sentiu, o que percebeu de diferente...">' + esc(deHoje ? deHoje.observacao : "") + '</textarea><button type="button" class="btn" id="obs-ok">Guardar anotação</button><p id="obs-msg" class="humor-ok" role="status"></p></div>' +
-      antigas.map(function (r) { return '<div class="hist-item"><div class="hist-d">' + esc(datasLonga(r.data)) + '</div><div class="hist-o">' + esc(r.observacao) + "</div></div>"; }).join("") + "</main>" + abas("body");
+      antigas.map(function (r) { return '<div class="hist-item"><div class="hist-d">' + esc(datasLonga(r.data)) + '</div><div class="hist-o">' + esc(r.observacao) + "</div></div>"; }).join("") + avisoCuidado("anotacoes") + "</main>" + abas("body");
     document.getElementById("obs-ok").addEventListener("click", async function () {
       var m = document.getElementById("obs-msg");
       var r = await sb.from("corpo_registros").upsert({ perfil_id: user.id, data: hojeISO(), observacao: document.getElementById("obs").value.trim() || null, atualizado_em: new Date().toISOString() }, { onConflict: "perfil_id,data" });
@@ -881,7 +892,7 @@
       '<label>A menstruação costuma durar<span class="hab-un"><input type="number" inputmode="numeric" id="hab-mens" min="1" max="15" placeholder="5" value="' + (hab.mens || "") + '"> dias</span></label>' +
       '<label>Fase lútea (da ovulação à menstruação)<span class="hab-un"><input type="number" inputmode="numeric" id="hab-lut" min="8" max="20" placeholder="14" value="' + (hab.lutea || 14) + '"> dias</span></label></div>' +
       '<button type="button" class="chip" id="hab-ok">Guardar</button><p id="hab-msg" class="humor-ok" role="status"></p></details>' +
-      '<p class="nota-areia">A previsão é uma estimativa. Não é método contraceptivo nem diagnóstico.</p></main>' + abas("body");
+      avisoCuidado("ciclo") + '</main>' + abas("body");
 
     var mesAtual = mesRef || hojeISO().slice(0, 7);
     async function montar() {
@@ -990,7 +1001,7 @@
       '<input class="campo-lin" id="med-nome" placeholder="Nome" autocomplete="off"><input class="campo-lin" id="med-dose" placeholder="Dose (por exemplo, 1 comprimido)" autocomplete="off"><input class="campo-lin" id="med-freq" placeholder="Frequência (por exemplo, de manhã)" autocomplete="off"><input class="campo-lin" id="med-motivo" placeholder="Para que você usa" autocomplete="off">' +
       '<label class="pequeno suave" for="med-obs" style="display:block;margin-top:10px">Outras informações</label><textarea class="campo-obs" id="med-obs" rows="4" placeholder="O que for importante lembrar: quando começou, quem indicou, como tem se sentido..."></textarea>' +
       '<div class="med-botoes"><button type="button" class="btn" id="med-add">Adicionar à lista</button><button type="button" class="chip" id="med-cancel" hidden>Cancelar</button></div><p id="med-msg" class="humor-ok" role="status"></p></div>' +
-      '<p class="nota-areia">O Life Body guarda o que você anota e não orienta doses nem trocas. Quem decide isso é quem cuida da sua saúde.</p></main>' + abas("body");
+      avisoCuidado("medicamentos") + '</main>' + abas("body");
     var tipo = "medicamento";
     function marcarTipo(t) { tipo = t; app.querySelectorAll("#med-tipo .chip").forEach(function (o) { o.setAttribute("aria-pressed", o.dataset.t === t ? "true" : "false"); }); }
     app.querySelectorAll("#med-tipo .chip").forEach(function (b) { b.addEventListener("click", function () { marcarTipo(b.dataset.t); }); });

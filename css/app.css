@@ -399,3 +399,6 @@ button.cal-prev, button.cal-prevm, .cal-prev, .cal-prevm { border: 2px dashed #6
 button.cal-fert { background: var(--salvia) !important; color: var(--floresta) !important; box-shadow: inset 0 0 0 1.5px var(--salvia-borda); font-weight: 600; }
 button.cal-fert.cal-hoje { box-shadow: inset 0 0 0 1.5px var(--salvia-borda), 0 0 0 2px var(--lavanda); }
 .lg-fert { width: 14px; height: 14px; background: var(--salvia); box-shadow: inset 0 0 0 1.5px var(--salvia-borda); }
+
+.aviso-cuidado p { margin: 0 0 8px; }
+.aviso-cuidado p:last-child { margin-bottom: 0; }
