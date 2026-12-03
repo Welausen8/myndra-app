@@ -387,3 +387,10 @@ button.cal-prev, button.cal-prevm, .cal-prev, .cal-prevm { border: 2px dashed #6
 .hab-det[open] .hab-seta { transform: rotate(-135deg); margin-bottom: -4px; }
 
 .aviso-sx { margin: 14px 0 0; padding: 10px 12px; background: #F0EDF9; border-radius: 12px; font-size: 13.5px; color: var(--floresta); }
+
+/* medicamentos v27 */
+.med-obs { white-space: pre-line; }
+.med-botoes { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.med-botoes .btn { flex: 1; }
+#med-form .campo-lin, #med-form .campo-obs { width: 100%; box-sizing: border-box; max-width: 100%; }
+#med-form .campo-obs { min-height: 110px; resize: vertical; }

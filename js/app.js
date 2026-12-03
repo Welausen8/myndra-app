@@ -931,6 +931,7 @@
     var rm = await sb.from("medicamentos").select("*").eq("perfil_id", user.id).order("fim", { ascending: true, nullsFirst: true }).order("inicio", { ascending: false });
     var lista = rm.data || [];
     var hoje = hojeISO();
+    var editando = null;
     function item(m) {
       var ativo = !m.fim || m.fim >= hoje;
       var tipo = TIPOS_MED.filter(function (t) { return t[0] === m.tipo; })[0][1];
@@ -939,33 +940,64 @@
         '<div class="med-l">' + esc([m.dose, m.frequencia].filter(Boolean).join(" · ")) + "</div>" +
         (m.motivo ? '<div class="med-l">Para: ' + esc(m.motivo) + "</div>" : "") +
         (per ? '<div class="med-l">' + esc(per) + "</div>" : "") +
-        (m.observacao ? '<div class="med-l">' + esc(m.observacao) + "</div>" : "") +
-        '<div class="med-acoes">' + (ativo ? '<button type="button" class="chip" data-fim="' + m.id + '">Encerrei</button>' : "") + '<button type="button" class="chip" data-del="' + m.id + '">Apagar</button></div></div>';
+        (m.observacao ? '<div class="med-l med-obs">' + esc(m.observacao) + "</div>" : "") +
+        '<div class="med-acoes"><button type="button" class="chip" data-ed="' + m.id + '">Editar</button>' + (ativo ? '<button type="button" class="chip" data-fim="' + m.id + '">Encerrei</button>' : '<button type="button" class="chip" data-volta="' + m.id + '">Voltei a usar</button>') + '<button type="button" class="chip" data-del="' + m.id + '">Apagar</button></div></div>';
     }
     app.innerHTML = '<main class="tela">' + cabecalhoMarca() + voltarBody() +
       '<div class="rotulo" style="margin-top:14px">Life Body</div><h1 class="titulo-pg">Medicamentos e suplementos</h1>' +
       '<p class="suave" style="margin-top:8px;font-size:14.5px">Uma lista só sua, para levar à consulta.</p>' +
       (lista.length ? lista.map(item).join("") : '<div class="card"><p class="suave">Nada por aqui ainda. Adicione o que você usa, como medicamentos, suplementos ou hormônios.</p></div>') +
-      '<div class="card"><div class="rotulo">Adicionar</div>' +
-      '<div class="chips" id="med-tipo" style="padding:8px 0 4px">' + TIPOS_MED.map(function (t, i) { return '<button type="button" class="chip" data-t="' + t[0] + '" aria-pressed="' + (i === 0) + '">' + t[1] + "</button>"; }).join("") + "</div>" +
-      '<input class="campo-lin" id="med-nome" placeholder="Nome" autocomplete="off"><input class="campo-lin" id="med-dose" placeholder="Dose (por exemplo, 1 comprimido)" autocomplete="off"><input class="campo-lin" id="med-freq" placeholder="Frequência (por exemplo, de manhã)" autocomplete="off"><input class="campo-lin" id="med-motivo" placeholder="Para que você usa (opcional)" autocomplete="off">' +
-      '<label class="pequeno suave" for="med-ini">Quando começou</label><input class="campo-lin" type="date" id="med-ini" max="' + hoje + '">' +
-      '<button type="button" class="btn" id="med-add">Adicionar à lista</button><p id="med-msg" class="humor-ok" role="status"></p></div>' +
+      '<div class="card" id="med-form"><div class="rotulo" id="med-form-t">Adicionar</div>' +
+      '<p class="pequeno suave" style="margin:8px 0 0">O que é?</p>' +
+      '<div class="chips" id="med-tipo" style="padding:6px 0 4px">' + TIPOS_MED.map(function (t, i) { return '<button type="button" class="chip" data-t="' + t[0] + '" aria-pressed="' + (i === 0) + '">' + t[1] + "</button>"; }).join("") + "</div>" +
+      '<input class="campo-lin" id="med-nome" placeholder="Nome" autocomplete="off"><input class="campo-lin" id="med-dose" placeholder="Dose (por exemplo, 1 comprimido)" autocomplete="off"><input class="campo-lin" id="med-freq" placeholder="Frequência (por exemplo, de manhã)" autocomplete="off"><input class="campo-lin" id="med-motivo" placeholder="Para que você usa" autocomplete="off">' +
+      '<label class="pequeno suave" for="med-obs" style="display:block;margin-top:10px">Outras informações</label><textarea class="campo-obs" id="med-obs" rows="4" placeholder="O que for importante lembrar: quando começou, quem indicou, como tem se sentido..."></textarea>' +
+      '<div class="med-botoes"><button type="button" class="btn" id="med-add">Adicionar à lista</button><button type="button" class="chip" id="med-cancel" hidden>Cancelar</button></div><p id="med-msg" class="humor-ok" role="status"></p></div>' +
       '<p class="nota-areia">O Life Body guarda o que você anota e não orienta doses nem trocas. Quem decide isso é quem cuida da sua saúde.</p></main>' + abas("body");
     var tipo = "medicamento";
-    app.querySelectorAll("#med-tipo .chip").forEach(function (b) {
-      b.addEventListener("click", function () { tipo = b.dataset.t; app.querySelectorAll("#med-tipo .chip").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); }); });
+    function marcarTipo(t) { tipo = t; app.querySelectorAll("#med-tipo .chip").forEach(function (o) { o.setAttribute("aria-pressed", o.dataset.t === t ? "true" : "false"); }); }
+    app.querySelectorAll("#med-tipo .chip").forEach(function (b) { b.addEventListener("click", function () { marcarTipo(b.dataset.t); }); });
+    function limparForm() {
+      editando = null; marcarTipo("medicamento");
+      ["med-nome", "med-dose", "med-freq", "med-motivo", "med-obs"].forEach(function (i) { document.getElementById(i).value = ""; });
+      document.getElementById("med-form-t").textContent = "Adicionar";
+      document.getElementById("med-add").textContent = "Adicionar à lista";
+      document.getElementById("med-cancel").hidden = true;
+    }
+    document.getElementById("med-cancel").addEventListener("click", limparForm);
+    app.querySelectorAll("[data-ed]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var m = lista.filter(function (x) { return String(x.id) === b.dataset.ed; })[0];
+        if (!m) return;
+        editando = m.id; marcarTipo(m.tipo);
+        document.getElementById("med-nome").value = m.nome || "";
+        document.getElementById("med-dose").value = m.dose || "";
+        document.getElementById("med-freq").value = m.frequencia || "";
+        document.getElementById("med-motivo").value = m.motivo || "";
+        document.getElementById("med-obs").value = m.observacao || "";
+        document.getElementById("med-form-t").textContent = "Editar";
+        document.getElementById("med-add").textContent = "Salvar alterações";
+        document.getElementById("med-cancel").hidden = false;
+        document.getElementById("med-msg").textContent = "";
+        document.getElementById("med-form").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     });
     document.getElementById("med-add").addEventListener("click", async function () {
       var msg = document.getElementById("med-msg");
       var nome = document.getElementById("med-nome").value.trim();
       if (!nome) { msg.textContent = "Escreva o nome."; return; }
-      var r = await sb.from("medicamentos").insert({ perfil_id: user.id, nome: nome, tipo: tipo, dose: document.getElementById("med-dose").value.trim() || null, frequencia: document.getElementById("med-freq").value.trim() || null, motivo: document.getElementById("med-motivo").value.trim() || null, inicio: document.getElementById("med-ini").value || null });
+      var dados = { nome: nome, tipo: tipo, dose: document.getElementById("med-dose").value.trim() || null, frequencia: document.getElementById("med-freq").value.trim() || null, motivo: document.getElementById("med-motivo").value.trim() || null, observacao: document.getElementById("med-obs").value.trim() || null };
+      var r = editando
+        ? await sb.from("medicamentos").update(Object.assign({ atualizado_em: new Date().toISOString() }, dados)).eq("id", editando)
+        : await sb.from("medicamentos").insert(Object.assign({ perfil_id: user.id }, dados));
       if (r.error) { msg.textContent = "Não consegui guardar agora. Tente de novo."; return; }
       telaMedicamentos(user);
     });
     app.querySelectorAll("[data-fim]").forEach(function (b) {
       b.addEventListener("click", async function () { await sb.from("medicamentos").update({ fim: hoje, atualizado_em: new Date().toISOString() }).eq("id", b.dataset.fim); telaMedicamentos(user); });
+    });
+    app.querySelectorAll("[data-volta]").forEach(function (b) {
+      b.addEventListener("click", async function () { await sb.from("medicamentos").update({ fim: null, atualizado_em: new Date().toISOString() }).eq("id", b.dataset.volta); telaMedicamentos(user); });
     });
     app.querySelectorAll("[data-del]").forEach(function (b) {
       b.addEventListener("click", async function () { if (!window.confirm("Apagar este item da lista?")) return; await sb.from("medicamentos").delete().eq("id", b.dataset.del); telaMedicamentos(user); });
