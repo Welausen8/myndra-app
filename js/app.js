@@ -672,28 +672,64 @@
   }
 
   /* ---------- Life Body: Hábitos de saúde ---------- */
-  var HABITOS = ["Bebi água", "Me movimentei", "Tomei um pouco de sol", "Dormi no meu horário", "Fiz uma pausa", "Comi com atenção"];
+  var HABITOS_CAT = [
+    ["movimento", "Movimento", "Marque o que você fez hoje. Escolher algo de que você gosta ajuda a manter o hábito.", ["Caminhada", "Treino de força", "Yoga ou pilates", "Natação", "Dança", "Alongamento", "Outro exercício"], '<path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"></path>'],
+    ["sono", "Sono", "Marque o que fez hoje para dormir melhor.", ["Horário regular para dormir", "Quarto fresco", "Evitei cafeína e álcool à noite", "Evitei cochilo longo de dia"], '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>'],
+    ["alimentacao", "Alimentação e sol", "Marque o que fez hoje pela sua alimentação.", ["Refeições equilibradas", "Alimentos ricos em cálcio", "Proteína nas refeições", "Bebi água", "Sol na pele"], '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>'],
+    ["gatilhos", "Gatilhos que reduzi", "Marque o que você reduziu ou evitou hoje.", ["Álcool", "Cafeína", "Cigarro", "Comida picante"], '<circle cx="12" cy="12" r="9"></circle><path d="M8 12h8"></path>'],
+    ["calma", "Calma e conexão", "Marque o que fez hoje por você.", ["Respiração ou meditação", "Tempo para algo que gosto", "Conversei com alguém", "Pausa no dia"], '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>']
+  ];
+
   async function telaHabitos(user) {
     telaCarregando();
     var hoje = hojeISO();
+    var dataTxt = new Date().toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
     var rr = await sb.from("corpo_habitos").select("habito").eq("perfil_id", user.id).eq("data", hoje);
-    var marcados = {}; (rr.data || []).forEach(function (x) { marcados[x.habito] = true; });
+    var feitos = {}; (rr.data || []).forEach(function (x) { feitos[x.habito] = true; });
+    function marcados(c) { return c[3].filter(function (h) { return feitos[h]; }); }
+    function desenharCats() {
+      return HABITOS_CAT.map(function (c) {
+        var n = marcados(c).length;
+        return '<button type="button" class="cat-card" data-cat="' + c[0] + '" aria-pressed="' + (n > 0) + '">' + svgi(c[4]) + "<span>" + esc(c[1]) + "</span>" + (n ? '<i class="cat-badge">' + n + "</i>" : "") + "</button>";
+      }).join("");
+    }
     app.innerHTML = '<main class="tela">' + cabecalhoMarca() + voltarBody() +
-      '<div class="rotulo" style="margin-top:14px">Life Body</div><h1 class="titulo-pg">Hábitos de saúde</h1>' +
-      '<p class="suave" style="margin-top:8px;font-size:14.5px">O que você fez por você hoje. Toque para marcar, sem meta e sem cobrança.</p>' +
-      '<div class="hab-lista">' + HABITOS.map(function (h) { return '<button type="button" class="hab" data-h="' + esc(h) + '" aria-pressed="' + (!!marcados[h]) + '"><span class="hab-chk"></span>' + esc(h) + "</button>"; }).join("") + "</div>" +
-      '<p id="hab-msg" class="humor-ok" role="status"></p></main>' + abas("body");
-    app.querySelectorAll(".hab").forEach(function (b) {
-      b.addEventListener("click", async function () {
-        var ligar = b.getAttribute("aria-pressed") !== "true";
-        var r = ligar
-          ? await sb.from("corpo_habitos").insert({ perfil_id: user.id, data: hojeISO(), habito: b.dataset.h })
-          : await sb.from("corpo_habitos").delete().eq("perfil_id", user.id).eq("data", hojeISO()).eq("habito", b.dataset.h);
-        var m = document.getElementById("hab-msg");
-        if (r.error) { m.textContent = "Não consegui guardar agora. Tente de novo."; return; }
-        b.setAttribute("aria-pressed", ligar ? "true" : "false");
-        m.textContent = "Guardado.";
+      '<div class="rotulo" style="margin-top:14px">Life Body · ' + esc(dataTxt) + "</div>" +
+      '<h1 class="titulo-pg">Hábitos de saúde</h1>' +
+      '<p class="suave" style="margin-top:8px;font-size:14.5px">Seu cuidado cotidiano, sem meta e sem cobrança.</p>' +
+      '<p class="so-voce">' + svgi('<rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>') + "Seus registros são privados.</p>" +
+      '<h2 class="titulo-sec">O que você fez por você hoje?</h2><p class="suave pequeno">Toque numa categoria para marcar.</p>' +
+      '<div class="cat-grade" id="hab-grade">' + desenharCats() + "</div>" +
+      '<p id="hab-msg" class="humor-ok" role="status"></p>' +
+      '<p class="nota-areia">O Life Body acompanha, não diagnostica. Cada pessoa tem o seu ritmo, e fazer pouco também conta.</p></main>' + abas("body") +
+      '<div class="folha" id="folha-hab" hidden><div class="folha-caixa"><h2 id="hab-titulo" class="titulo-sec" style="margin:0"></h2><p id="hab-sub" class="suave pequeno" style="margin:6px 0 0"></p><div class="chips" id="hab-chips" style="padding-top:14px"></div><button type="button" class="btn" id="hab-ok">Pronto</button></div></div>';
+    var folha = document.getElementById("folha-hab"), atual = null;
+    function ligar() {
+      app.querySelectorAll(".cat-card").forEach(function (b) {
+        b.addEventListener("click", function () {
+          atual = HABITOS_CAT.filter(function (c) { return c[0] === b.dataset.cat; })[0];
+          document.getElementById("hab-titulo").textContent = atual[1];
+          document.getElementById("hab-sub").textContent = atual[2];
+          document.getElementById("hab-chips").innerHTML = atual[3].map(function (h) { return '<button type="button" class="chip" data-h="' + esc(h) + '" aria-pressed="' + (!!feitos[h]) + '">' + esc(h) + "</button>"; }).join("");
+          document.querySelectorAll("#hab-chips .chip").forEach(function (x) { x.addEventListener("click", function () { x.setAttribute("aria-pressed", x.getAttribute("aria-pressed") === "true" ? "false" : "true"); }); });
+          folha.hidden = false;
+        });
       });
+    }
+    ligar();
+    folha.addEventListener("click", function (e) { if (e.target === folha) folha.hidden = true; });
+    document.getElementById("hab-ok").addEventListener("click", async function () {
+      var m = document.getElementById("hab-msg");
+      var novos = Array.prototype.map.call(document.querySelectorAll('#hab-chips .chip[aria-pressed="true"]'), function (x) { return x.dataset.h; });
+      var d = await sb.from("corpo_habitos").delete().eq("perfil_id", user.id).eq("data", hojeISO()).in("habito", atual[3]);
+      var r = novos.length ? await sb.from("corpo_habitos").insert(novos.map(function (h) { return { perfil_id: user.id, data: hojeISO(), habito: h }; })) : { error: null };
+      folha.hidden = true;
+      if (d.error || r.error) { m.textContent = "Não consegui guardar agora. Tente de novo."; return; }
+      atual[3].forEach(function (h) { delete feitos[h]; });
+      novos.forEach(function (h) { feitos[h] = true; });
+      document.getElementById("hab-grade").innerHTML = desenharCats();
+      ligar();
+      m.textContent = "Guardado.";
     });
     window.scrollTo(0, 0);
   }
