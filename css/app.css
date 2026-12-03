@@ -377,3 +377,11 @@ button.cal-prev, button.cal-prevm, .cal-prev, .cal-prevm { border: 2px dashed #6
 .an-var { display: flex; justify-content: space-between; gap: 10px; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #EEE9DC; font-size: 14px; color: var(--texto); }
 .an-sep { height: 1px; background: #EEE9DC; margin: 18px 0 6px; }
 .an-var strong { white-space: nowrap; }
+
+/* ciclo habitual: abre e fecha */
+.hab-det summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+.hab-det summary::-webkit-details-marker { display: none; }
+.hab-sum-t { display: grid; gap: 4px; }
+.hab-sum-v { font-size: 14.5px; color: var(--texto); }
+.hab-seta { width: 10px; height: 10px; border-right: 2px solid var(--lavanda-escura); border-bottom: 2px solid var(--lavanda-escura); transform: rotate(45deg); margin: 0 6px 4px 0; transition: transform .15s; flex: none; }
+.hab-det[open] .hab-seta { transform: rotate(-135deg); margin-bottom: -4px; }

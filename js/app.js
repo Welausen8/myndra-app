@@ -811,6 +811,13 @@
       '<div class="cal-leg"><span><i class="lg lg-roxo"></i>Desceu</span><span><i class="lg lg-amarelo"></i>Não veio</span><span><i class="lg lg-prev"></i>Previsto</span></div>';
   }
 
+  function resumoHabitual(h) {
+    var p = [];
+    if (h.ciclo) p.push("ciclo de " + h.ciclo + " dias");
+    if (h.mens) p.push("menstruação de " + h.mens + " dias");
+    return p.length ? p.join(", ") : "Toque para informar";
+  }
+
   async function telaCiclo(user, mesRef) {
     telaCarregando();
     var dados = await dadosCiclo(user);
@@ -820,11 +827,11 @@
       '<div class="card" id="resumo-card"></div>' +
       '<div class="card" id="cal-card"></div>' +
       '<div class="card" id="analise-card"></div>' +
-      '<div class="card"><div class="rotulo">Seu ciclo habitual</div><p class="suave pequeno" style="margin:0 0 10px">Informe uma vez. Serve de ponto de partida para a previsão, até você registrar seus próprios ciclos.</p>' +
+      '<details class="card hab-det" id="hab-det"' + (hab.ciclo ? "" : " open") + '><summary><span class="hab-sum-t"><span class="rotulo">Seu ciclo habitual</span><span class="hab-sum-v" id="hab-resumo">' + esc(resumoHabitual(hab)) + '</span></span><span class="hab-seta" aria-hidden="true"></span></summary><p class="suave pequeno" style="margin:12px 0 10px">Informe uma vez. Serve de ponto de partida para a previsão, até você registrar seus próprios ciclos.</p>' +
       '<div class="hab-campos"><label>Seu ciclo costuma durar<span class="hab-un"><input type="number" inputmode="numeric" id="hab-ciclo" min="15" max="90" placeholder="28" value="' + (hab.ciclo || "") + '"> dias</span></label>' +
       '<label>A menstruação costuma durar<span class="hab-un"><input type="number" inputmode="numeric" id="hab-mens" min="1" max="15" placeholder="5" value="' + (hab.mens || "") + '"> dias</span></label>' +
       '<label>Fase lútea (da ovulação à menstruação)<span class="hab-un"><input type="number" inputmode="numeric" id="hab-lut" min="8" max="20" placeholder="14" value="' + (hab.lutea || 14) + '"> dias</span></label></div>' +
-      '<button type="button" class="chip" id="hab-ok">Guardar</button><p id="hab-msg" class="humor-ok" role="status"></p></div>' +
+      '<button type="button" class="chip" id="hab-ok">Guardar</button><p id="hab-msg" class="humor-ok" role="status"></p></details>' +
       '<p class="nota-areia">A previsão é uma estimativa. Não é método contraceptivo nem diagnóstico.</p></main>' + abas("body");
 
     var mesAtual = mesRef || hojeISO().slice(0, 7);
@@ -867,7 +874,9 @@
       if ((c && (c < 15 || c > 90)) || (n && (n < 1 || n > 15)) || (l && (l < 8 || l > 20))) { m.textContent = "Confira os números: ciclo entre 15 e 90 dias, menstruação entre 1 e 15, fase lútea entre 8 e 20."; return; }
       var r = await sb.from("perfis").update({ ciclo_duracao: c || null, menstruacao_duracao: n || null, lutea_duracao: l || null }).eq("id", user.id);
       if (r.error) { m.textContent = "Não consegui guardar agora. Tente de novo."; return; }
-      m.textContent = "Guardado.";
+      m.textContent = "";
+      document.getElementById("hab-resumo").textContent = resumoHabitual({ ciclo: c || null, mens: n || null, lutea: l || 14 });
+      document.getElementById("hab-det").open = false;
       montar();
     });
     window.scrollTo(0, 0);
