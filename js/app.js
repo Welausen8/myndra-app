@@ -512,21 +512,12 @@
       '<p class="so-voce">' + svgi('<rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>') + "Só você vê o Life Body. Ele nunca é compartilhado.</p>" +
       '<h2 class="titulo-sec">O que você sentiu hoje?</h2><p class="suave pequeno">Toque numa categoria para ver os sintomas.</p>' +
       '<div class="cat-grade" id="cat-grade">' + desenharCats() + "</div>" +
-      '<h2 class="titulo-sec">Você menstruou hoje?</h2>' +
-      '<div class="mens-grade" id="mens">' + MENSTRUACAO.map(function (m) { return '<button type="button" data-m="' + m[0] + '" aria-pressed="' + (mens === m[0]) + '"><span class="radio"></span>' + esc(m[1]) + "</button>"; }).join("") + "</div>" +
       '<h2 class="titulo-sec">Algo mais que você gostaria de registrar?</h2>' +
       '<textarea id="obs" class="campo-obs" rows="3" placeholder="Como você se sentiu, o que percebeu de diferente...">' + esc(reg && reg.observacao || "") + "</textarea>" +
       '<button type="button" class="btn" id="salvar-corpo">Salvar meu registro</button><p id="corpo-ok" class="humor-ok" role="status"></p>' +
       '<p class="nota-areia">O Life Body acompanha, não diagnostica. Se algo preocupar, converse com quem cuida da sua saúde. <a href="#/perfil" class="link-lav">Ver privacidade</a></p></main>' + abas("body") +
       '<div class="folha" id="folha-sx" hidden><div class="folha-caixa"><h2 id="sx-titulo" class="titulo-sec" style="margin:0"></h2><div class="chips" id="sx-chips" style="padding-top:14px"></div><p id="sx-aviso" class="aviso-sx" hidden></p><button type="button" class="btn" id="sx-ok">Pronto</button></div></div>';
 
-    // menstruacao
-    app.querySelectorAll("#mens button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        mens = mens === b.dataset.m ? null : b.dataset.m;
-        app.querySelectorAll("#mens button").forEach(function (o) { o.setAttribute("aria-pressed", o.dataset.m === mens ? "true" : "false"); });
-      });
-    });
     // categorias: folha de sintomas
     var catAtual = null;
     var folha = document.getElementById("folha-sx");
