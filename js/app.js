@@ -411,19 +411,20 @@
 
   /* ---------- Life Body ---------- */
   function svgi(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
+  var AVISOS = { "Sangramento após a relação": "Sangramento depois da relação merece uma conversa com a sua médica." };
   var CATEGORIAS = [
-    [1, "Temperatura corporal", false, ["Fogachos", "Suor noturno", "Calafrios", "Sensação de frio"], '<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"></path>'],
-    [2, "Sono", false, ["Dificuldade para dormir", "Acordei de madrugada", "Sono leve", "Dormi bem", "Acordei cansada"], '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>'],
-    [3, "Humor e emoções", false, ["Irritação", "Ansiedade", "Tristeza", "Choro fácil", "Calma", "Alegria"], '<circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01M15 9h.01"></path>'],
-    [4, "Memória e cognição", false, ["Esquecimentos", "Névoa mental", "Dificuldade de foco", "Mente clara"], '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path>'],
-    [5, "Energia e disposição", false, ["Cansaço", "Disposição", "Desânimo", "Vontade de me mexer"], '<rect width="16" height="10" x="2" y="7" rx="2"></rect><path d="M22 11v2M6 11v2M10 11v2"></path>'],
-    [6, "Dores e desconfortos", false, ["Dor de cabeça", "Dor nas articulações", "Dor muscular", "Dor nas costas", "Inchaço", "Sensibilidade nos seios"], '<path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>'],
-    [7, "Digestão e intestino", false, ["Estufamento", "Prisão de ventre", "Intestino solto", "Azia", "Digestão tranquila"], '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>'],
-    [8, "Peso e apetite", false, ["Mais fome", "Menos fome", "Vontade de doce", "Retenção de líquido"], '<rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 9a4 4 0 0 1 8 0"></path><path d="m12 9 2-2"></path>'],
-    [9, "Saúde íntima", true, ["Ressecamento", "Desconforto", "Coceira", "Corrimento diferente"], '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>'],
-    [10, "Saúde urinária", true, ["Urgência", "Vontade frequente", "Escape de urina", "Ardência"], '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path>'],
-    [11, "Sexualidade", true, ["Desejo baixo", "Desejo alto", "Desconforto na relação", "Sem novidades"], '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>'],
-    [12, "Pele e cabelos", false, ["Pele ressecada", "Pele oleosa", "Queda de cabelo", "Cabelo ressecado", "Unhas fracas"], '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path>']
+    [1, "Temperatura corporal", false, ["Fogachos", "Suor noturno", "Calafrios", "Palpitações", "Sem alterações"], '<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"></path>'],
+    [2, "Sono", false, ["Dificuldade para dormir", "Acordei de madrugada", "Acordei suada", "Acordei cansada", "Sem alterações"], '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>'],
+    [3, "Humor e emoções", false, ["Irritação", "Ansiedade", "Tristeza", "Choro fácil", "Oscilações de humor", "Baixa autoestima", "Sem alterações"], '<circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01M15 9h.01"></path>'],
+    [4, "Memória e cognição", false, ["Esquecimentos", "Névoa mental", "Dificuldade de foco", "Sem alterações"], '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path>'],
+    [5, "Energia e disposição", false, ["Cansaço", "Desânimo", "Sem alterações"], '<rect width="16" height="10" x="2" y="7" rx="2"></rect><path d="M22 11v2M6 11v2M10 11v2"></path>'],
+    [6, "Dores e desconfortos", false, ["Dor de cabeça", "Dor nas articulações", "Dor muscular", "Sensibilidade nos seios", "Tontura", "Formigamento", "Sem alterações"], '<path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>'],
+    [7, "Digestão e intestino", false, ["Estufamento", "Prisão de ventre", "Intestino solto", "Azia", "Sem alterações"], '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>'],
+    [8, "Peso e apetite", false, ["Ganho de peso", "Barriga maior", "Sem alterações"], '<rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 9a4 4 0 0 1 8 0"></path><path d="m12 9 2-2"></path>'],
+    [9, "Saúde íntima", true, ["Ressecamento", "Coceira", "Ardência", "Sem alterações"], '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>'],
+    [10, "Saúde urinária", true, ["Urgência", "Escape de urina", "Ardência", "Acordar à noite para urinar", "Infecção de repetição", "Sem alterações"], '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path>'],
+    [11, "Sexualidade", true, ["Desejo baixo", "Dor na relação", "Ressecamento na relação", "Sangramento após a relação", "Sem alterações"], '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>'],
+    [12, "Pele e cabelos", false, ["Pele ressecada", "Queda de cabelo", "Unhas fracas", "Cabelo quebradiço", "Pelos no rosto", "Sem alterações"], '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path>']
   ];
   var MENSTRUACAO = [["nao_menstruei", "Não menstruei"], ["comecou", "Minha menstruação começou"], ["continua", "Continuo menstruada"], ["terminou", "Minha menstruação terminou"], ["escape", "Tive um sangramento de escape"], ["outro_sangramento", "Tive outro sangramento"]];
   var SETA = svgi('<path d="m9 18 6-6-6-6"></path>');
@@ -517,7 +518,7 @@
       '<textarea id="obs" class="campo-obs" rows="3" placeholder="Como você se sentiu, o que percebeu de diferente...">' + esc(reg && reg.observacao || "") + "</textarea>" +
       '<button type="button" class="btn" id="salvar-corpo">Salvar meu registro</button><p id="corpo-ok" class="humor-ok" role="status"></p>' +
       '<p class="nota-areia">O Life Body acompanha, não diagnostica. Se algo preocupar, converse com quem cuida da sua saúde. <a href="#/perfil" class="link-lav">Ver privacidade</a></p></main>' + abas("body") +
-      '<div class="folha" id="folha-sx" hidden><div class="folha-caixa"><h2 id="sx-titulo" class="titulo-sec" style="margin:0"></h2><div class="chips" id="sx-chips" style="padding-top:14px"></div><button type="button" class="btn" id="sx-ok">Pronto</button></div></div>';
+      '<div class="folha" id="folha-sx" hidden><div class="folha-caixa"><h2 id="sx-titulo" class="titulo-sec" style="margin:0"></h2><div class="chips" id="sx-chips" style="padding-top:14px"></div><p id="sx-aviso" class="aviso-sx" hidden></p><button type="button" class="btn" id="sx-ok">Pronto</button></div></div>';
 
     // menstruacao
     app.querySelectorAll("#mens button").forEach(function (b) {
@@ -536,9 +537,22 @@
       document.getElementById("sx-chips").innerHTML = c[3].map(function (sx) {
         return '<button type="button" class="chip" aria-pressed="' + ((sel[id] || []).indexOf(sx) >= 0) + '" data-sx="' + esc(sx) + '">' + esc(sx) + "</button>";
       }).join("");
+      function atualizarAviso() {
+        var av = document.getElementById("sx-aviso"), txt = "";
+        document.querySelectorAll('#sx-chips .chip[aria-pressed="true"]').forEach(function (x) { if (AVISOS[x.dataset.sx]) txt = AVISOS[x.dataset.sx]; });
+        av.textContent = txt; av.hidden = !txt;
+      }
       document.querySelectorAll("#sx-chips .chip").forEach(function (b) {
-        b.addEventListener("click", function () { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); });
+        b.addEventListener("click", function () {
+          var ligar = b.getAttribute("aria-pressed") !== "true";
+          if (ligar) document.querySelectorAll("#sx-chips .chip").forEach(function (o) {
+            if (o !== b && (b.dataset.sx === "Sem alterações" || o.dataset.sx === "Sem alterações")) o.setAttribute("aria-pressed", "false");
+          });
+          b.setAttribute("aria-pressed", ligar ? "true" : "false");
+          atualizarAviso();
+        });
       });
+      atualizarAviso();
       folha.hidden = false;
     }
     function fecharFolha() {

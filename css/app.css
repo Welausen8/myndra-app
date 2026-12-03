@@ -385,3 +385,5 @@ button.cal-prev, button.cal-prevm, .cal-prev, .cal-prevm { border: 2px dashed #6
 .hab-sum-v { font-size: 14.5px; color: var(--texto); }
 .hab-seta { width: 10px; height: 10px; border-right: 2px solid var(--lavanda-escura); border-bottom: 2px solid var(--lavanda-escura); transform: rotate(45deg); margin: 0 6px 4px 0; transition: transform .15s; flex: none; }
 .hab-det[open] .hab-seta { transform: rotate(-135deg); margin-bottom: -4px; }
+
+.aviso-sx { margin: 14px 0 0; padding: 10px 12px; background: #F0EDF9; border-radius: 12px; font-size: 13.5px; color: var(--floresta); }
