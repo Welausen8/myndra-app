@@ -1223,16 +1223,6 @@
     });
   }
 
-  function convidarSenha() {
-    var dispensado = false;
-    try { dispensado = localStorage.getItem("myndra_convite_senha") === "0"; } catch (e) {}
-    if (usaSenha() || dispensado) return "";
-    return '<div class="card"><div class="rotulo">Entre mais rápido</div><h2>Crie uma senha</h2>' +
-      '<p class="suave" style="margin-top:6px">Assim você não precisa pedir um código toda vez.</p>' +
-      '<a class="btn" href="#/perfil" style="display:block;text-align:center;text-decoration:none">Criar senha</a>' +
-      '<button class="sair" type="button" id="dispensa-senha" style="margin-top:12px">Agora não</button></div>';
-  }
-
   /* ---------- Inicio ---------- */
   async function telaInicio(user) {
     telaCarregando();
@@ -1281,38 +1271,11 @@
       '<div class="data-hoje">' + esc(dataPorExtenso()) + "</div>" +
       '<h1 class="saudacao">' + esc(saudacaoDoHorario()) + (primeiroNome ? ", " + esc(primeiroNome) : "") + ".</h1>" +
       cartaoRitual + cartaoPasso +
-      '<div class="card"><div class="rotulo">Como você está chegando hoje</div>' +
-      '<p class="suave">Observe e escolha o que mais combina.</p>' +
-      '<div class="humor" role="group" aria-label="Como você está chegando hoje">' +
-      humores.map(function (h) {
-        return '<button type="button" data-n="' + h[0] + '" aria-pressed="' + (String(d.humor) === h[0]) + '" aria-label="' + h[2] + '"><span class="em">' + rosto(h[1]) + '</span><span class="hl">' + h[2] + "</span></button>";
-      }).join("") +
-      '</div><p id="humor-ok" class="humor-ok" role="status"></p></div>' +
-      convidarSenha() +
       '<p class="bordao">Todas estamos em movimento, cada uma na sua semana.</p>' +
       '<a class="atalho-perfil" href="#/perfil">Seu perfil, privacidade e acesso</a>' +
       '<button class="sair" id="sair">Sair da conta</button></main>' + abas("inicio");
 
     document.getElementById("sair").addEventListener("click", sair);
-    var dsp = document.getElementById("dispensa-senha");
-    if (dsp) dsp.addEventListener("click", function () {
-      try { localStorage.setItem("myndra_convite_senha", "0"); } catch (e) {}
-      dsp.closest(".card").remove();
-    });
-
-    app.querySelectorAll(".humor button").forEach(function (b) {
-      b.addEventListener("click", async function () {
-        var n = Number(b.dataset.n);
-        var ok = document.getElementById("humor-ok");
-        var r = await sb.from("corpo_registros").upsert(
-          { perfil_id: user.id, data: hojeISO(), dia_nivel: n },
-          { onConflict: "perfil_id,data" }
-        );
-        if (r.error) { ok.textContent = "Não consegui guardar agora. Tente de novo."; return; }
-        app.querySelectorAll(".humor button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        ok.textContent = "Registrado. Só você vê.";
-      });
-    });
   }
 
   /* ---------- sessao e rotas ---------- */
