@@ -412,7 +412,7 @@
   /* ---------- Life Body ---------- */
   function svgi(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
   var CATEGORIAS = [
-    [1, "Temperatura corporal", false, ["Ondas de calor", "Suor noturno", "Calafrios", "Sensação de frio"], '<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"></path>'],
+    [1, "Temperatura corporal", false, ["Fogachos", "Suor noturno", "Calafrios", "Sensação de frio"], '<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"></path>'],
     [2, "Sono", false, ["Dificuldade para dormir", "Acordei de madrugada", "Sono leve", "Dormi bem", "Acordei cansada"], '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>'],
     [3, "Humor e emoções", false, ["Irritação", "Ansiedade", "Tristeza", "Choro fácil", "Calma", "Alegria"], '<circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01M15 9h.01"></path>'],
     [4, "Memória e cognição", false, ["Esquecimentos", "Névoa mental", "Dificuldade de foco", "Mente clara"], '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path>'],
