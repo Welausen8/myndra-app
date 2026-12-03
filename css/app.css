@@ -366,3 +366,14 @@ button.cal-prev, button.cal-prevm, .cal-prev, .cal-prevm { border: 2px dashed #A
 /* previsto = roxo tracejado, sem preenchimento (o roxo cheio é "desceu") */
 button.cal-prev, button.cal-prevm, .cal-prev, .cal-prevm { border: 2px dashed #6A5BB5 !important; background: #fff !important; color: #6A5BB5 !important; font-weight: 600; }
 .lg-prev, .lg-prevm { width: 14px; height: 14px; border: 2px dashed #6A5BB5; background: #fff; }
+
+/* análise do ciclo */
+.an-topo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.an-topo > div { background: #F0EDF9; border-radius: 16px; padding: 12px 14px; }
+.an-n { display: block; font-family: "Cormorant Garamond", serif; font-size: 34px; line-height: 1; color: var(--floresta); }
+.an-barras { display: flex; align-items: flex-end; gap: 10px; height: 130px; margin-top: 16px; padding: 0 4px; }
+.an-b { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; font-size: 13px; color: var(--floresta); font-weight: 600; }
+.an-col { width: 100%; border-radius: 10px; background: #C9C0EC; }
+.an-var { display: flex; justify-content: space-between; gap: 10px; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #EEE9DC; font-size: 14px; color: var(--texto); }
+.an-sep { height: 1px; background: #EEE9DC; margin: 18px 0 6px; }
+.an-var strong { white-space: nowrap; }

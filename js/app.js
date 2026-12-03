@@ -715,12 +715,21 @@
     var hoje = hojeISO();
     var rp = await sb.from("perfis").select("ciclo_duracao,menstruacao_duracao,lutea_duracao").eq("id", user.id).maybeSingle();
     var habitual = { ciclo: rp.data && rp.data.ciclo_duracao ? Number(rp.data.ciclo_duracao) : null, mens: rp.data && rp.data.menstruacao_duracao ? Number(rp.data.menstruacao_duracao) : null, lutea: rp.data && rp.data.lutea_duracao ? Number(rp.data.lutea_duracao) : 14 };
-    var rci = await sb.from("corpo_registros").select("data,menstruacao").eq("perfil_id", user.id).in("menstruacao", ["comecou", "nao_menstruei", "previsto"]).order("data", { ascending: true }).limit(120);
+    var rci = await sb.from("corpo_registros").select("data,menstruacao").eq("perfil_id", user.id).in("menstruacao", ["comecou", "continua", "nao_menstruei", "previsto"]).order("data", { ascending: true }).limit(120);
     var linhas = rci.data || [];
     var inicios = linhas.filter(function (x) { return x.menstruacao === "comecou"; }).map(function (x) { return x.data; });
     var naoVeio = linhas.filter(function (x) { return x.menstruacao === "nao_menstruei"; }).map(function (x) { return x.data; });
     var previstos = linhas.filter(function (x) { return x.menstruacao === "previsto"; }).map(function (x) { return x.data; });
-    return { habitual: habitual, ciclo: cicloResumo(inicios, hoje, naoVeio, habitual, previstos) };
+    // duração de cada menstruação: dias roxos seguidos (aceita um dia sem marcar no meio)
+    var roxos = linhas.filter(function (x) { return x.menstruacao === "comecou" || x.menstruacao === "continua"; }).map(function (x) { return x.data; }).sort();
+    var corridas = [], ini0 = null, ant = null;
+    roxos.forEach(function (dd) {
+      if (ini0 && diasEntre(ant, dd) <= 2) { ant = dd; return; }
+      if (ini0) corridas.push(diasEntre(ini0, ant) + 1);
+      ini0 = dd; ant = dd;
+    });
+    if (ini0) corridas.push(diasEntre(ini0, ant) + 1);
+    return { habitual: habitual, ciclo: cicloResumo(inicios, hoje, naoVeio, habitual, previstos), corridas: corridas };
   }
 
   function resumoCicloHtml(d) {
@@ -740,12 +749,34 @@
     } else {
       h += '<p class="suave pequeno" style="margin-top:8px">Informe seu ciclo habitual abaixo, ou registre mais um início, para o app mostrar uma previsão.</p>';
     }
-    if (ciclo.prevMedia && hoje <= ciclo.prevAte) {
+    if (ciclo.prevMedia && hoje <= ciclo.prevAte && ciclo.semVir) {
+      h += '<p class="suave pequeno" style="margin-top:8px">Com uma menstruação que não veio, o app não estima a janela fértil. Ela fica incerta nessa fase.</p>';
+    } else if (ciclo.prevMedia && hoje <= ciclo.prevAte) {
       var ov = somaDias(ciclo.prevMedia, -d.habitual.lutea);
       h += '<p class="lin-c"><strong>Janela fértil estimada</strong> ' + fmtCurta(somaDias(ov, -5)) + " a " + fmtCurta(somaDias(ov, 1)) + '</p><p class="suave pequeno" style="margin-top:4px">Na perimenopausa a ovulação varia e pode nem acontecer. Use como referência, não como garantia.</p>';
     }
     if (ciclo.puladas) h += '<p class="suave pequeno" style="margin-top:8px">Menstruações que não vieram: ' + ciclo.puladas + ". Elas ficam fora da média, e a previsão segue a partir da última data esperada. Vale levar esse registro para a sua consulta.</p>";
     if (ciclo.duracoes.length) h += '<p class="suave pequeno" style="margin-top:8px">Últimos ciclos: ' + ciclo.duracoes.slice(-4).reverse().join(", ") + " dias" + "</p>";
+    return h;
+  }
+
+  function analiseCicloHtml(d) {
+    var c = d.ciclo, du = c.duracoes.slice(-6), cor = d.corridas.slice(-6);
+    if (du.length < 2) {
+      return '<div class="rotulo">Análise do ciclo</div><p class="suave" style="font-size:14.5px;margin-top:8px">Quando você registrar pelo menos três menstruações, a análise dos seus ciclos aparece aqui.</p>';
+    }
+    var max = Math.max.apply(null, du), media = Math.round(du.reduce(function (a, b) { return a + b; }, 0) / du.length);
+    var barras = du.map(function (n) { return '<div class="an-b"><div class="an-col" style="height:' + Math.max(14, Math.round(n / max * 100)) + 'px"></div><span>' + n + "</span></div>"; }).join("");
+    var difs = []; for (var i = 1; i < du.length; i++) difs.push(Math.abs(du[i] - du[i - 1]));
+    var variou = difs.some(function (x) { return x >= 7; });
+    var ult = du[du.length - 1] - du[du.length - 2];
+    var h = '<div class="rotulo">Análise do ciclo</div>' +
+      '<div class="an-topo"><div><span class="an-n">' + Math.min.apply(null, du) + "-" + max + '</span><span class="ciclo-l">dias de ciclo</span></div><div><span class="an-n">' + media + '</span><span class="ciclo-l">média, em dias</span></div></div>' +
+      '<div class="an-barras" aria-label="Duração dos últimos ciclos, do mais antigo ao mais recente">' + barras + "</div>" +
+      '<p class="an-var"><span>Variação entre os dois últimos ciclos</span><strong>' + (ult > 0 ? "+" : "") + ult + " dias</strong></p>" +
+      '<p class="suave" style="font-size:14px;margin-top:10px">' + (variou ? "Seus ciclos têm variado 7 dias ou mais de um para o outro. Isso costuma acontecer na transição para a menopausa. Leve este histórico para a sua consulta." : "Seus ciclos têm sido parecidos entre si.") + "</p>";
+    if (c.puladas) h += '<p class="suave" style="font-size:14px;margin-top:8px">Menstruações que não vieram: ' + c.puladas + ". Elas ficam fora das contas acima.</p>";
+    if (cor.length) h += '<div class="an-sep"></div><div class="an-topo"><div><span class="an-n">' + Math.min.apply(null, cor) + "-" + Math.max.apply(null, cor) + '</span><span class="ciclo-l">dias de menstruação</span></div><div><span class="an-n">' + cor[cor.length - 1] + '</span><span class="ciclo-l">na última</span></div></div>';
     return h;
   }
 
@@ -788,6 +819,7 @@
       '<div class="rotulo" style="margin-top:14px">Life Body</div><h1 class="titulo-pg">Meu ciclo</h1>' +
       '<div class="card" id="resumo-card"></div>' +
       '<div class="card" id="cal-card"></div>' +
+      '<div class="card" id="analise-card"></div>' +
       '<div class="card"><div class="rotulo">Seu ciclo habitual</div><p class="suave pequeno" style="margin:0 0 10px">Informe uma vez. Serve de ponto de partida para a previsão, até você registrar seus próprios ciclos.</p>' +
       '<div class="hab-campos"><label>Seu ciclo costuma durar<span class="hab-un"><input type="number" inputmode="numeric" id="hab-ciclo" min="15" max="90" placeholder="28" value="' + (hab.ciclo || "") + '"> dias</span></label>' +
       '<label>A menstruação costuma durar<span class="hab-un"><input type="number" inputmode="numeric" id="hab-mens" min="1" max="15" placeholder="5" value="' + (hab.mens || "") + '"> dias</span></label>' +
@@ -799,6 +831,7 @@
     async function montar() {
       var d = await dadosCiclo(user);
       document.getElementById("resumo-card").innerHTML = resumoCicloHtml(d);
+      document.getElementById("analise-card").innerHTML = analiseCicloHtml(d);
       document.getElementById("cal-card").innerHTML = await calendarioCiclo(user, d.ciclo, mesAtual) + '<p id="cal-msg" class="humor-ok" role="status"></p>';
       app.querySelectorAll(".cal-nav").forEach(function (b) {
         b.addEventListener("click", function () { mesAtual = b.dataset.mes; montar(); });
@@ -817,6 +850,7 @@
           if (r.error) { if (prox) b.classList.remove(CLASSE_DIA[prox]); document.getElementById("cal-msg").textContent = "Não consegui guardar agora. Tente de novo."; return; }
           var d2 = await dadosCiclo(user);
           document.getElementById("resumo-card").innerHTML = resumoCicloHtml(d2);
+          document.getElementById("analise-card").innerHTML = analiseCicloHtml(d2);
           var luz = !d2.ciclo.manual && d2.ciclo.prevDe;
           app.querySelectorAll(".cal-d[data-d]").forEach(function (c) {
             var colorido = Object.keys(CLASSE_DIA).some(function (k) { return c.classList.contains(CLASSE_DIA[k]); }) || c.classList.contains("cal-esc");
