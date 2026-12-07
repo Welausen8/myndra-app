@@ -1,0 +1,22 @@
+name: Manter o Supabase ativo
+
+# O plano gratuito do Supabase pausa o projeto depois de cerca de 7 dias sem uso.
+# Esta rotina faz uma leitura simples de uma tabela publica (macrofases) todo dia,
+# so para o projeto contar como ativo. Nao grava nem apaga nada.
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+
+jobs:
+  toque:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ler uma linha de macrofases
+        run: |
+          code=$(curl -s -o /tmp/resp.json -w "%{http_code}" \
+            "https://nbjsurdtjymwquiinvei.supabase.co/rest/v1/macrofases?select=id&limit=1" \
+            -H "apikey: sb_publishable_zKV6vi9bcuFuDfZJ7EsFfg_B7ljCh1i")
+          echo "Resposta do Supabase: $code"
+          cat /tmp/resp.json
+          test "$code" = "200"
