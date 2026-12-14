@@ -417,11 +417,11 @@
     var h = '<svg class="mandala" viewBox="0 0 200 200" role="img" aria-label="Mandala Myndra365, fase ' + (area * 2 + fase + 1) + ' em destaque">';
     for (var i = 0; i < 12; i++) {
       var atual = i === area * 2 + fase;
-      h += '<path d="' + arco(36, 86, i * 30, (i + 1) * 30) + '" fill="' + (atual ? CORES[area] : (Math.floor(i / 2) === area ? CORES_SUAVES[area] : "#fff")) + '" stroke="#CFC8B8" stroke-width="1"></path>';
+      h += '<path d="' + arco(36, atual ? 92 : 86, i * 30, (i + 1) * 30) + '" fill="' + (atual ? CORES[area] : (Math.floor(i / 2) === area ? CORES_SUAVES[area] : "#fff")) + '" stroke="#CFC8B8" stroke-width="1"></path>';
       var p = pt(64, i * 30 + 15).split(",");
       h += '<text x="' + p[0] + '" y="' + (Number(p[1]) + 4.5).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="600" fill="' + (atual ? "#fff" : "#5F6054") + '">' + (i + 1) + "</text>";
     }
-    for (var a = 0; a < 6; a++) h += '<path d="' + arco(90, a === area ? 99 : 93, a * 60 + 2, (a + 1) * 60 - 2) + '" fill="' + CORES[a] + '"></path>';
+    for (var a = 0; a < 6; a++) h += '<path d="' + arco(95, 99, a * 60 + 2, (a + 1) * 60 - 2) + '" fill="' + CORES[a] + '"></path>';
     return h + '<text x="100" y="106" text-anchor="middle" font-size="17" font-weight="600" fill="#6A5BB5" class="mandala-m">Myndra</text></svg>';
   }
   function corDoFlow(macro) { var a = ORDEM_MANDALA.indexOf(macro); return "--flow:" + CORES[a] + ";--flow-suave:" + CORES_SUAVES[a]; }
