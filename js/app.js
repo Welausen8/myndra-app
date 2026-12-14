@@ -237,12 +237,12 @@
         var nome = rp.data && rp.data.nome ? rp.data.nome : "";
         var cv = document.getElementById("cartao-voce");
         if (cv && nome) cv.innerHTML = '<div class="rotulo">Você</div><h2>' + esc(nome) + '</h2><p class="suave" style="margin-top:4px">' + esc(user.email || "") + "</p>";
-        var ra = await sb.from("acessos_flow").select("macrofase_id,inicio_em").eq("status", "ativo").order("inicio_em", { ascending: true }).limit(1).maybeSingle();
+        var ra = await sb.from("acessos_flow").select("macrofase_id,tipo,inicio_em").eq("status", "ativo").order("inicio_em", { ascending: true }).limit(1).maybeSingle();
         var cf = document.getElementById("cartao-foco");
         if (cf && ra.data) {
           var f = FOCOS.filter(function (x) { return x.id === ra.data.macrofase_id; })[0];
           var quando = new Date(dataLocalISO(ra.data.inicio_em) + "T12:00:00").toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
-          if (f) { cf.innerHTML = '<div class="rotulo">Seu foco</div><h2>' + esc(f.nome) + '</h2><p class="suave" style="margin-top:4px">Você começou em ' + esc(quando) + ". Seis semanas, uma de cada vez.</p>"; cf.hidden = false; }
+          if (f) { cf.innerHTML = '<div class="rotulo">Seu foco</div><h2>' + esc(f.nome) + '</h2><p class="suave" style="margin-top:4px">Você começou em ' + esc(quando) + (ra.data.tipo === "gratuito" ? ". Três semanas gratuitas, uma de cada vez.</p>" : ". Seis semanas, uma de cada vez.</p>"); cf.hidden = false; }
         }
       } catch (e) {}
     })();
@@ -307,11 +307,23 @@
     flow: '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>',
     body: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>',
     "life-bloom": '<rect x="3" y="3" width="8" height="11" rx="2"></rect><rect x="13" y="3" width="8" height="7" rx="2"></rect><rect x="3" y="16" width="8" height="5" rx="2"></rect><rect x="13" y="12" width="8" height="9" rx="2"></rect>',
+    cadeado: '<rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>',
     perfil: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>'
   };
 
   function icone(nome) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONES[nome] + "</svg>";
+  }
+
+  var SEMANAS_GRATIS = 3;
+  // Life Body: aberto para quem tem acesso pago (e para a administradora)
+  var bodyAberto = false, bodyDe = null;
+  async function verBody(user) {
+    if (bodyDe === user.id) return;
+    var pago = await sb.from("acessos_flow").select("tipo").eq("status", "ativo").eq("tipo", "pago").limit(1);
+    var adm = await sb.rpc("sou_administradora");
+    bodyAberto = !!((pago.data && pago.data.length) || adm.data === true);
+    if (!pago.error && !adm.error) bodyDe = user.id;
   }
 
   function abas(atual) {
@@ -324,7 +336,7 @@
     return (
       '<nav class="abas" aria-label="Navegação">' +
       itens.map(function (i) {
-        return '<a href="#/' + i[0] + '"' + (i[0] === atual ? ' aria-current="page"' : "") + '><span class="ic" aria-hidden="true">' + icone(i[0]) + "</span>" + i[1] + "</a>";
+        return '<a href="#/' + i[0] + '"' + (i[0] === atual ? ' aria-current="page"' : "") + '><span class="ic" aria-hidden="true">' + icone(i[0]) + (i[0] === "body" && !bodyAberto ? '<span class="cadeado">' + icone("cadeado") + "</span>" : "") + "</span>" + i[1] + (i[0] === "body" && !bodyAberto ? '<span class="so-leitor">, faz parte do Myndra365</span>' : "") + "</a>";
       }).join("") +
       "</nav>"
     );
@@ -337,6 +349,15 @@
       '<p class="suave" style="margin-top:8px">' + esc(texto) + "</p></div>" +
       '<button class="sair" id="sair">Sair da conta</button></main>' + abas(aba);
     document.getElementById("sair").addEventListener("click", sair);
+  }
+
+  function telaBodyFechado() {
+    app.innerHTML =
+      '<main class="tela">' + cabecalhoMarca() +
+      '<div class="card"><div class="rotulo">Life Body</div><h2>Faz parte do Myndra365</h2>' +
+      '<p class="suave" style="margin-top:8px">Um espaço para acompanhar o seu corpo no seu ritmo: sintomas, ciclo, hábitos, medicamentos e anotações.</p></div>' +
+      '<a class="voltar" href="#/inicio">‹ Início</a></main>' + abas("body");
+    window.scrollTo(0, 0);
   }
 
   /* ---------- dados ---------- */
@@ -411,19 +432,21 @@
 
   async function telaFlow(user) {
     telaCarregando();
-    var ra = await sb.from("acessos_flow").select("macrofase_id,inicio_em").eq("status", "ativo").order("inicio_em", { ascending: true }).limit(1).maybeSingle();
+    var ra = await sb.from("acessos_flow").select("macrofase_id,tipo,inicio_em").eq("status", "ativo").order("inicio_em", { ascending: true }).limit(1).maybeSingle();
     if (!ra.data) { location.hash = "#/escolher"; return; }
     var foco = FOCOS.filter(function (f) { return f.id === ra.data.macrofase_id; })[0] || FOCOS[0];
     var dias = Math.max(0, diasEntre(dataLocalISO(ra.data.inicio_em), hojeISO()));
     var semana = Math.floor(dias / 7) + 1;
+    var gratis = ra.data.tipo === "gratuito";
+    var limite = gratis ? SEMANAS_GRATIS : 6;
     var registros = 0;
-    if (semana <= 6) {
+    if (semana <= limite) {
       var rr = await sb.from("rituals_semanas").select("numero").eq("macrofase_id", ra.data.macrofase_id).order("numero", { ascending: true }).limit(semana);
       var atual = rr.data && rr.data.length ? rr.data[rr.data.length - 1] : null;
       if (atual) { var rd = await sb.rpc("dias_com_registro", { p_semana: atual.numero }); registros = rd.data || 0; }
     }
     var escritosPorSemana = {};
-    for (var w = 1; w <= Math.min(semana, 6); w++) {
+    for (var w = 1; w <= Math.min(semana, limite); w++) {
       if (!window.MYNDRA_FLOW[foco.id + "-" + w]) continue;
       var ds = await dadosSemana(foco.id, w);
       if (ds) escritosPorSemana[w] = diasEscritos(ds.textos);
@@ -431,8 +454,10 @@
     var certo = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
     var itens = foco.semanas.map(function (palavra, i) {
       var n = i + 1;
-      var estado = n < semana ? "feita" : (n === semana ? "atual" : "futura");
-      var sub = estado === "atual" ? (registros === 1 ? "1 dia com registro" : registros + " dias com registro")
+      var fechada = n > limite;
+      var estado = fechada ? "futura" : n < semana ? "feita" : (n === semana ? "atual" : "futura");
+      var sub = fechada ? "Faz parte do Myndra365"
+        : estado === "atual" ? (registros === 1 ? "1 dia com registro" : registros + " dias com registro")
         : estado === "feita" ? "Semana concluída"
         : (n === semana + 1 ? "Chega no domingo, às 18:08" : "Em breve");
       var rot = estado === "atual" ? "Esta semana · Semana " + n : "Semana " + n;
@@ -453,13 +478,13 @@
       return '<div class="lt-fase">' + (a * 2 + f + 1) + ". " + esc(FASES[a][f]) + "</div>" + html;
     }).join("");
     var reflexao = '<div class="lt-item"><span class="lt-no reflexao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg></span>' +
-      '<div class="lt-cartao futura"><span class="lt-txt"><span class="lt-rot">Semana de reflexão</span><span class="lt-nome">Olhar para trás</span><span class="lt-sub">Fecha o seu Life Flow</span></span></div></div>';
+      '<div class="lt-cartao futura"><span class="lt-txt"><span class="lt-rot">Semana de reflexão</span><span class="lt-nome">Olhar para trás</span><span class="lt-sub">' + (gratis ? "Faz parte do Myndra365" : "Fecha o seu Life Flow") + '</span></span></div></div>';
     app.innerHTML =
       '<main class="tela" style="' + corDoFlow(foco.id) + '">' + cabecalhoMarca() +
-      '<div style="margin-top:22px">' + topoFlow(foco.id, semana, "Seu primeiro Life Flow", foco.nome) + "</div>" +
-      '<p class="suave" style="margin-top:8px;font-size:14.5px">Seis semanas, uma de cada vez, e uma semana final para olhar para trás. Com acesso a tudo.</p>' +
+      '<div style="margin-top:22px">' + topoFlow(foco.id, Math.min(semana, limite), "Seu primeiro Life Flow", foco.nome) + "</div>" +
+      '<p class="suave" style="margin-top:8px;font-size:14.5px">' + (gratis ? "Três semanas gratuitas, uma de cada vez, com o Life Flow e o Life Ritual." : "Seis semanas, uma de cada vez, e uma semana final para olhar para trás.") + "</p>" +
       '<div class="linha-tempo">' + itens + reflexao + "</div>" +
-      '<div class="nota-areia">Quando as seis semanas terminarem, você decide se o Myndra365 é para você. O que você viveu fica guardado.</div>' +
+      (gratis ? '<div class="nota-areia">' + (semana > limite ? "As suas três semanas gratuitas foram concluídas." : "Quando as três semanas terminarem, você decide se o Myndra365 é para você.") + " O que você viveu fica guardado.</div>" : "") +
       '<p class="bordao">Todas estamos em movimento, cada uma na sua semana.</p></main>' + abas("flow");
     window.scrollTo(0, 0);
   }
@@ -494,14 +519,14 @@
 
   async function telaFlowSemana(user, n) {
     telaCarregando();
-    var ra = await sb.from("acessos_flow").select("macrofase_id,inicio_em").eq("status", "ativo").order("inicio_em", { ascending: true });
+    var ra = await sb.from("acessos_flow").select("macrofase_id,tipo,inicio_em").eq("status", "ativo").order("inicio_em", { ascending: true });
     if (!ra.data || !ra.data.length) { location.hash = "#/escolher"; return; }
     var acesso = ra.data[0];
     var macro = acesso.macrofase_id;
     var c = window.MYNDRA_FLOW[macro + "-" + n];
     var dias = Math.max(0, diasEntre(dataLocalISO(acesso.inicio_em), hojeISO()));
     var semana = Math.floor(dias / 7) + 1;
-    if (!c || n > semana) { location.hash = "#/flow"; return; }
+    if (!c || n > semana || (acesso.tipo === "gratuito" && n > SEMANAS_GRATIS)) { location.hash = "#/flow"; return; }
     var foco = FOCOS.filter(function (f) { return f.id === macro; })[0];
     var sem = await dadosSemana(macro, n);
     if (!sem) {
@@ -1437,10 +1462,11 @@
 
   async function telaRitual(user) {
     telaCarregando();
-    var ra = await sb.from("acessos_flow").select("macrofase_id,inicio_em").eq("status", "ativo").order("inicio_em", { ascending: true }).limit(1).maybeSingle();
+    var ra = await sb.from("acessos_flow").select("macrofase_id,tipo,inicio_em").eq("status", "ativo").order("inicio_em", { ascending: true }).limit(1).maybeSingle();
     if (!ra.data) { location.hash = "#/escolher"; return; }
     var dias = Math.max(0, diasEntre(dataLocalISO(ra.data.inicio_em), hojeISO()));
     var semana = Math.floor(dias / 7) + 1;
+    if (ra.data.tipo === "gratuito" && semana > SEMANAS_GRATIS) { location.hash = "#/inicio"; return; }
     var rr = await sb.from("rituals_semanas").select("*").eq("macrofase_id", ra.data.macrofase_id).order("numero", { ascending: true }).limit(semana);
     var r = rr.data && rr.data.length ? rr.data[rr.data.length - 1] : null;
     if (!r) { location.hash = "#/inicio"; return; }
@@ -1509,7 +1535,7 @@
         (prioridade ? '<span class="tag">Prioridade do seu mapa</span>' : "") +
         (travado ? '<span class="tag tag-cinza">Faz parte do Myndra365</span>' : "") +
         '<span class="foco-nome">' + esc(f.nome) + "</span>" +
-        '<span class="foco-sem">' + esc(f.semanas.join(" · ")) + "</span>" +
+        '<span class="foco-sem">' + esc(f.semanas.slice(0, SEMANAS_GRATIS).join(" · ")) + "</span>" +
         "</button>"
       );
     }
@@ -1525,8 +1551,8 @@
 
     app.innerHTML =
       '<main class="tela">' + cabecalhoMarca() +
-      '<h1 class="saudacao" style="font-size:28px">Escolha o foco das suas 6 primeiras semanas.</h1>' +
-      '<p class="suave saudacao-sub">É a sua escolha gratuita, com acesso a tudo: Ritual, Flow e Life Body. Você escolhe uma vez, e depois acompanhamos o seu movimento, uma semana de cada vez.</p>' +
+      '<h1 class="saudacao" style="font-size:28px">Escolha o foco das suas 3 primeiras semanas.</h1>' +
+      '<p class="suave saudacao-sub">É a sua escolha gratuita, com o Life Ritual e o Life Flow. Você escolhe uma vez, e depois acompanhamos o seu movimento, uma semana de cada vez.</p>' +
       '<div class="focos">' + ordenados.map(cartao).join("") + "</div>" +
       '<p id="msg" class="msg" role="status"></p>' +
       '<a class="sair" href="#/inicio" style="display:block;text-align:center">Voltar</a>' +
@@ -1541,7 +1567,7 @@
           '<div class="folha-caixa" role="dialog" aria-modal="true">' +
           '<div class="rotulo">Sua escolha</div>' +
           "<h2>" + esc(f.nome) + "</h2>" +
-          '<p class="suave" style="margin-top:8px">Você começa hoje as suas 6 primeiras semanas neste foco. Essa escolha gratuita é única, então vale respirar antes de confirmar.</p>' +
+          '<p class="suave" style="margin-top:8px">Você começa hoje as suas 3 primeiras semanas neste foco. Essa escolha gratuita é única, então vale respirar antes de confirmar.</p>' +
           '<button class="btn" id="ok" type="button">Começar este Flow</button>' +
           '<button class="btn btn-sec" id="volta" type="button">Voltar</button>' +
           '<p id="msg2" class="msg" role="status"></p></div>';
@@ -1606,10 +1632,16 @@
     var humores = HUMORES;
 
     var cartaoRitual = "";
-    if (!d.acesso) {
+    var fimGratis = !!(d.acesso && d.acesso.tipo === "gratuito" && d.semana > SEMANAS_GRATIS);
+    if (fimGratis) {
+      cartaoRitual =
+        '<div class="card"><div class="rotulo">Life Flow</div><h2>As suas três semanas gratuitas foram concluídas</h2>' +
+        '<p class="suave" style="margin-top:8px">O que você viveu fica guardado. As próximas semanas fazem parte do Myndra365.</p>' +
+        '<a class="btn" href="#/flow" style="display:block;text-align:center;text-decoration:none">Rever o meu Life Flow</a></div>';
+    } else if (!d.acesso) {
       cartaoRitual =
         '<div class="card"><div class="rotulo">Life Ritual</div><h2>Seu Ritual começa quando você escolher seu Flow</h2>' +
-        '<p class="suave" style="margin-top:8px">Escolha o foco das suas 6 primeiras semanas, com acesso a tudo.</p>' +
+        '<p class="suave" style="margin-top:8px">Escolha o foco das suas 3 primeiras semanas, gratuitas.</p>' +
         '<a class="btn" href="#/escolher" style="display:block;text-align:center;text-decoration:none">Escolher meu Flow</a></div>';
     } else if (d.ritual) {
       cartaoRitual =
@@ -1621,7 +1653,7 @@
     }
 
     var cartaoPasso = "";
-    if (d.acesso) {
+    if (d.acesso && !fimGratis) {
       var pontos = "";
       var letras = ["D", "S", "T", "Q", "Q", "S", "S"];
       var base = d.acesso && d.acesso.inicio_em ? new Date(dataLocalISO(d.acesso.inicio_em) + "T12:00:00") : new Date();
@@ -1671,7 +1703,9 @@
     if (!inicialNome) {
       try { var rn = await sb.from("perfis").select("nome").eq("id", usuario.id).maybeSingle(); var nn = rn.data && rn.data.nome ? rn.data.nome : (usuario.email || ""); inicialNome = nn.trim().charAt(0).toUpperCase(); } catch (e) {}
     }
+    await verBody(usuario);
     var r = rota();
+    if (/^body(\/|$)/.test(r) && !bodyAberto) return telaBodyFechado();
     if (r === "escolher") return telaEscolherFlow(usuario);
     if (r === "ritual") return telaRitual(usuario);
     if (r === "flow") return telaFlow(usuario);
