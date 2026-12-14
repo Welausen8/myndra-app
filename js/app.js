@@ -539,7 +539,23 @@
 
     var rp = await sb.from("perfis").select("prioridade_1,prioridade_2").eq("id", user.id).maybeSingle();
     var doMapa = rp.data && (rp.data.prioridade_1 === macro || rp.data.prioridade_2 === macro);
-    var abertura = ra.data.length > 1 ? c.abertura.outroFlow : (doMapa ? c.abertura.lifesense : "");
+    var abertura = !c.abertura ? "" : ra.data.length > 1 ? c.abertura.outroFlow : (doMapa ? c.abertura.lifesense : "");
+
+    // o que ela escreveu em semanas anteriores e esta semana pede para reler
+    var antigos = {};
+    var pedidas = [];
+    c.dias.forEach(function (d) { (d.antes || []).forEach(function (x) { if (pedidas.indexOf(x.semana) < 0) pedidas.push(x.semana); }); });
+    for (var j = 0; j < pedidas.length; j++) {
+      var anterior = await dadosSemana(macro, pedidas[j]);
+      if (anterior) antigos[pedidas[j]] = anterior.textos;
+    }
+    function blocoAntes(d) {
+      var itens = (d.antes || []).map(function (x) {
+        var t = ((antigos[x.semana] || {})["d" + x.dia] || "").trim();
+        return t ? '<p class="reler-t"><strong>' + esc(x.rotulo) + "</strong> " + esc(t) + "</p>" : "";
+      }).join("");
+      return itens ? '<div class="reler">' + itens + "</div>" : "";
+    }
 
     function ps(lista) { return lista.map(function (t) { return '<p class="lin">' + t + "</p>"; }).join(""); }
     function secao(titulo, corpo, aberta) {
@@ -552,10 +568,11 @@
         '<summary><span class="tarefa-dia">Dia ' + k + '</span><span class="tarefa-txt"><span class="tarefa-t">' + esc(d.titulo) + '</span><span class="tarefa-s">' +
         (k === diaHoje ? "Hoje" : "") + '<span class="dia-ok">' + (feito ? (k === diaHoje ? " · " : "") + "Escrito" : "") + "</span></span></span></summary>" +
         '<div class="corpo"><p class="lin">' + esc(d.texto) + "</p>" +
+        blocoAntes(d) +
         (d.reler ? '<div class="reler" data-reler="' + d.reler.join(",") + '"></div>' : "") +
         '<textarea class="campo-obs" data-campo="d' + k + '" rows="' + (d.linhas || 5) + '" aria-label="Seu texto do dia ' + k + '" placeholder="Escreva aqui...">' + esc(ler("d" + k)) + "</textarea>" +
         '<label for="p' + n + "-" + k + '">Hoje eu percebi...</label><input type="text" id="p' + n + "-" + k + '" data-campo="p' + k + '" value="' + esc(ler("p" + k)) + '">' +
-        (k === 7 ? '<section class="subir"><div class="rotulo">Para refletir, com o retrato pronto</div>' + c.refletir.map(function (t) { return '<p class="lin">' + esc(t) + "</p>"; }).join("") + "</section>" + blocoImagens() : "") + "</div></details>";
+        (k === 7 ? '<section class="subir"><div class="rotulo">' + esc(c.refletirTitulo || "Para refletir, com o retrato pronto") + '</div>' + c.refletir.map(function (t) { return '<p class="lin">' + esc(t) + "</p>"; }).join("") + "</section>" + blocoImagens() : "") + "</div></details>";
     }).join("");
 
     app.innerHTML =
@@ -574,7 +591,7 @@
       "</main>" + abas("flow");
 
     function montarReler() {
-      app.querySelectorAll(".reler").forEach(function (el) {
+      app.querySelectorAll(".reler[data-reler]").forEach(function (el) {
         var itens = el.dataset.reler.split(",").map(function (k) {
           var t = ler("d" + k).trim();
           return t ? '<p class="reler-t"><strong>Dia ' + k + "</strong> " + esc(t) + "</p>" : "";
