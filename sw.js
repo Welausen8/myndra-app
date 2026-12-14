@@ -1,12 +1,13 @@
 // Service worker simples: guarda a "casca" do app para abrir rapido.
 // Dados do Supabase nunca ficam em cache.
-const VERSAO = "myndra-v32";
+const VERSAO = "myndra-v35";
 const CASCA = [
   "./",
   "index.html",
   "css/app.css",
   "js/config.js",
   "js/app.js",
+  "js/flow-conteudo.js",
   "js/vendor/supabase.js",
   "manifest.webmanifest",
   "icons/icon-192.png",
@@ -28,6 +29,7 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  if (url.pathname.indexOf("/api/") !== -1) return; // fotos das usuárias nunca ficam guardadas no aparelho
   // rede primeiro, cache como reserva (assim atualizacoes chegam logo)
   e.respondWith(
     fetch(e.request, { cache: "no-cache" })

@@ -402,3 +402,71 @@ button.cal-fert.cal-hoje { box-shadow: inset 0 0 0 1.5px var(--salvia-borda), 0 
 
 .aviso-cuidado p { margin: 0 0 8px; }
 .aviso-cuidado p:last-child { margin-bottom: 0; }
+
+/* Life Flow: a semana */
+.card-tarefa { background: var(--lavanda-suave); border-color: var(--lavanda); }
+.card-tarefa .lin { font-size: 15px; line-height: 1.55; margin-top: 10px; }
+.passos { margin: 4px 0 0; padding-left: 20px; font-size: 15px; line-height: 1.55; }
+.passos li { margin-top: 8px; }
+.secao .lin.exemplo { font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.4; }
+.dia-flow { background: #fff; border: 1px solid var(--borda); border-radius: 16px; }
+.dia-flow.hoje { border: 1.5px solid var(--lavanda); }
+.dia-flow summary { list-style: none; cursor: pointer; display: flex; gap: 12px; align-items: center; padding: 12px 14px; }
+.dia-flow summary::-webkit-details-marker { display: none; }
+.dia-flow summary .tarefa-txt { flex: 1; }
+.dia-flow summary::after { content: "+"; color: var(--lavanda-escura); font-size: 20px; }
+.dia-flow[open] summary::after { content: "–"; }
+.dia-flow .corpo { padding: 0 14px 16px; }
+.dia-flow .lin { font-size: 15px; line-height: 1.55; margin-bottom: 6px; }
+.reler { margin-top: 10px; }
+.reler:not(:empty) { background: var(--fundo-suave); border-radius: 14px; padding: 12px; }
+.reler-t { font-size: 13.5px; margin-top: 6px; color: var(--texto-2); white-space: pre-line; }
+
+/* Life Flow: mandala e cor de cada Flow */
+.topo-flow { display: flex; align-items: center; gap: 12px; }
+.topo-flow > div { flex: 1; min-width: 0; }
+.topo-flow .titulo-pg { font-size: 34px; }
+.mandala { width: 128px; height: 128px; flex: none; font-family: var(--sans); }
+.mandala-m { font-family: var(--serif); }
+.selo-fase { display: inline-block; margin-top: 10px; background: var(--flow); color: #fff; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; }
+.lt-fase { position: relative; z-index: 1; background: #fff; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--floresta); border-left: 4px solid var(--flow); padding: 6px 10px; margin-top: 6px; }
+.tela[style*="--flow"] .lt-cartao.atual { background: var(--flow-suave); border-color: var(--flow); }
+.tela[style*="--flow"] .lt-no.atual { background: var(--flow-suave); border-color: var(--flow); }
+.tela[style*="--flow"] .lt-no.atual::after { background: var(--flow); }
+.tela[style*="--flow"] .card-tarefa { background: var(--flow-suave); border-color: var(--flow); }
+.tela[style*="--flow"] .dia-flow.hoje { border-color: var(--flow); }
+.tela[style*="--flow"] .tarefa-dia { background: var(--flow-suave); }
+
+/* a barra de abas fica sempre por cima da linha do tempo */
+.abas { z-index: 5; }
+
+/* Life Bloom */
+.subir { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--borda); }
+.subir h3 { font-size: 22px; margin-bottom: 6px; }
+.miniaturas { display: flex; gap: 10px; margin-top: 14px; }
+.mini { position: relative; width: 84px; height: 84px; border-radius: 14px; overflow: hidden; border: 0; padding: 0; background: var(--lavanda-suave); }
+.mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mini span { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; background: #fff; line-height: 22px; }
+.mini.mais { display: grid; place-items: center; font-size: 30px; color: var(--lavanda-escura); border: 1.5px dashed var(--lavanda); cursor: pointer; margin: 0; }
+.mini.mais input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.pergunta { font-weight: 600; font-size: 14px; margin-top: 16px; }
+.quem { display: flex; gap: 8px; margin-top: 8px; }
+.quem button { flex: 1; background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 10px 6px; color: var(--texto); }
+.quem button strong { display: block; font-size: 13px; }
+.quem button span { display: block; font-size: 11px; color: var(--texto-2); margin-top: 2px; }
+.quem button[aria-pressed="true"] { border-color: var(--lavanda-escura); background: var(--lavanda-suave); }
+.mural { display: flex; gap: 10px; margin-top: 18px; align-items: flex-start; }
+.mural > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.foto { position: relative; margin: 0; border-radius: 16px; overflow: hidden; background: var(--areia); }
+.foto img { width: 100%; display: block; }
+.foto figcaption { position: absolute; left: 8px; bottom: 8px; background: rgba(255,255,255,.92); border-radius: 12px; padding: 4px 10px; font-size: 12px; }
+.foto button { position: absolute; right: 8px; top: 8px; background: rgba(255,255,255,.92); border: 0; border-radius: 12px; padding: 4px 9px; font-size: 12px; color: var(--texto); }
+.foto .flor { top: auto; bottom: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; padding: 7px; }
+.foto .flor svg, .recebeu svg { width: 100%; height: 100%; fill: none; stroke: var(--lavanda-escura); stroke-width: 1.4; }
+.foto .flor[aria-pressed="true"] { background: var(--lavanda-suave); }
+.foto .flor[aria-pressed="true"] svg { fill: var(--lavanda); }
+.recebeu { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 5px; align-items: center; background: rgba(255,255,255,.92); border-radius: 12px; padding: 4px 9px; font-size: 11px; }
+.recebeu svg { width: 14px; height: 14px; fill: var(--lavanda); }
+.foto img[data-foto]:not([src]) { min-height: 150px; }
+.aprovar img { width: 100%; display: block; border-radius: 12px; min-height: 120px; margin-bottom: 8px; }
+.aprovar .btn { margin-top: 10px; }

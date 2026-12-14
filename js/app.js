@@ -219,11 +219,17 @@
       (recuperar ? '<div class="card"><div class="rotulo">Você entrou</div><h2>Agora crie uma nova senha</h2><p class="suave" style="margin-top:6px">Assim, da próxima vez você entra com e-mail e senha.</p></div>' : "") +
       '<div class="card" id="cartao-voce"><div class="rotulo">Você</div><h2>' + esc(user.email || "") + "</h2></div>" +
       '<div class="card" id="cartao-foco" hidden></div>' +
+      '<div class="card" id="cartao-aprovar" hidden><div class="rotulo">Life Bloom</div><h2>Imagens para aprovar</h2><a class="btn" href="#/aprovar" style="display:block;text-align:center;text-decoration:none">Abrir a fila</a></div>' +
       '<div class="card" id="cartao-senha"></div>' +
       '<div class="card"><div class="rotulo">Privacidade</div><h2>Seus dados são seus</h2>' +
-      '<p class="suave" style="margin-top:6px">O que você escreve e o que registra no Life Body só você vê. Em breve você poderá escolher, de forma anônima e sempre começando desligado, se quer ajudar a Myndra a entender melhor como o app é usado.</p></div>' +
+      '<p class="suave" style="margin-top:6px">O que você escreve e o que registra no Life Body só você vê. As imagens que você compartilha em Life Bloom aparecem para as outras mulheres depois de aprovadas. Em breve você poderá escolher, de forma anônima e sempre começando desligado, se quer ajudar a Myndra a entender melhor como o app é usado.</p></div>' +
       '<button class="sair" id="sair">Sair da conta</button></main>' + abas("perfil");
     document.getElementById("sair").addEventListener("click", sair);
+
+    sb.rpc("sou_administradora").then(function (r) {
+      var ca = document.getElementById("cartao-aprovar");
+      if (ca && r.data === true) ca.hidden = false;
+    });
 
     (async function () {
       try {
@@ -300,6 +306,7 @@
     inicio: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path>',
     flow: '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>',
     body: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>',
+    "life-bloom": '<rect x="3" y="3" width="8" height="11" rx="2"></rect><rect x="13" y="3" width="8" height="7" rx="2"></rect><rect x="3" y="16" width="8" height="5" rx="2"></rect><rect x="13" y="12" width="8" height="9" rx="2"></rect>',
     perfil: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>'
   };
 
@@ -311,7 +318,8 @@
     var itens = [
       ["inicio", "Início"],
       ["flow", "Life Flow"],
-      ["body", "Life Body"]
+      ["body", "Life Body"],
+      ["life-bloom", "Life Bloom"]
     ];
     return (
       '<nav class="abas" aria-label="Navegação">' +
@@ -370,6 +378,37 @@
   }
 
   /* ---------- Life Flow (linha do tempo das semanas) ---------- */
+  /* ---------- mandala Myndra365: cada Flow com sua cor ---------- */
+  var CORES = ["#7E5AAE", "#90712C", "#70875A", "#333D29", "#D5A021", "#A49694"];
+  var CORES_SUAVES = ["#EDE6F6", "#F4EEDD", "#E9EFE3", "#E6E8E1", "#FBF2D9", "#F1ECEB"];
+  var ORDEM_MANDALA = [1, 2, 3, 4, 5, 6]; // id da macrofase na ordem da mandala
+  var FASES = [
+    ["Identidade e Essência", "Ciclo Emocional Consciente"],
+    ["Clareza e Direcionamento", "Atualização Interna"],
+    ["Autocuidado e Corpo", "Ritmo Energético Saudável"],
+    ["Espiritualidade e Intuição", "Legado em Construção"],
+    ["Carreira e Vocação", "Riqueza e Relação com o Dinheiro"],
+    ["Laços de Origem", "Vínculos Escolhidos"]
+  ];
+  function mandala(area, fase) {
+    function pt(r, a) { var t = (a - 90) * Math.PI / 180; return (100 + r * Math.cos(t)).toFixed(1) + "," + (100 + r * Math.sin(t)).toFixed(1); }
+    function arco(r0, r1, a0, a1) { return "M" + pt(r1, a0) + " A" + r1 + "," + r1 + " 0 0 1 " + pt(r1, a1) + " L" + pt(r0, a1) + " A" + r0 + "," + r0 + " 0 0 0 " + pt(r0, a0) + " Z"; }
+    var h = '<svg class="mandala" viewBox="0 0 200 200" role="img" aria-label="Mandala Myndra365, fase ' + (area * 2 + fase + 1) + ' em destaque">';
+    for (var i = 0; i < 12; i++) {
+      var atual = i === area * 2 + fase;
+      h += '<path d="' + arco(36, 86, i * 30, (i + 1) * 30) + '" fill="' + (atual ? CORES[area] : (Math.floor(i / 2) === area ? CORES_SUAVES[area] : "#fff")) + '" stroke="#CFC8B8" stroke-width="1"></path>';
+      var p = pt(64, i * 30 + 15).split(",");
+      h += '<text x="' + p[0] + '" y="' + (Number(p[1]) + 4.5).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="600" fill="' + (atual ? "#fff" : "#5F6054") + '">' + (i + 1) + "</text>";
+    }
+    for (var a = 0; a < 6; a++) h += '<path d="' + arco(90, a === area ? 99 : 93, a * 60 + 2, (a + 1) * 60 - 2) + '" fill="' + CORES[a] + '"></path>';
+    return h + '<text x="100" y="106" text-anchor="middle" font-size="17" font-weight="600" fill="#6A5BB5" class="mandala-m">Myndra</text></svg>';
+  }
+  function corDoFlow(macro) { var a = ORDEM_MANDALA.indexOf(macro); return "--flow:" + CORES[a] + ";--flow-suave:" + CORES_SUAVES[a]; }
+  function topoFlow(macro, semana, rotulo, titulo) {
+    var a = ORDEM_MANDALA.indexOf(macro), f = semana > 3 ? 1 : 0;
+    return '<div class="topo-flow"><div><div class="rotulo">' + esc(rotulo) + '</div><h1 class="titulo-pg">' + esc(titulo) + '</h1><span class="selo-fase">' + (a * 2 + f + 1) + ". " + esc(FASES[a][f]) + "</span></div>" + mandala(a, f) + "</div>";
+  }
+
   async function telaFlow(user) {
     telaCarregando();
     var ra = await sb.from("acessos_flow").select("macrofase_id,inicio_em").eq("status", "ativo").order("inicio_em", { ascending: true }).limit(1).maybeSingle();
@@ -383,6 +422,12 @@
       var atual = rr.data && rr.data.length ? rr.data[rr.data.length - 1] : null;
       if (atual) { var rd = await sb.rpc("dias_com_registro", { p_semana: atual.numero }); registros = rd.data || 0; }
     }
+    var escritosPorSemana = {};
+    for (var w = 1; w <= Math.min(semana, 6); w++) {
+      if (!window.MYNDRA_FLOW[foco.id + "-" + w]) continue;
+      var ds = await dadosSemana(foco.id, w);
+      if (ds) escritosPorSemana[w] = diasEscritos(ds.textos);
+    }
     var certo = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
     var itens = foco.semanas.map(function (palavra, i) {
       var n = i + 1;
@@ -393,19 +438,347 @@
       var rot = estado === "atual" ? "Esta semana · Semana " + n : "Semana " + n;
       var miolo = '<span class="lt-txt"><span class="lt-rot">' + esc(rot) + '</span><span class="lt-nome">' + esc(palavra) + '</span><span class="lt-sub">' + esc(sub) + "</span></span>" +
         (estado === "atual" ? '<span class="lt-seta" aria-hidden="true">›</span>' : "");
+      var temConteudo = estado !== "futura" && window.MYNDRA_FLOW[foco.id + "-" + n];
+      if (temConteudo) {
+        var escritos = escritosPorSemana[n] || 0;
+        if (escritos) miolo = miolo.replace('<span class="lt-sub">' + esc(sub), '<span class="lt-sub">' + esc(escritos === 1 ? "1 dia escrito" : escritos + " dias escritos"));
+        if (estado !== "atual") miolo += '<span class="lt-seta" aria-hidden="true">›</span>';
+        return '<div class="lt-item"><span class="lt-no ' + estado + '">' + (estado === "feita" ? certo : "") + '</span><a class="lt-cartao ' + estado + '" href="#/flow/semana/' + n + '">' + miolo + "</a></div>";
+      }
       return '<div class="lt-item"><span class="lt-no ' + estado + '">' + (estado === "feita" ? certo : "") + "</span>" +
         (estado === "atual" ? '<a class="lt-cartao ' + estado + '" href="#/ritual">' + miolo + "</a>" : '<div class="lt-cartao ' + estado + '">' + miolo + "</div>") + "</div>";
+    }).map(function (html, i) {
+      if (i !== 0 && i !== 3) return html;
+      var a = ORDEM_MANDALA.indexOf(foco.id), f = i ? 1 : 0;
+      return '<div class="lt-fase">' + (a * 2 + f + 1) + ". " + esc(FASES[a][f]) + "</div>" + html;
     }).join("");
     var reflexao = '<div class="lt-item"><span class="lt-no reflexao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg></span>' +
       '<div class="lt-cartao futura"><span class="lt-txt"><span class="lt-rot">Semana de reflexão</span><span class="lt-nome">Olhar para trás</span><span class="lt-sub">Fecha o seu Life Flow</span></span></div></div>';
     app.innerHTML =
-      '<main class="tela">' + cabecalhoMarca() +
-      '<div class="rotulo" style="margin-top:22px">Seu primeiro Life Flow</div>' +
-      '<h1 class="titulo-pg">' + esc(foco.nome) + "</h1>" +
+      '<main class="tela" style="' + corDoFlow(foco.id) + '">' + cabecalhoMarca() +
+      '<div style="margin-top:22px">' + topoFlow(foco.id, semana, "Seu primeiro Life Flow", foco.nome) + "</div>" +
       '<p class="suave" style="margin-top:8px;font-size:14.5px">Seis semanas, uma de cada vez, e uma semana final para olhar para trás. Com acesso a tudo.</p>' +
       '<div class="linha-tempo">' + itens + reflexao + "</div>" +
       '<div class="nota-areia">Quando as seis semanas terminarem, você decide se o Myndra365 é para você. O que você viveu fica guardado.</div>' +
       '<p class="bordao">Todas estamos em movimento, cada uma na sua semana.</p></main>' + abas("flow");
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Life Flow: a semana (contexto, tarefa e os 7 dias) ---------- */
+  // número da semana no calendário de 52, os 7 dias e o que ela já escreveu
+  async function dadosSemana(macro, n) {
+    var rs = await sb.from("rituals_semanas").select("numero").eq("macrofase_id", macro).order("numero", { ascending: true }).limit(n);
+    if (rs.error || !rs.data || rs.data.length < n) return null;
+    var numero = rs.data[n - 1].numero;
+    var rt = await sb.from("flow_tarefas").select("id,dia").eq("semana_numero", numero);
+    if (rt.error || !rt.data) return null;
+    var ids = {}, textos = {};
+    rt.data.forEach(function (t) { ids[t.dia] = t.id; });
+    if (rt.data.length) {
+      var rr = await sb.from("registros_tarefa").select("tarefa_id,texto,como_foi").in("tarefa_id", rt.data.map(function (t) { return t.id; }));
+      if (rr.error) return null;
+      (rr.data || []).forEach(function (r) {
+        rt.data.forEach(function (t) {
+          if (t.id === r.tarefa_id) { textos["d" + t.dia] = r.texto || ""; textos["p" + t.dia] = r.como_foi || ""; }
+        });
+      });
+    }
+    return { numero: numero, ids: ids, textos: textos };
+  }
+  function diaEscrito(textos, k) { return !!((textos["d" + k] || "").trim() || (textos["p" + k] || "").trim()); }
+  function diasEscritos(textos) {
+    var n = 0;
+    for (var d = 1; d <= 7; d++) if (diaEscrito(textos, d)) n++;
+    return n;
+  }
+
+  async function telaFlowSemana(user, n) {
+    telaCarregando();
+    var ra = await sb.from("acessos_flow").select("macrofase_id,inicio_em").eq("status", "ativo").order("inicio_em", { ascending: true });
+    if (!ra.data || !ra.data.length) { location.hash = "#/escolher"; return; }
+    var acesso = ra.data[0];
+    var macro = acesso.macrofase_id;
+    var c = window.MYNDRA_FLOW[macro + "-" + n];
+    var dias = Math.max(0, diasEntre(dataLocalISO(acesso.inicio_em), hojeISO()));
+    var semana = Math.floor(dias / 7) + 1;
+    if (!c || n > semana) { location.hash = "#/flow"; return; }
+    var foco = FOCOS.filter(function (f) { return f.id === macro; })[0];
+    var sem = await dadosSemana(macro, n);
+    if (!sem) {
+      app.innerHTML = '<main class="tela">' + cabecalhoMarca() + '<p class="suave" style="margin-top:24px">Não consegui abrir a sua semana agora. Confira a internet e tente de novo.</p><a class="voltar" href="#/flow">Voltar ao Life Flow</a></main>' + abas("flow");
+      return;
+    }
+    var textos = sem.textos;
+    function ler(campo) { return textos[campo] || ""; }
+    var diaHoje = n === semana ? (dias % 7) + 1 : 0;
+
+    var rp = await sb.from("perfis").select("prioridade_1,prioridade_2").eq("id", user.id).maybeSingle();
+    var doMapa = rp.data && (rp.data.prioridade_1 === macro || rp.data.prioridade_2 === macro);
+    var abertura = ra.data.length > 1 ? c.abertura.outroFlow : (doMapa ? c.abertura.lifesense : "");
+
+    function ps(lista) { return lista.map(function (t) { return '<p class="lin">' + t + "</p>"; }).join(""); }
+    function secao(titulo, corpo, aberta) {
+      return '<details class="secao"' + (aberta ? " open" : "") + "><summary>" + esc(titulo) + '</summary><div class="corpo">' + corpo + "</div></details>";
+    }
+    var listaDias = c.dias.map(function (d, i) {
+      var k = i + 1;
+      var feito = diaEscrito(textos, k);
+      return '<details class="dia-flow' + (k === diaHoje ? " hoje" : "") + '" data-dia="' + k + '"' + (k === diaHoje ? " open" : "") + ">" +
+        '<summary><span class="tarefa-dia">Dia ' + k + '</span><span class="tarefa-txt"><span class="tarefa-t">' + esc(d.titulo) + '</span><span class="tarefa-s">' +
+        (k === diaHoje ? "Hoje" : "") + '<span class="dia-ok">' + (feito ? (k === diaHoje ? " · " : "") + "Escrito" : "") + "</span></span></span></summary>" +
+        '<div class="corpo"><p class="lin">' + esc(d.texto) + "</p>" +
+        (d.reler ? '<div class="reler" data-reler="' + d.reler.join(",") + '"></div>' : "") +
+        '<textarea class="campo-obs" data-campo="d' + k + '" rows="' + (d.linhas || 5) + '" aria-label="Seu texto do dia ' + k + '" placeholder="Escreva aqui...">' + esc(ler("d" + k)) + "</textarea>" +
+        '<label for="p' + n + "-" + k + '">Hoje eu percebi...</label><input type="text" id="p' + n + "-" + k + '" data-campo="p' + k + '" value="' + esc(ler("p" + k)) + '">' +
+        (k === 7 ? '<section class="subir"><div class="rotulo">Para refletir, com o retrato pronto</div>' + c.refletir.map(function (t) { return '<p class="lin">' + esc(t) + "</p>"; }).join("") + "</section>" + blocoImagens() : "") + "</div></details>";
+    }).join("");
+
+    app.innerHTML =
+      '<main class="tela" style="' + corDoFlow(macro) + '">' + cabecalhoMarca() +
+      '<a class="voltar" href="#/flow">' + svgi('<path d="m15 18-6-6 6-6"></path>') + "Voltar ao Life Flow</a>" +
+      '<div style="margin-top:18px">' + topoFlow(macro, n, foco.nome + " · Semana " + n, foco.semanas[n - 1]) + "</div>" +
+      (abertura ? '<div class="nota-areia" style="margin-top:14px">' + esc(abertura) + "</div>" : "") +
+      secao("Por que olhar para isso", ps(c.porque), true) +
+      '<div class="card card-tarefa"><div class="rotulo">Sua tarefa da semana</div><h2>' + esc(c.resumo) + "</h2>" + ps(c.tarefa) + "</div>" +
+      secao("Como fazer", '<ol class="passos">' + c.como.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>", false) +
+      secao("Um exemplo", '<p class="lin exemplo">' + esc(c.exemplo) + "</p>", false) +
+      '<h2 class="titulo-sec">Sua semana</h2><p class="suave" style="margin-top:4px">Um pedaço por dia. O que ficar para depois continua com você.</p>' +
+      '<div class="tarefas">' + listaDias + "</div>" +
+      '<p class="humor-ok" id="flow-ok" role="status"></p><p class="suave pequeno" style="margin-top:6px">O que você escreve fica guardado na sua conta.</p>' +
+      '<div class="card"><div class="rotulo">O que você leva desta semana</div><p style="font-size:15px">' + esc(c.leva) + "</p></div>" +
+      "</main>" + abas("flow");
+
+    function montarReler() {
+      app.querySelectorAll(".reler").forEach(function (el) {
+        var itens = el.dataset.reler.split(",").map(function (k) {
+          var t = ler("d" + k).trim();
+          return t ? '<p class="reler-t"><strong>Dia ' + k + "</strong> " + esc(t) + "</p>" : "";
+        }).join("");
+        el.innerHTML = itens ? '<div class="rotulo">O que você escreveu</div>' + itens : "";
+      });
+    }
+    montarReler();
+    ligarImagens(user, sem.numero);
+
+    var espera = {};
+    async function guardar(k) {
+      clearTimeout(espera[k]); delete espera[k];
+      var aviso = document.getElementById("flow-ok");
+      var r = await sb.from("registros_tarefa").upsert(
+        { perfil_id: user.id, tarefa_id: sem.ids[k], texto: ler("d" + k), como_foi: ler("p" + k), atualizado_em: new Date().toISOString() },
+        { onConflict: "perfil_id,tarefa_id" });
+      if (aviso) aviso.textContent = r.error ? "Não consegui guardar agora. Não saia da página e tente escrever mais um pouco." : "Guardado.";
+    }
+    app.querySelectorAll("[data-campo]").forEach(function (campo) {
+      var bloco = campo.closest(".dia-flow"), k = Number(bloco.dataset.dia);
+      campo.addEventListener("input", function () {
+        textos[campo.dataset.campo] = campo.value;
+        bloco.querySelector(".dia-ok").textContent = diaEscrito(textos, k) ? (k === diaHoje ? " · " : "") + "Escrito" : "";
+        clearTimeout(espera[k]);
+        espera[k] = setTimeout(function () { guardar(k); }, 900);
+      });
+      campo.addEventListener("change", function () { if (espera[k]) guardar(k); montarReler(); });
+    });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Life Bloom: imagens da semana ---------- */
+  var MAX_IMAGENS = 3, fotosAbertas = {};
+  async function pedirFoto(caminho, opcoes) {
+    var s = await sb.auth.getSession();
+    opcoes = opcoes || {};
+    opcoes.headers = { "X-Myndra-Token": s.data.session ? s.data.session.access_token : "" };
+    return fetch("api/foto.php?" + caminho, opcoes);
+  }
+  // as fotos só saem do servidor com o login, e só são baixadas quando chegam perto da tela
+  function carregarFotos(area) {
+    async function abrir(img) {
+      var id = img.dataset.foto;
+      try {
+        if (!fotosAbertas[id]) {
+          var r = await pedirFoto("a=ver&id=" + id);
+          if (!r.ok) throw new Error();
+          fotosAbertas[id] = URL.createObjectURL(await r.blob());
+        }
+        img.src = fotosAbertas[id];
+      } catch (e) { img.alt = "Não foi possível carregar a imagem"; }
+    }
+    var imgs = area.querySelectorAll("img[data-foto]");
+    if (!window.IntersectionObserver) { imgs.forEach(abrir); return; }
+    var olho = new IntersectionObserver(function (itens) {
+      itens.forEach(function (i) { if (i.isIntersecting) { olho.unobserve(i.target); abrir(i.target); } });
+    }, { rootMargin: "300px" });
+    imgs.forEach(function (i) { olho.observe(i); });
+  }
+  // redesenha a foto menor: pesa menos e não leva junto local, data nem modelo do celular
+  function reduzirImagem(arquivo) {
+    return new Promise(function (ok, erro) {
+      var url = URL.createObjectURL(arquivo), img = new Image();
+      img.onload = function () {
+        var e = Math.min(1, 1080 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.round(img.width * e); c.height = Math.round(img.height * e);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", 0.8));
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); erro(); };
+      img.src = url;
+    });
+  }
+
+  function blocoImagens() {
+    return '<section class="subir" id="subir"></section>';
+  }
+
+  async function ligarImagens(user, semanaNumero) {
+    var el = document.getElementById("subir");
+    if (!el) return;
+    var rp = await sb.from("perfis").select("nome").eq("id", user.id).maybeSingle();
+    var nome = ((rp.data && rp.data.nome) || "").split(" ")[0];
+    var escolhidas = [], quem = "sem", apelido = "", aviso = "", enviando = false;
+    var jaEnviadas = 0;
+    async function contar() {
+      var r = await sb.from("momentos").select("id").eq("semana_numero", semanaNumero);
+      jaEnviadas = r.data ? r.data.length : 0;
+    }
+    await contar();
+    if (!el.isConnected) return;
+    try { apelido = localStorage.getItem("myndra_apelido_" + user.id) || ""; } catch (e) {}
+
+    function desenhar() {
+      var vagas = MAX_IMAGENS - jaEnviadas;
+      var opcoes = [["sem", "Sem nome", "Só a imagem aparece"], ["apelido", "Um apelido", "Você escolhe como"]];
+      if (nome) opcoes.push(["nome", esc(nome), "Só o primeiro nome"]);
+      el.innerHTML = '<div class="rotulo">Life Bloom</div><h3>As imagens da sua semana</h3>' +
+        '<p class="lin">Se quiser, escolha até ' + MAX_IMAGENS + " imagens do que você viveu ou do que representa esta semana. Não precisa explicar. Compartilhar é opcional.</p>" +
+        (jaEnviadas ? '<p class="suave pequeno" style="margin-top:10px">' + (jaEnviadas === 1 ? "1 imagem sua desta semana está" : jaEnviadas + " imagens suas desta semana estão") + ' em <a href="#/life-bloom">Life Bloom</a>.</p>' : "") +
+        (vagas > 0 ?
+          '<div class="miniaturas">' + escolhidas.map(function (s, i) { return '<button type="button" class="mini" data-tirar="' + i + '" aria-label="Tirar esta imagem"><img src="' + s + '" alt=""><span>×</span></button>'; }).join("") +
+          (escolhidas.length < vagas ? '<label class="mini mais">+<input type="file" accept="image/*" multiple id="arquivos" aria-label="Escolher imagens"></label>' : "") + "</div>" +
+          (escolhidas.length ?
+            '<p class="pergunta">Como você quer aparecer?</p><div class="quem">' +
+            opcoes.map(function (o) { return '<button type="button" data-quem="' + o[0] + '" aria-pressed="' + (quem === o[0]) + '"><strong>' + o[1] + "</strong><span>" + o[2] + "</span></button>"; }).join("") + "</div>" +
+            (quem === "apelido" ? '<input type="text" id="apelido" maxlength="20" placeholder="Seu apelido" aria-label="Seu apelido" value="' + esc(apelido) + '">' : "") +
+            '<p class="suave pequeno" style="margin-top:12px">As outras mulheres do app vão ver a imagem depois que a Myndra aprovar. Cuide para não aparecer o rosto de quem não autorizou (crianças, principalmente), endereço, documentos ou informações de saúde. Você pode apagar quando quiser.</p>' +
+            '<button type="button" class="btn" id="compartilhar">Compartilhar</button>' : "")
+          : "") +
+        '<p class="msg" role="status">' + esc(aviso) + "</p>";
+
+      var arq = el.querySelector("#arquivos");
+      if (arq) arq.addEventListener("change", async function () {
+        var lista = Array.prototype.slice.call(arq.files, 0, vagas - escolhidas.length);
+        aviso = "";
+        for (var i = 0; i < lista.length; i++) {
+          try { escolhidas.push(await reduzirImagem(lista[i])); } catch (e) { aviso = "Não consegui abrir uma das imagens. Tente outra."; }
+        }
+        desenhar();
+      });
+      el.querySelectorAll("[data-tirar]").forEach(function (b) { b.addEventListener("click", function () { escolhidas.splice(Number(b.dataset.tirar), 1); desenhar(); }); });
+      el.querySelectorAll("[data-quem]").forEach(function (b) { b.addEventListener("click", function () { quem = b.dataset.quem; aviso = ""; desenhar(); }); });
+      var ap = el.querySelector("#apelido");
+      if (ap) ap.addEventListener("input", function () { apelido = ap.value; });
+      var env = el.querySelector("#compartilhar");
+      if (env) env.addEventListener("click", async function () {
+        if (enviando) return;
+        var assinatura = quem === "nome" ? nome : (quem === "apelido" ? apelido.trim() : "");
+        if (quem === "apelido" && !assinatura) { aviso = "Escreva o apelido ou escolha outra opção."; desenhar(); return; }
+        if (quem === "apelido") { try { localStorage.setItem("myndra_apelido_" + user.id, assinatura); } catch (e) {} }
+        enviando = true; env.disabled = true; env.textContent = "Enviando...";
+        var falhou = false;
+        while (escolhidas.length && !falhou) {
+          try {
+            var dados = new FormData();
+            dados.append("foto", await (await fetch(escolhidas[0])).blob(), "foto.jpg");
+            dados.append("semana", semanaNumero);
+            dados.append("assinatura", assinatura);
+            var r = await pedirFoto("a=enviar", { method: "POST", body: dados });
+            if (!r.ok) falhou = true; else escolhidas.shift();
+          } catch (e) { falhou = true; }
+        }
+        enviando = false;
+        await contar();
+        aviso = falhou ? "Não consegui enviar agora. Tente de novo em instantes." : "Enviado. Aparece para as outras depois de aprovado.";
+        desenhar();
+      });
+    }
+    desenhar();
+  }
+
+  var FLOR = '<svg viewBox="0 0 24 24" aria-hidden="true">' + [0, 72, 144, 216, 288].map(function (a) { return '<ellipse cx="12" cy="6.5" rx="3.4" ry="5" transform="rotate(' + a + ' 12 12)"></ellipse>'; }).join("") + '<circle cx="12" cy="12" r="2.6"></circle></svg>';
+
+  async function telaEntreNos(user) {
+    telaCarregando();
+    var r = await sb.rpc("mural_entre_nos");
+    var lista = r.data || [];
+    function desenhar() {
+      var colunas = ["", ""];
+      lista.forEach(function (i, k) {
+        var situacao = i.minha
+          ? (i.situacao === "aguardando" ? "Aguardando aprovação" : (i.situacao === "recusada" ? "Não publicada" : (i.recebeu_flor ? FLOR + "Recebeu flores" : "")))
+          : "";
+        colunas[k % 2] += '<figure class="foto"><img data-foto="' + i.id + '" alt="Imagem compartilhada' + (i.assinatura ? " por " + esc(i.assinatura) : "") + '">' +
+          (i.assinatura ? "<figcaption>" + esc(i.assinatura) + "</figcaption>" : "") +
+          (i.minha ? '<button type="button" data-apagar="' + i.id + '">Apagar</button>' : '<button type="button" data-ocultar="' + i.id + '" aria-label="Ocultar e avisar a Myndra">···</button>') +
+          (i.minha ? (situacao ? '<span class="recebeu">' + situacao + "</span>" : "")
+            : '<button type="button" class="flor" data-flor="' + i.id + '" aria-pressed="' + !!i.dei_flor + '" aria-label="Deixar uma flor">' + FLOR + "</button>") + "</figure>";
+      });
+      app.innerHTML = '<main class="tela">' + cabecalhoMarca() +
+        '<div class="rotulo" style="margin-top:18px">Life Bloom</div><h1 style="font-size:32px">Semanas de muitas mulheres</h1>' +
+        '<p class="suave" style="margin-top:6px">Cada uma está na sua. Você não precisa saber o que a imagem quer dizer.</p>' +
+        (lista.length ? '<div class="mural"><div>' + colunas[0] + "</div><div>" + colunas[1] + "</div></div>"
+          : '<p class="suave" style="margin-top:18px">' + (r.error ? "Não consegui abrir as imagens agora. Tente de novo em instantes." : "Ainda não há imagens por aqui.") + "</p>") +
+        '<p class="msg" role="status" id="entre-ok"></p></main>' + abas("life-bloom");
+      carregarFotos(app);
+      function falha() { document.getElementById("entre-ok").textContent = "Não consegui agora. Tente de novo."; }
+      app.querySelectorAll("[data-flor]").forEach(function (b) { b.addEventListener("click", async function () {
+        var item = lista.filter(function (i) { return String(i.id) === b.dataset.flor; })[0];
+        var dar = !item.dei_flor;
+        var rf = dar ? await sb.from("momentos_flores").insert({ momento_id: item.id })
+          : await sb.from("momentos_flores").delete().eq("momento_id", item.id).eq("perfil_id", user.id);
+        if (rf.error) { falha(); return; }
+        item.dei_flor = dar; b.setAttribute("aria-pressed", String(dar));
+      }); });
+      app.querySelectorAll("[data-apagar]").forEach(function (b) { b.addEventListener("click", async function () {
+        if (b.dataset.certeza !== "1") { b.dataset.certeza = "1"; b.textContent = "Apagar mesmo?"; return; }
+        var ra = await pedirFoto("a=apagar&id=" + b.dataset.apagar, { method: "POST" });
+        if (!ra.ok) { falha(); return; }
+        lista = lista.filter(function (i) { return String(i.id) !== b.dataset.apagar; }); desenhar();
+      }); });
+      app.querySelectorAll("[data-ocultar]").forEach(function (b) { b.addEventListener("click", async function () {
+        if (b.dataset.certeza !== "1") { b.dataset.certeza = "1"; b.textContent = "Ocultar e avisar"; return; }
+        var rd = await sb.from("denuncias_momento").insert({ momento_id: Number(b.dataset.ocultar), denunciante_id: user.id });
+        if (rd.error) { falha(); return; }
+        lista = lista.filter(function (i) { return String(i.id) !== b.dataset.ocultar; }); desenhar();
+        document.getElementById("entre-ok").textContent = "Imagem oculta. A Myndra recebeu o aviso.";
+      }); });
+    }
+    desenhar();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- aprovação das imagens (só a administradora) ---------- */
+  async function telaAprovar() {
+    telaCarregando();
+    var r = await sb.rpc("fila_aprovacao");
+    var fila = r.data || [];
+    app.innerHTML = '<main class="tela">' + cabecalhoMarca() +
+      '<a class="voltar" href="#/perfil">Voltar ao Perfil</a>' +
+      '<div class="rotulo" style="margin-top:18px">Life Bloom</div><h1 style="font-size:32px">Para aprovar</h1>' +
+      (fila.length ? "" : '<p class="suave" style="margin-top:12px">' + (r.error ? "Não consegui abrir a fila agora." : "Nenhuma imagem esperando.") + "</p>") +
+      fila.map(function (i) {
+        return '<div class="card aprovar" data-id="' + i.id + '"><img data-foto="' + i.id + '" alt="Imagem enviada">' +
+          '<p class="suave pequeno">' + (i.assinatura ? "Assina como " + esc(i.assinatura) : "Sem nome") + " · " + esc(new Date(i.enviada_em).toLocaleDateString("pt-BR")) +
+          (i.avisos ? " · " + i.avisos + (i.avisos === 1 ? " aviso" : " avisos") : "") + "</p>" +
+          '<button type="button" class="btn" data-sim="1">' + (i.no_mural ? "Manter no mural" : "Publicar") + "</button>" +
+          '<button type="button" class="btn btn-sec" data-sim="">' + (i.no_mural ? "Tirar do mural" : "Não publicar") + "</button></div>";
+      }).join("") + '<p class="msg" role="status" id="aprovar-ok"></p></main>' + abas("perfil");
+    carregarFotos(app);
+    app.querySelectorAll(".aprovar button").forEach(function (b) { b.addEventListener("click", async function () {
+      var c = b.closest(".aprovar");
+      var rd = await sb.rpc("decidir_momento", { p_id: Number(c.dataset.id), p_publicar: !!b.dataset.sim });
+      if (rd.error) { document.getElementById("aprovar-ok").textContent = "Não consegui agora. Tente de novo."; return; }
+      c.remove();
+      document.getElementById("aprovar-ok").textContent = b.dataset.sim ? "Publicada." : "Fora do mural.";
+    }); });
     window.scrollTo(0, 0);
   }
 
@@ -1302,6 +1675,7 @@
     if (r === "escolher") return telaEscolherFlow(usuario);
     if (r === "ritual") return telaRitual(usuario);
     if (r === "flow") return telaFlow(usuario);
+    if (/^flow\/semana\/[1-6]$/.test(r)) return telaFlowSemana(usuario, Number(r.split("/")[2]));
     if (r === "body/sintomas") return telaSintomas(usuario);
     if (r === "body/todas") return telaTodas(usuario);
     if (r === "body/habitos") return telaHabitos(usuario);
@@ -1309,6 +1683,8 @@
     if (r === "body/ciclo") return telaCiclo(usuario);
     if (r === "body/medicamentos") return telaMedicamentos(usuario);
     if (r === "body/historico") return telaHistorico(usuario);
+    if (r === "life-bloom") return telaEntreNos(usuario);
+    if (r === "aprovar") return telaAprovar();
     if (r === "body") return telaBody(usuario);
     if (r === "perfil") return telaPerfil(usuario);
     return telaInicio(usuario);
