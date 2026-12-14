@@ -33,6 +33,6 @@ window.MYNDRA_FLOW = {
       { titulo: "O retrato", texto: "Releia a semana e escreva a sua página, passando pelas cinco partes. Comece por \"Neste momento, eu...\".", reler: [1, 2, 3, 4, 5, 6], linhas: 10 }
     ],
     refletir: ["O que mais define você neste momento?", "O que você não quer mais carregar?", "O que apareceu que você não esperava?"],
-    leva: "O seu retrato, datado e guardado. Você não precisava resolver nada. Na terceira semana deste Flow, vai reler essa página e perceber o que já olha de outro jeito."
+    leva: "Esta página mostra como você está agora, e não precisa resolver nada hoje. Na terceira semana, vale reler com calma: pode ser que algumas coisas já pareçam diferentes."
   }
 };

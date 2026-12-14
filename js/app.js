@@ -570,7 +570,7 @@
       '<h2 class="titulo-sec">Sua semana</h2><p class="suave" style="margin-top:4px">Um pedaço por dia. O que ficar para depois continua com você.</p>' +
       '<div class="tarefas">' + listaDias + "</div>" +
       '<p class="humor-ok" id="flow-ok" role="status"></p><p class="suave pequeno" style="margin-top:6px">O que você escreve fica guardado na sua conta.</p>' +
-      '<div class="card"><div class="rotulo">O que você leva desta semana</div><p style="font-size:15px">' + esc(c.leva) + "</p></div>" +
+      '<div class="card"><div class="rotulo">Antes de fechar a semana</div><p style="font-size:15px">' + esc(c.leva) + "</p></div>" +
       "</main>" + abas("flow");
 
     function montarReler() {
