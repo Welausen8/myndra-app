@@ -723,7 +723,7 @@
       });
       app.innerHTML = '<main class="tela">' + cabecalhoMarca() +
         '<div class="rotulo" style="margin-top:18px">Life Bloom</div><h1 style="font-size:32px">Semanas de muitas mulheres</h1>' +
-        '<p class="suave" style="margin-top:6px">Cada uma está na sua. Você não precisa saber o que a imagem quer dizer.</p>' +
+        '<p class="suave" style="margin-top:6px">Pequenos momentos, diferentes histórias, muitas formas de florescer. Compartilhe um pouco do que você viveu nesta semana e ofereça flores às experiências que tocaram você.</p>' +
         (lista.length ? '<div class="mural"><div>' + colunas[0] + "</div><div>" + colunas[1] + "</div></div>"
           : '<p class="suave" style="margin-top:18px">' + (r.error ? "Não consegui abrir as imagens agora. Tente de novo em instantes." : "Ainda não há imagens por aqui.") + "</p>") +
         '<p class="msg" role="status" id="entre-ok"></p></main>' + abas("life-bloom");
