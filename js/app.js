@@ -1762,7 +1762,14 @@
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js").catch(function () {});
+      var jaTinha = !!navigator.serviceWorker.controller, haVersaoNova = false;
+      navigator.serviceWorker.register("sw.js").then(function (reg) {
+        // quem deixa o app aberto no celular tambem precisa receber a versao nova
+        document.addEventListener("visibilitychange", function () { if (!document.hidden) reg.update().catch(function () {}); });
+      }).catch(function () {});
+      navigator.serviceWorker.addEventListener("controllerchange", function () { if (jaTinha) haVersaoNova = true; jaTinha = true; });
+      // recarrega so na troca de tela, para nao perder o que ela esta escrevendo
+      window.addEventListener("hashchange", function () { if (haVersaoNova) location.reload(); });
     });
   }
 
