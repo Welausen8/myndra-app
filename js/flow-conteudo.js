@@ -291,7 +291,10 @@ window.MYNDRA_FLOW["1-5"] = {
     "Dia sem pausa também conta, porque mostra o que acontece.",
     "Se perder um dia, continue de onde parou."
   ],
-  "exemplo": "Meu filho perguntou onde estava o uniforme quando eu já estava atrasada. Respirei três vezes. A resposta saiu seca, mas sem grito.",
+  "exemplo": [
+    "Meu filho perguntou onde estava o uniforme quando eu já estava atrasada. Respirei três vezes. A resposta saiu seca, mas sem grito.",
+    "Um colega perguntou onde estava o relatório, que eu já tinha dito onde ficava há dias. Respirei antes de responder e só indiquei a pasta. Ele agradeceu e a conversa seguiu."
+  ],
   "dias": [
     {
       "titulo": "A situação",

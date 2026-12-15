@@ -584,7 +584,7 @@
       secao("Por que olhar para isso", ps(c.porque), true) +
       '<div class="card card-tarefa"><div class="rotulo">Sua tarefa da semana</div><h2>' + esc(c.resumo) + "</h2>" + ps(c.tarefa) + "</div>" +
       secao("Como fazer", '<ol class="passos">' + c.como.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>", false) +
-      secao("Um exemplo", '<p class="lin exemplo">' + esc(c.exemplo) + "</p>", false) +
+      secao("Um exemplo", [].concat(c.exemplo).map(function (t) { return '<p class="lin exemplo">' + esc(t) + "</p>"; }).join(""), false) +
       '<h2 class="titulo-sec">Sua semana</h2><p class="suave" style="margin-top:4px">Um pedaço por dia. O que ficar para depois continua com você.</p>' +
       '<div class="tarefas">' + listaDias + "</div>" +
       '<p class="humor-ok" id="flow-ok" role="status"></p><p class="suave pequeno" style="margin-top:6px">O que você escreve fica guardado na sua conta.</p>' +
