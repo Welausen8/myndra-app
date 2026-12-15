@@ -358,7 +358,7 @@ window.MYNDRA_FLOW["1-6"] = {
   ],
   "tarefa": [
     "Até o próximo domingo, você vai escolher uma situação em que um limite está sendo adiado, escrever o que gostaria de dizer e, se fizer sentido, dizer.",
-    "Se a situação envolver medo ou risco para você, não faça este exercício sozinha nem enfrente a pessoa. Procure ajuda. Em caso de violência, ligue 180. Em emergência, 190."
+    "Se a situação envolver medo ou risco para você, não faça este exercício nem enfrente a pessoa sozinha. Procure o apoio de alguém de confiança ou de ajuda profissional. Em caso de violência, ligue 180. Em caso de emergência, ligue 190."
   ],
   "como": [
     "Comece por uma situação de baixo risco.",
