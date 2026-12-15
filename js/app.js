@@ -317,12 +317,13 @@
 
   var SEMANAS_GRATIS = 3;
   // Life Body: aberto para quem tem acesso pago (e para a administradora)
-  var bodyAberto = false, bodyDe = null;
+  var bodyAberto = false, bodyDe = null, admAcesso = false;
   async function verBody(user) {
     if (bodyDe === user.id) return;
     var pago = await sb.from("acessos_flow").select("tipo").eq("status", "ativo").eq("tipo", "pago").limit(1);
     var adm = await sb.rpc("sou_administradora");
-    bodyAberto = !!((pago.data && pago.data.length) || adm.data === true);
+    admAcesso = adm.data === true;
+    bodyAberto = !!((pago.data && pago.data.length) || admAcesso);
     if (!pago.error && !adm.error) bodyDe = user.id;
   }
 
@@ -437,7 +438,7 @@
     var foco = FOCOS.filter(function (f) { return f.id === ra.data.macrofase_id; })[0] || FOCOS[0];
     var dias = Math.max(0, diasEntre(dataLocalISO(ra.data.inicio_em), hojeISO()));
     var semana = Math.floor(dias / 7) + 1;
-    var gratis = ra.data.tipo === "gratuito";
+    var gratis = ra.data.tipo === "gratuito" && !admAcesso;
     var limite = gratis ? SEMANAS_GRATIS : 6;
     var registros = 0;
     if (semana <= limite) {
@@ -446,7 +447,7 @@
       if (atual) { var rd = await sb.rpc("dias_com_registro", { p_semana: atual.numero }); registros = rd.data || 0; }
     }
     var escritosPorSemana = {};
-    for (var w = 1; w <= Math.min(semana, limite); w++) {
+    for (var w = 1; w <= (admAcesso ? 6 : Math.min(semana, limite)); w++) {
       if (!window.MYNDRA_FLOW[foco.id + "-" + w]) continue;
       var ds = await dadosSemana(foco.id, w);
       if (ds) escritosPorSemana[w] = diasEscritos(ds.textos);
@@ -463,7 +464,7 @@
       var rot = estado === "atual" ? "Esta semana · Semana " + n : "Semana " + n;
       var miolo = '<span class="lt-txt"><span class="lt-rot">' + esc(rot) + '</span><span class="lt-nome">' + esc(palavra) + '</span><span class="lt-sub">' + esc(sub) + "</span></span>" +
         (estado === "atual" ? '<span class="lt-seta" aria-hidden="true">›</span>' : "");
-      var temConteudo = estado !== "futura" && window.MYNDRA_FLOW[foco.id + "-" + n];
+      var temConteudo = (estado !== "futura" || admAcesso) && window.MYNDRA_FLOW[foco.id + "-" + n];
       if (temConteudo) {
         var escritos = escritosPorSemana[n] || 0;
         if (escritos) miolo = miolo.replace('<span class="lt-sub">' + esc(sub), '<span class="lt-sub">' + esc(escritos === 1 ? "1 dia escrito" : escritos + " dias escritos"));
@@ -526,7 +527,7 @@
     var c = window.MYNDRA_FLOW[macro + "-" + n];
     var dias = Math.max(0, diasEntre(dataLocalISO(acesso.inicio_em), hojeISO()));
     var semana = Math.floor(dias / 7) + 1;
-    if (!c || n > semana || (acesso.tipo === "gratuito" && n > SEMANAS_GRATIS)) { location.hash = "#/flow"; return; }
+    if (!c || (!admAcesso && (n > semana || (acesso.tipo === "gratuito" && n > SEMANAS_GRATIS)))) { location.hash = "#/flow"; return; }
     var foco = FOCOS.filter(function (f) { return f.id === macro; })[0];
     var sem = await dadosSemana(macro, n);
     if (!sem) {
@@ -1483,7 +1484,7 @@
     if (!ra.data) { location.hash = "#/escolher"; return; }
     var dias = Math.max(0, diasEntre(dataLocalISO(ra.data.inicio_em), hojeISO()));
     var semana = Math.floor(dias / 7) + 1;
-    if (ra.data.tipo === "gratuito" && semana > SEMANAS_GRATIS) { location.hash = "#/inicio"; return; }
+    if (ra.data.tipo === "gratuito" && !admAcesso && semana > SEMANAS_GRATIS) { location.hash = "#/inicio"; return; }
     var rr = await sb.from("rituals_semanas").select("*").eq("macrofase_id", ra.data.macrofase_id).order("numero", { ascending: true }).limit(semana);
     var r = rr.data && rr.data.length ? rr.data[rr.data.length - 1] : null;
     if (!r) { location.hash = "#/inicio"; return; }
