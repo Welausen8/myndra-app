@@ -1529,7 +1529,7 @@
   /* ---------- Escolha do Flow gratuito ---------- */
   // Palavras-tema das 6 primeiras semanas de cada foco (mesmo conteudo dos Rituals).
   var FOCOS = [
-    { id: 1, nome: "Fundamento Interno", semanas: ["Presença", "Coerência", "Padrão", "Gentileza", "Nomeação", "Pausa"] },
+    { id: 1, nome: "Fundamento Interno", semanas: ["Presença", "Coerência", "Padrão", "Nomeação", "Pausa", "Limite"] },
     { id: 2, nome: "Mente Organizada", semanas: ["Prioridade", "Conclusão", "Decisão", "Ordem", "Sistema", "Revisão"] },
     { id: 3, nome: "Corpo e Energia", semanas: ["Presença", "Prazer", "Descanso", "Prevenção", "Nutrientes", "Atenção"] },
     { id: 4, nome: "Conexão Ampliada", semanas: ["Silêncio", "Intuição", "Sentido", "Prática", "Cotidiano", "Legado"] },

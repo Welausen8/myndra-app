@@ -200,3 +200,212 @@ window.MYNDRA_FLOW["1-3"] = {
   ],
   "leva": "Perceber uma reação não faz ela sumir de um dia para o outro. Mas agora ela tem nome, e isso ajuda a reconhecer quando chega."
 };
+window.MYNDRA_FLOW["1-4"] = {
+  "resumo": "O nome do que você sente",
+  "porque": [
+    "Nas três primeiras semanas você olhou para quem é hoje: o momento, o que importa e o que se repete. Agora o olhar vai para o que você sente enquanto tudo isso acontece.",
+    "É comum resumir o dia em \"bem\", \"mal\" ou \"cansada\". Por trás dessas palavras pode haver irritação, saudade, frustração, alívio. Com um nome mais preciso, fica mais fácil saber do que você precisa."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai ter uma pequena lista das emoções que apareceram na sua semana, com o momento e o lugar do corpo em que cada uma se mostrou.",
+    "Cada dia leva de 5 a 10 minutos."
+  ],
+  "como": [
+    "Escolha um horário para olhar o dia.",
+    "Procure uma palavra mais precisa que \"bem\" ou \"mal\".",
+    "Se não achar a palavra, descreva a sensação.",
+    "Não existe emoção certa para sentir.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Achei que era cansaço. Olhando melhor, era frustração: passei a tarde refazendo o que já estava pronto. Senti nos ombros.",
+  "dias": [
+    {
+      "titulo": "Uma palavra",
+      "texto": "No fim do dia, escolha o nome que mais combina com o que você sentiu hoje."
+    },
+    {
+      "titulo": "Igual ou diferente",
+      "texto": "Nomeie de novo e compare com ontem.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "Na hora",
+      "texto": "Em um momento de tensão, dê nome ao que sente enquanto acontece. Anote o momento e o nome."
+    },
+    {
+      "titulo": "No corpo",
+      "texto": "Perceba onde a emoção aparece: peito, garganta, estômago, ombros ou outro lugar."
+    },
+    {
+      "titulo": "As boas também",
+      "texto": "Nomeie uma emoção agradável de hoje e o que a trouxe."
+    },
+    {
+      "titulo": "O que voltou",
+      "texto": "Releia a semana e procure as palavras que se repetem.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "titulo": "A sua lista",
+      "texto": "Escreva as emoções mais presentes, quando aparecem e onde você as sente.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a lista pronta",
+  "refletir": [
+    "Que emoção apareceu mais do que você imaginava?",
+    "Existe alguma que você evita nomear?",
+    "O que você costuma fazer quando ela chega?"
+  ],
+  "leva": "Nomear não faz a emoção ir embora, e nem é essa a ideia. Ajuda a saber o que está ali antes de decidir o que fazer."
+};
+window.MYNDRA_FLOW["1-5"] = {
+  "resumo": "Uma pausa antes de responder",
+  "porque": [
+    "Na semana passada você deu nome ao que sente. Nesta, o olhar vai para o que acontece logo depois: a resposta.",
+    "Em algumas situações ela sai tão rápido que parece não haver escolha. Uma pausa curta, do tamanho de três respirações, abre um espaço para decidir como responder."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai escolher uma situação em que costuma reagir rápido e experimentar parar um instante antes de responder.",
+    "Cada dia leva poucos minutos. A maior parte acontece no meio da vida, sem hora marcada."
+  ],
+  "como": [
+    "Escolha uma situação que se repete.",
+    "Combine consigo um sinal: três respirações, um gole de água ou \"já te respondo\".",
+    "Anote depois, quando der.",
+    "Dia sem pausa também conta, porque mostra o que acontece.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Meu filho perguntou onde estava o uniforme quando eu já estava atrasada. Respirei três vezes. A resposta saiu seca, mas sem grito.",
+  "dias": [
+    {
+      "titulo": "A situação",
+      "texto": "Identifique um momento em que você costuma reagir rápido."
+    },
+    {
+      "titulo": "Três respirações",
+      "texto": "Se ele aparecer, respire três vezes antes de responder. Houve pausa?",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "O que muda",
+      "texto": "Note o que foi diferente na resposta depois da pausa."
+    },
+    {
+      "titulo": "No automático",
+      "texto": "Observe um momento em que respondeu sem pensar. Anote o que aconteceu, sem se julgar."
+    },
+    {
+      "titulo": "Ouvir até o fim",
+      "texto": "Escolha uma conversa e espere a outra pessoa terminar antes de responder."
+    },
+    {
+      "titulo": "Quantas vezes",
+      "texto": "Lembre os momentos da semana em que a pausa apareceu.",
+      "reler": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "titulo": "O que se repete",
+      "texto": "Releia a semana e escreva o que costuma fazer você reagir e o que ajudou a parar.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a semana por perto",
+  "refletir": [
+    "O que a sua resposta rápida tenta proteger?",
+    "Em que horário ou lugar a pausa fica mais difícil?",
+    "O que ajudou você a parar?"
+  ],
+  "leva": "A pausa não precisa aparecer sempre. Cada vez que você percebe, mesmo depois, já está olhando para a reação de outro lugar."
+};
+window.MYNDRA_FLOW["1-6"] = {
+  "resumo": "Um limite pequeno",
+  "porque": [
+    "Você deu nome ao que sente e experimentou pausar. Às vezes, o que aparece nessa pausa é um \"não\" que está esperando há tempo.",
+    "Dizer sim querendo dizer não costuma cobrar depois, em cansaço ou irritação. Um limite pode ser curto, gentil e do tamanho que for possível agora."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai escolher uma situação em que um limite está sendo adiado, escrever o que gostaria de dizer e, se fizer sentido, dizer.",
+    "Se a situação envolver medo ou risco para você, não faça este exercício sozinha nem enfrente a pessoa. Procure ajuda. Em caso de violência, ligue 180. Em emergência, 190."
+  ],
+  "como": [
+    "Comece por uma situação de baixo risco.",
+    "Escreva a frase curta, sem se justificar demais.",
+    "Dizer é opcional. Escrever já vale.",
+    "Desconforto antes e depois é comum.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Todo sábado eu buscava as compras da vizinha. Escrevi: \"Neste sábado não consigo, combina com o mercado a entrega?\" Fiquei sem graça por uma hora e depois aproveitei a manhã.",
+  "dias": [
+    {
+      "titulo": "O sim cansado",
+      "texto": "Lembre um sim que você queria que fosse não."
+    },
+    {
+      "titulo": "A frase",
+      "texto": "Escreva como diria esse não, de um jeito curto e gentil.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "Em voz alta",
+      "texto": "Diga a frase sozinha ou para alguém de confiança. Como soou?",
+      "reler": [
+        2
+      ]
+    },
+    {
+      "titulo": "O que aparece",
+      "texto": "Perceba o que sente, em você e no corpo, ao pensar em dizer."
+    },
+    {
+      "titulo": "A versão pequena",
+      "texto": "Se for seguro e fizer sentido, coloque um limite pequeno. Se preferir esperar, anote por quê."
+    },
+    {
+      "titulo": "O depois",
+      "texto": "Note o que aconteceu por dentro e por fora."
+    },
+    {
+      "titulo": "Seis semanas",
+      "texto": "Releia o que escreveu desde a semana 1. O que mudou no modo como você se trata?"
+    }
+  ],
+  "refletirTitulo": "Para refletir, com as seis semanas por perto",
+  "refletir": [
+    "O que você teme quando pensa em dizer não?",
+    "Que limite já existe e você nem tinha notado?",
+    "O que destas seis semanas você quer continuar?"
+  ],
+  "leva": "Um limite pode levar tempo. Ter a frase pronta já é um começo, e você escolhe quando usar."
+};
