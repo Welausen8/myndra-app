@@ -412,3 +412,107 @@ window.MYNDRA_FLOW["1-6"] = {
   ],
   "leva": "Um limite pode levar tempo. Ter a frase pronta já é um começo, e você escolhe quando usar."
 };
+window.MYNDRA_FLOW["1-7"] = {
+  "resumo": "A sua página",
+  "porque": [
+    "Você passou seis semanas olhando para dentro: quem é hoje, o que importa, o que se repete, o que sente, como responde e onde precisa de limite. Cada semana teve o seu foco. Esta junta tudo.",
+    "Sem esse espaço, cada semana vira um pedaço solto. Olhar para trás ajuda a perceber o que mudou, mesmo que a mudança seja silenciosa, e a escolher o que vale levar."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai reler o que escreveu e montar uma página só sua, com o que mais fez sentido e uma carta breve.",
+    "Cada dia leva de 5 a 10 minutos. Quase tudo é releitura."
+  ],
+  "como": [
+    "Releia sem corrigir. O que está escrito é um registro, não uma prova.",
+    "Se algum dia ficou em branco, use o que tiver.",
+    "Escolha pouco. Uma frase vale mais que uma página.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": [
+    "Na semana 1 eu tinha escrito que vivia no automático. Agora percebo o momento em que isso começa, e muitas vezes consigo respirar antes de responder. Vou continuar com a pausa. O que larguei foi tentar nomear tudo todo dia.",
+    "Na carta, escrevi: \"Você achava que precisava resolver tudo de uma vez. Não precisava.\""
+  ],
+  "dias": [
+    {
+      "titulo": "O retrato",
+      "texto": "Releia o que escreveu na semana 1. Sublinhe, de cabeça, uma frase que ainda é verdade.",
+      "antes": [
+        {
+          "semana": 1,
+          "dia": 7,
+          "rotulo": "O seu retrato"
+        }
+      ]
+    },
+    {
+      "titulo": "Valores e padrão",
+      "texto": "Releia os três valores da semana 2 e o padrão da semana 3. Algo mudou na forma como você olha para eles?",
+      "antes": [
+        {
+          "semana": 2,
+          "dia": 7,
+          "rotulo": "Os seus valores"
+        },
+        {
+          "semana": 3,
+          "dia": 2,
+          "rotulo": "O padrão que você nomeou"
+        }
+      ]
+    },
+    {
+      "titulo": "O que você sente",
+      "texto": "Releia a lista de emoções da semana 4. Alguma apareceu mais do que você imaginava?",
+      "antes": [
+        {
+          "semana": 4,
+          "dia": 7,
+          "rotulo": "Sua lista de emoções"
+        }
+      ]
+    },
+    {
+      "titulo": "Pausa e limite",
+      "texto": "Releia o que escreveu nas semanas 5 e 6. O que ficou mais fácil de fazer?",
+      "antes": [
+        {
+          "semana": 5,
+          "dia": 7,
+          "rotulo": "O que se repete"
+        },
+        {
+          "semana": 6,
+          "dia": 2,
+          "rotulo": "Sua frase de limite"
+        }
+      ]
+    },
+    {
+      "titulo": "O que muda",
+      "texto": "Escreva um momento, pequeno que seja, em que você fez ou percebeu algo diferente de seis semanas atrás."
+    },
+    {
+      "titulo": "O que fica e o que sai",
+      "texto": "Escolha uma prática que quer continuar e uma que não combinou com você. As duas respostas valem.",
+      "reler": [
+        5
+      ]
+    },
+    {
+      "titulo": "Uma carta",
+      "texto": "Escreva uma carta breve para a mulher que começou há seis semanas. Pode ser só um parágrafo.",
+      "reler": [
+        5,
+        6
+      ],
+      "linhas": 7
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "Quem você era há seis semanas, e quem você é hoje?",
+    "O que mudou de verdade, mesmo que ninguém tenha notado?",
+    "Do que observou, o que quer continuar olhando?"
+  ],
+  "leva": "Você não é a mesma de seis semanas atrás, mesmo que a mudança seja silenciosa. O próximo Flow começa quando você quiser."
+};

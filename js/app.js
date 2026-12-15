@@ -479,7 +479,11 @@
       return '<div class="lt-fase">' + (a * 2 + f + 1) + ". " + esc(FASES[a][f]) + "</div>" + html;
     }).join("");
     var reflexao = '<div class="lt-item"><span class="lt-no reflexao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg></span>' +
-      '<div class="lt-cartao futura"><span class="lt-txt"><span class="lt-rot">Semana de reflexão</span><span class="lt-nome">Olhar para trás</span><span class="lt-sub">' + (gratis ? "Faz parte do Myndra365" : "Fecha o seu Life Flow") + '</span></span></div></div>';
+      (function () {
+        var abre = !gratis && window.MYNDRA_FLOW[foco.id + "-7"] && (semana >= 7 || admAcesso);
+        var corpo = '<span class="lt-txt"><span class="lt-rot">Semana 7 · Reflexão</span><span class="lt-nome">Integração</span><span class="lt-sub">' + (gratis ? "Faz parte do Myndra365" : (abre ? "Olhar para trás" : "Chega depois da semana 6")) + "</span></span>" + (abre ? '<span class="lt-seta" aria-hidden="true">›</span>' : "");
+        return abre ? '<a class="lt-cartao" href="#/flow/semana/7">' + corpo + "</a></div>" : '<div class="lt-cartao futura">' + corpo + "</div></div>";
+      })();
     app.innerHTML =
       '<main class="tela" style="' + corDoFlow(foco.id) + '">' + cabecalhoMarca() +
       '<div style="margin-top:22px">' + topoFlow(foco.id, Math.min(semana, limite), "Seu primeiro Life Flow", foco.nome) + "</div>" +
@@ -579,7 +583,7 @@
     app.innerHTML =
       '<main class="tela" style="' + corDoFlow(macro) + '">' + cabecalhoMarca() +
       '<a class="voltar" href="#/flow">' + svgi('<path d="m15 18-6-6 6-6"></path>') + "Voltar ao Life Flow</a>" +
-      '<div style="margin-top:18px">' + topoFlow(macro, n, foco.nome + " · Semana " + n, foco.semanas[n - 1]) + "</div>" +
+      '<div style="margin-top:18px">' + topoFlow(macro, n, foco.nome + " · Semana " + n, foco.semanas[n - 1] || "Integração") + "</div>" +
       (abertura ? '<div class="nota-areia" style="margin-top:14px">' + esc(abertura) + "</div>" : "") +
       secao("Por que olhar para isso", ps(c.porque), true) +
       '<div class="card card-tarefa"><div class="rotulo">Sua tarefa da semana</div><h2>' + esc(c.resumo) + "</h2>" + ps(c.tarefa) + "</div>" +
