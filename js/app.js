@@ -316,6 +316,7 @@
   }
 
   var SEMANAS_GRATIS = 3;
+  var CONVITE_URL = ""; // endereço da página de vendas; vazio = o convite aparece sem botão
   // Life Body: aberto para quem tem acesso pago (e para a administradora)
   var bodyAberto = false, bodyDe = null, admAcesso = false;
   async function verBody(user) {
@@ -541,6 +542,22 @@
     var textos = sem.textos;
     function ler(campo) { return textos[campo] || ""; }
     var diaHoje = n === semana ? (dias % 7) + 1 : 0;
+    var paginaTres = "";
+    if (n === 3 && macro === 1) {
+      var s1 = await dadosSemana(macro, 1), s2 = await dadosSemana(macro, 2);
+      var blocos = [
+        ["O seu retrato", s1 && s1.textos.d7], ["Os seus valores", s2 && s2.textos.d2], ["O padrão que você nomeou", textos.d2]
+      ].filter(function (b) { return b[1] && b[1].trim(); }).map(function (b) {
+        return '<div class="pag-bloco"><div class="rotulo">' + esc(b[0]) + '</div><p class="reler-t">' + esc(b[1].trim()) + "</p></div>";
+      }).join("");
+      paginaTres = '<div class="card pag-tres"><div class="rotulo">A sua página das três semanas</div><p class="suave" style="margin:6px 0 4px">Com as suas palavras, para guardar.</p>' +
+        (blocos || '<p class="reler-t">Quando você escrever o retrato, os valores e o nome do padrão, eles aparecem aqui.</p>') + "</div>" +
+        (acesso.tipo === "gratuito" && !admAcesso ? '<div class="card convite"><div class="rotulo">Se quiser continuar</div>' +
+          '<p class="lin">Você passou três semanas olhando para quem é hoje, para o que importa e para o que se repete. O que você escreveu fica guardado na sua conta.</p>' +
+          '<p class="lin">As próximas três semanas, o Ciclo Emocional Consciente, olham para o que você sente, para a pausa antes de responder e para os limites. Fazem parte do Myndra365, que também abre os outros cinco Flows.</p>' +
+          '<p class="suave" style="margin-top:8px">Sem pressa. Esta página continua sua, seguindo ou não.</p>' +
+          (CONVITE_URL ? '<a class="btn" href="' + CONVITE_URL + '" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:14px">Conhecer o Myndra365</a>' : "") + "</div>" : "");
+    }
 
     var rp = await sb.from("perfis").select("prioridade_1,prioridade_2").eq("id", user.id).maybeSingle();
     var doMapa = rp.data && (rp.data.prioridade_1 === macro || rp.data.prioridade_2 === macro);
@@ -592,7 +609,7 @@
       '<h2 class="titulo-sec">Sua semana</h2><p class="suave" style="margin-top:4px">Um pedaço por dia. O que ficar para depois continua com você.</p>' +
       '<div class="tarefas">' + listaDias + "</div>" +
       '<p class="humor-ok" id="flow-ok" role="status"></p><p class="suave pequeno" style="margin-top:6px">O que você escreve fica guardado na sua conta.</p>' +
-      '<div class="card"><div class="rotulo">Antes de fechar a semana</div><p style="font-size:15px">' + esc(c.leva) + "</p></div>" +
+      '<div class="card"><div class="rotulo">Antes de fechar a semana</div><p style="font-size:15px">' + esc(c.leva) + "</p></div>" + paginaTres +
       "</main>" + abas("flow");
 
     function montarReler() {
