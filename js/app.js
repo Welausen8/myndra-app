@@ -305,8 +305,8 @@
   var ICONES = {
     inicio: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path>',
     flow: '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>',
-    body: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>',
-    "life-bloom": '<rect x="3" y="3" width="8" height="11" rx="2"></rect><rect x="13" y="3" width="8" height="7" rx="2"></rect><rect x="3" y="16" width="8" height="5" rx="2"></rect><rect x="13" y="12" width="8" height="9" rx="2"></rect>',
+    body: '<circle cx="12" cy="4.6" r="2.5"></circle><path d="M9.4 9c.8-.7 4.4-.7 5.2 0 .5 1.5.4 3-.6 4.3L17.4 21H6.6L10 13.3C9 12 8.9 10.5 9.4 9Z"></path>',
+    "life-bloom": '<path d="M12 2.8c-2.6 3-2.6 6.6 0 10 2.6-3.4 2.6-7 0-10Z"></path><path d="M11.6 13C8 12.6 5 9.8 4.4 6c3.5.4 6.2 3 7.2 7Z"></path><path d="M12.4 13c3.6-.4 6.6-3.2 7.2-7-3.5.4-6.2 3-7.2 7Z"></path><path d="M12 13v8.2"></path><path d="M12 18.2c-2.4.1-4-.9-5-2.7 2.4-.1 4.1.9 5 2.7Z"></path>',
     cadeado: '<rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>',
     perfil: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>'
   };
@@ -767,7 +767,7 @@
     desenhar();
   }
 
-  var FLOR = '<svg viewBox="0 0 24 24" aria-hidden="true">' + [0, 72, 144, 216, 288].map(function (a) { return '<ellipse cx="12" cy="6.5" rx="3.4" ry="5" transform="rotate(' + a + ' 12 12)"></ellipse>'; }).join("") + '<circle cx="12" cy="12" r="2.6"></circle></svg>';
+  var FLOR = '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8c-2.6 3-2.6 6.6 0 10 2.6-3.4 2.6-7 0-10Z"></path><path d="M11.6 13C8 12.6 5 9.8 4.4 6c3.5.4 6.2 3 7.2 7Z"></path><path d="M12.4 13c3.6-.4 6.6-3.2 7.2-7-3.5.4-6.2 3-7.2 7Z"></path><path d="M12 13v8.2"></path><path d="M12 18.2c-2.4.1-4-.9-5-2.7 2.4-.1 4.1.9 5 2.7Z"></path></svg>';
 
   async function telaEntreNos(user) {
     telaCarregando();
