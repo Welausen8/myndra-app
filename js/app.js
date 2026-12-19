@@ -781,7 +781,7 @@
           : "";
         colunas[k % 2] += '<figure class="foto"><img data-foto="' + i.id + '" alt="Imagem compartilhada' + (i.assinatura ? " por " + esc(i.assinatura) : "") + '">' +
           (i.assinatura ? "<figcaption>" + esc(i.assinatura) + "</figcaption>" : "") +
-          (i.minha ? '<button type="button" data-apagar="' + i.id + '">Apagar</button>' : '<button type="button" data-ocultar="' + i.id + '" aria-label="Ocultar e avisar a Myndra">···</button>') +
+          (i.minha ? '<button type="button" data-apagar="' + i.id + '">Apagar</button>' : "") +
           (i.minha ? (situacao ? '<span class="recebeu">' + situacao + "</span>" : "")
             : '<button type="button" class="flor" data-flor="' + i.id + '" aria-pressed="' + !!i.dei_flor + '" aria-label="Deixar uma flor">' + FLOR + "</button>") + "</figure>";
       });
@@ -806,13 +806,6 @@
         var ra = await pedirFoto("a=apagar&id=" + b.dataset.apagar, { method: "POST" });
         if (!ra.ok) { falha(); return; }
         lista = lista.filter(function (i) { return String(i.id) !== b.dataset.apagar; }); desenhar();
-      }); });
-      app.querySelectorAll("[data-ocultar]").forEach(function (b) { b.addEventListener("click", async function () {
-        if (b.dataset.certeza !== "1") { b.dataset.certeza = "1"; b.textContent = "Ocultar e avisar"; return; }
-        var rd = await sb.from("denuncias_momento").insert({ momento_id: Number(b.dataset.ocultar), denunciante_id: user.id });
-        if (rd.error) { falha(); return; }
-        lista = lista.filter(function (i) { return String(i.id) !== b.dataset.ocultar; }); desenhar();
-        document.getElementById("entre-ok").textContent = "Imagem oculta. A Myndra recebeu o aviso.";
       }); });
     }
     desenhar();
