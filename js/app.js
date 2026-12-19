@@ -220,6 +220,7 @@
       '<div class="card" id="cartao-voce"><div class="rotulo">Você</div><h2>' + esc(user.email || "") + "</h2></div>" +
       '<div class="card" id="cartao-foco" hidden></div>' +
       '<div class="card" id="cartao-aprovar" hidden><div class="rotulo">Life Bloom</div><h2>Imagens para aprovar</h2><a class="btn" href="#/aprovar" style="display:block;text-align:center;text-decoration:none">Abrir a fila</a></div>' +
+      '<div class="card"><div class="rotulo">Suporte</div><h2>Fale com a Myndra</h2><p class="suave" style="margin-top:6px">Dúvidas sobre o acesso ou sobre uma imagem do Life Bloom.</p><a class="btn btn-sec" href="#/suporte" style="display:block;text-align:center;text-decoration:none">Escrever para a Myndra</a></div>' +
       '<div class="card" id="cartao-senha"></div>' +
       '<div class="card"><div class="rotulo">Privacidade</div><h2>Seus dados são seus</h2>' +
       '<p class="suave" style="margin-top:6px">O que você escreve e o que registra no Life Body só você vê. As imagens que você compartilha em Life Bloom aparecem para as outras mulheres depois de aprovadas. Em breve você poderá escolher, de forma anônima e sempre começando desligado, se quer ajudar a Myndra a entender melhor como o app é usado.</p></div>' +
@@ -790,6 +791,7 @@
         '<p class="suave" style="margin-top:6px">Pequenos momentos, diferentes histórias, muitas formas de florescer. Compartilhe um pouco do que você viveu nesta semana e ofereça flores às experiências que tocaram você.</p>' +
         (lista.length ? '<div class="mural"><div>' + colunas[0] + "</div><div>" + colunas[1] + "</div></div>"
           : '<p class="suave" style="margin-top:18px">' + (r.error ? "Não consegui abrir as imagens agora. Tente de novo em instantes." : "Ainda não há imagens por aqui.") + "</p>") +
+        (lista.length ? '<p class="suave fim-mural">Alguma imagem não combinou com este espaço? <a href="#/suporte">Fale com a Myndra</a>.</p>' : "") +
         '<p class="msg" role="status" id="entre-ok"></p></main>' + abas("life-bloom");
       carregarFotos(app);
       function falha() { document.getElementById("entre-ok").textContent = "Não consegui agora. Tente de novo."; }
@@ -810,6 +812,36 @@
     }
     desenhar();
     window.scrollTo(0, 0);
+  }
+
+  /* ---------- Fale com a Myndra ---------- */
+  function telaSuporte(user) {
+    app.innerHTML = '<main class="tela">' + cabecalhoMarca() +
+      '<a class="voltar" href="#/perfil">Voltar ao Perfil</a>' +
+      '<div class="rotulo" style="margin-top:18px">Suporte</div><h1 style="font-size:32px">Fale com a Myndra</h1>' +
+      '<p class="suave" style="margin-top:6px">Escreva com calma. Se for sobre uma imagem do Life Bloom, conte como ela é, para a gente encontrar. Respondemos pelo seu e-mail.</p>' +
+      '<form id="sup-form" class="card" style="margin-top:16px">' +
+      '<label class="suave" for="sup-assunto">Assunto</label>' +
+      '<select id="sup-assunto" class="campo-lin"><option value="imagem">Uma imagem do Life Bloom</option><option value="acesso">O meu acesso</option><option value="outro">Outro assunto</option></select>' +
+      '<label class="suave" for="sup-msg" style="display:block;margin-top:12px">Mensagem</label>' +
+      '<textarea id="sup-msg" class="campo-obs" rows="6" maxlength="1500"></textarea>' +
+      '<button class="btn" type="submit" id="sup-env">Enviar</button>' +
+      '<p class="msg" role="status" id="sup-ok"></p></form></main>' + abas("perfil");
+    document.getElementById("sup-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var msg = document.getElementById("sup-msg").value.trim(), ok = document.getElementById("sup-ok"), bt = document.getElementById("sup-env");
+      if (msg.length < 5) { ok.textContent = "Escreva um pouco mais, para a gente entender."; return; }
+      bt.disabled = true; ok.textContent = "Enviando...";
+      try {
+        var s = await sb.auth.getSession();
+        var r = await fetch("api/suporte.php", { method: "POST",
+          headers: { "Content-Type": "application/json", "X-Myndra-Token": s.data.session ? s.data.session.access_token : "" },
+          body: JSON.stringify({ assunto: document.getElementById("sup-assunto").value, mensagem: msg }) });
+        if (r.ok) { document.getElementById("sup-form").innerHTML = '<div class="rotulo">Mensagem enviada</div><h2>Recebemos a sua mensagem</h2><p class="suave" style="margin-top:6px">Obrigada por avisar. Respondemos pelo seu e-mail.</p>'; return; }
+        ok.textContent = r.status === 429 ? "Você já enviou algumas mensagens hoje. Tente de novo amanhã." : "Não consegui enviar agora. Tente de novo em instantes.";
+      } catch (x) { ok.textContent = "Não consegui enviar agora. Confira a internet e tente de novo."; }
+      bt.disabled = false;
+    });
   }
 
   /* ---------- aprovação das imagens (só a administradora) ---------- */
@@ -1750,6 +1782,7 @@
     if (r === "body/medicamentos") return telaMedicamentos(usuario);
     if (r === "body/historico") return telaHistorico(usuario);
     if (r === "life-bloom") return telaEntreNos(usuario);
+    if (r === "suporte") return telaSuporte(usuario);
     if (r === "aprovar") return telaAprovar();
     if (r === "body") return telaBody(usuario);
     if (r === "perfil") return telaPerfil(usuario);
