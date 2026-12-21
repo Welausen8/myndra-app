@@ -1881,7 +1881,7 @@
         '<div class="rit-tit">' + esc(it.t) + "</div>" + (it.d ? '<p class="rit-txt">' + esc(it.d) + "</p>" : "") +
         (it.u ? '<a class="rit-link" href="' + esc(it.u) + '" target="_blank" rel="noopener sponsored">Ver o produto ›</a>' : "") + "</div>";
     }).join("");
-    return '<section class="rit-bloco"><div class="rotulo">Para o seu domingo</div>' +
+    return '<section class="rit-bloco"><div class="rotulo">Life Rituals</div>' +
       '<h2 class="rit-titulo">Escolha o que combina com a sua semana</h2>' +
       '<div class="rit-trilho" role="list">' +
       cartao("assistir", "Assistir", "", "Saiba mais") +
@@ -1903,7 +1903,7 @@
 
     var humores = HUMORES;
 
-    var cartaoRitual = "";
+    var cartaoRitual = "", blocoRituais = "";
     var fimGratis = !!(d.acesso && d.acesso.tipo === "gratuito" && d.semana > SEMANAS_GRATIS);
     if (fimGratis) {
       cartaoRitual =
@@ -1922,12 +1922,12 @@
         '<a class="btn" href="#/escolher" style="display:block;text-align:center;text-decoration:none">Escolher meu Flow</a></div>';
     } else if (d.ritual) {
       cartaoRitual =
-        '<div class="card card-ritual"><div class="rotulo">Life Ritual · Semana ' + esc(d.semana) + "</div>" +
+        '<div class="card card-ritual"><div class="rotulo">Life Flow · Semana ' + esc(Math.min(d.semana, 7)) + "</div>" +
         (d.ritual.microfase ? '<div class="ritual-fase">' + esc(d.ritual.microfase) + "</div>" : "") +
         '<div class="ritual-tema">' + esc(d.ritual.palavra_tema) + "</div>" +
         '<p class="ritual-frase">' + esc(d.ritual.frase) + "</p>" +
-        (Array.isArray(d.ritual.itens) && d.ritual.itens.length ? "" : '<a class="btn" href="#/ritual" style="display:block;text-align:center;text-decoration:none">Abrir o Ritual desta semana</a>') + "</div>" +
-        (Array.isArray(d.ritual.itens) && d.ritual.itens.length ? ritualItensHtml(d.ritual) : "");
+        '<a class="btn" href="#/flow" style="display:block;text-align:center;text-decoration:none">Abrir o meu Life Flow</a></div>';
+      if (Array.isArray(d.ritual.itens) && d.ritual.itens.length) blocoRituais = ritualItensHtml(d.ritual);
     }
 
     var cartaoPasso = "";
@@ -1953,7 +1953,7 @@
       '<main class="tela">' + topoInicio(primeiroNome) +
       '<div class="data-hoje">' + esc(dataPorExtenso()) + "</div>" +
       '<h1 class="saudacao">' + esc(saudacaoDoHorario()) + (primeiroNome ? ", " + esc(primeiroNome) : "") + ".</h1>" +
-      cartaoRitual + cartaoPasso +
+      cartaoPasso + cartaoRitual + blocoRituais +
       '<p class="bordao">Todas estamos em movimento, cada uma na sua semana.</p>' +
       '<a class="atalho-perfil" href="#/perfil">Seu perfil, privacidade e acesso</a>' +
       '<button class="sair" id="sair">Sair da conta</button></main>' + abas("inicio");
