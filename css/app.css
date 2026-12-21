@@ -1,3 +1,6 @@
+@font-face { font-family: "The Seasons"; src: url(../fonts/TheSeasons-Light.woff2) format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "The Seasons"; src: url(../fonts/TheSeasons-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "The Seasons"; src: url(../fonts/TheSeasons-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 :root {
   --creme: #FFFFFF;
   --card: #FFFFFF;
@@ -498,27 +501,38 @@ button.cal-fert.cal-hoje { box-shadow: inset 0 0 0 1.5px var(--salvia-borda), 0 
 .fim-mural { text-align: center; margin: 30px 12px 6px; }
 .fim-mural a { color: var(--lavanda-escura); }
 
-/* Life Ritual na Home: cartoes empilhados */
-.rit-bloco { margin-top: 26px; }
-.rit-titulo { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.15; color: var(--floresta); margin: 4px 0 14px; }
-.rit-trilho { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0 0 6px; }
-.rit-cartao { position: relative; width: 100%; border-radius: 24px; padding: 18px 18px 16px; display: flex; flex-direction: column; background: var(--lavanda-suave); color: var(--floresta); box-shadow: 0 6px 18px rgba(51, 61, 41, 0.07); }
-.rit-ic { width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, 0.85); display: inline-flex; align-items: center; justify-content: center; color: var(--lavanda-escura); }
-.rit-ic svg { width: 22px; height: 22px; }
-.rit-rot { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--texto-2); margin-top: 14px; }
-.rit-tag { align-self: flex-start; margin-top: 6px; font-size: 10.5px; letter-spacing: 0.06em; background: rgba(255, 255, 255, 0.75); border-radius: 999px; padding: 3px 9px; font-weight: 600; color: var(--floresta); }
-.rit-tit { font-family: var(--serif); font-size: 24px; line-height: 1.12; margin-top: 8px; color: var(--floresta); }
-.rit-txt { font-size: 14px; line-height: 1.5; color: var(--texto-2); margin-top: 8px; }
-.rit-link { margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--lavanda-escura); text-decoration: none; }
-.rit-assistir { background: #EEEAF9; }
-.rit-ouvir { background: #E6EFE6; }
-.rit-ouvir .rit-ic { color: #4F6B45; }
-.rit-aroma { background: #F6EEDF; }
-.rit-aroma .rit-ic { color: #A27A33; }
-.rit-provar { background: #F7E8E1; }
-.rit-provar .rit-ic { color: #B0624A; }
-.rit-gesto { background: #F4EAF1; }
-.rit-gesto .rit-ic { color: #9B5E8A; }
-.rit-ler { background: #E8EEF3; }
-.rit-ler .rit-ic { color: #55708A; }
-.rit-lab { background: #fff; border: 1px solid var(--borda); }
+/* ===== Home com a cara do site (areia, verde musgo, The Seasons e Montserrat) ===== */
+body.home-bg { background: #F7F2E8; }
+.home { --h-musgo: #5C7148; --h-floresta: #333D29; --h-areia: #F7F2E8; --h-borda: #E6DCC8; font-family: "Montserrat", var(--sans); color: var(--h-floresta); }
+.home h1, .home h2, .home h3, .home .saudacao, .home .rit-tit, .home .ritual-tema, .home .encerra { font-family: "The Seasons", Georgia, serif; font-weight: 400; font-style: normal; }
+.home .saudacao { font-size: 36px; line-height: 1.1; color: var(--h-floresta); }
+.home .data-hoje, .home .rotulo { font-family: "Montserrat", var(--sans); letter-spacing: 0.16em; font-size: 11px; color: #8C7A55; font-weight: 600; }
+.home .btn { background: var(--h-musgo); color: #fff; text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 600; padding: 14px 18px; }
+.home .card { background: #FFFDF8; border-color: var(--h-borda); }
+.home .suave { color: #6B6452; }
+.home .bordao { font-family: "The Seasons", Georgia, serif; font-style: normal; color: var(--h-floresta); }
+
+/* quadro Life Flow com foto */
+.home .card-ritual { background: var(--h-floresta) url(../img/rit/flow.jpg) center / cover no-repeat; border: 0; border-radius: 24px; padding: 24px 22px 22px; color: #F7F2E8; }
+.home .card-ritual::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40, 52, 32, 0.62) 0%, rgba(40, 52, 32, 0.82) 100%); z-index: 0; }
+.home .card-ritual::after { display: none; }
+.home .card-ritual .rotulo { color: #E9DDBF; }
+.home .card-ritual .ritual-fase { color: #E9DDBF; font-family: "Montserrat", var(--sans); font-size: 12px; letter-spacing: 0.08em; }
+.home .card-ritual .ritual-tema { color: #fff; font-size: 40px; }
+.home .card-ritual .ritual-frase { font-family: "The Seasons", Georgia, serif; font-style: normal; font-size: 19px; color: #F7F2E8; }
+.home .card-ritual .btn { background: #F7F2E8; color: var(--h-floresta); }
+
+/* Life Rituals: cartoes empilhados com foto */
+.rit-bloco { margin-top: 30px; }
+.rit-titulo { font-size: 30px; line-height: 1.1; margin: 6px 0 16px; color: var(--h-floresta, #333D29); }
+.rit-trilho { display: flex; flex-direction: column; gap: 16px; }
+.rit-cartao { background: #FFFDF8; border: 1px solid var(--h-borda, #E6DCC8); border-radius: 22px; overflow: hidden; box-shadow: 0 6px 18px rgba(51, 61, 41, 0.06); }
+.rit-foto { position: relative; height: 170px; background-size: cover; background-position: center; background-color: #EFE6D2; display: flex; align-items: flex-end; justify-content: flex-start; padding: 14px; }
+.rit-pilula { background: #5C7148; color: #fff; font-family: "Montserrat", var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; padding: 8px 16px; border-radius: 999px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); }
+.rit-corpo { padding: 16px 18px 18px; display: flex; flex-direction: column; align-items: flex-start; }
+.rit-tag { font-size: 10.5px; letter-spacing: 0.08em; background: #EEF0E4; border-radius: 999px; padding: 3px 10px; font-weight: 600; color: #5C7148; margin-bottom: 8px; }
+.rit-tit { font-size: 26px; line-height: 1.12; color: #333D29; }
+.rit-txt { font-size: 14px; line-height: 1.55; color: #6B6452; margin-top: 8px; }
+.rit-link { margin-top: 12px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: #5C7148; text-decoration: none; }
+.rit-assistir .rit-foto { background-position: 70% 50%; }
+.rit-ouvir .rit-foto { background-position: 50% 50%; }
