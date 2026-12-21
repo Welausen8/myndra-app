@@ -593,3 +593,5 @@ body.adm-larga #app { max-width: 1180px; }
 .ad-pers summary { font-size: 13px; color: #5C7148; cursor: pointer; font-weight: 600; }
 .ad-pers label { margin: 10px 0 4px; font-size: 12px; }
 .ad-pers input[type="text"], .ad-pers select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--borda); background: #fff; font: inherit; font-size: 15px; }
+
+.ad-rm { float: right; background: transparent; border: 0; color: var(--texto-2); text-decoration: underline; font-size: 12px; text-transform: none; letter-spacing: 0; font-weight: 400; }

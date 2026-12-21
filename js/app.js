@@ -922,6 +922,7 @@
   var TAGS_RIT = { provar: "Life Body", gesto: "Life Glow" };
   var BOTOES_RIT = { assistir: "Saiba mais", ouvir: "Abrir a playlist", aroma: "Saiba mais", provar: "Ver o passo a passo", gesto: "Ver no site", ler: "Ler no site" };
   var FOTOS_RIT = [["", "A do próprio quadro"], ["assistir", "Tela"], ["ouvir", "Fones"], ["aroma", "Aroma"], ["provar", "Comida"], ["gesto", "Gesto"], ["ler", "Leitura"], ["body", "Corpo"], ["bussola", "Bússola"], ["lanterna", "Lanterna"]];
+  function fotoPadrao(tipo, p) { return p || (/^extra\d+$/.test(tipo) ? "lanterna" : tipo); }
   var MESES_ADM = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 
   function isoMais(iso, n) {
@@ -1033,9 +1034,14 @@
         '<label>Texto do botão</label><input type="text" class="ad-b" placeholder="' + esc(BOTOES_RIT[tipo] || "") + '" value="' + esc(it.b || "") + '">' +
         '<label>Foto padrão (quando não houver foto sua)</label><select class="ad-p">' +
         FOTOS_RIT.map(function (f) { return '<option value="' + f[0] + '"' + ((it.p || "") === f[0] ? " selected" : "") + ">" + f[1] + "</option>"; }).join("") + "</select></details>" +
-        '<div class="ad-foto"><span class="ad-mini" style="background-image:url(' + (foto ? esc(foto) : "img/rit/" + (it.p || tipo) + ".jpg") + ')"></span>' +
+        '<div class="ad-foto"><span class="ad-mini" style="background-image:url(' + (foto ? esc(foto) : "img/rit/" + fotoPadrao(tipo, it.p) + ".jpg") + ')"></span>' +
         '<label class="ad-up">Escolher foto<input type="file" accept="image/*" hidden></label>' +
         (foto ? '<button type="button" class="ad-limpa">Usar a foto padrão</button>' : '<span class="ad-pad">Foto padrão</span>') + "</div></div>";
+    }
+
+    function blocoExtraHtml(k, it) {
+      var h = blocoHtml(k, "Mais uma sugestão", "Título da sugestão", "Link (opcional)", it);
+      return h.replace('<div class="ad-bt">Mais uma sugestão</div>', '<div class="ad-bt">Quadro extra <button type="button" class="ad-rm">Remover este quadro</button></div>');
     }
 
     function pintarEd(base) {
@@ -1049,6 +1055,7 @@
       var corpo = RIT_TIPOS.map(function (t) {
         return blocoHtml(t[0], t[1], t[2], t[3], itens.filter(function (x) { return x.k === t[0]; })[0]);
       }).join("");
+      var extras = itens.filter(function (x) { return /^extra\d+$/.test(x.k); }).map(function (x) { return blocoExtraHtml(x.k, x); }).join("");
       var lab = "";
       for (var i = 0; i < 3; i++) {
         var l = labs[i] || {};
@@ -1060,7 +1067,8 @@
       var publicada = !!(linhas[sel] && linhas[sel].publicado);
       edEl.innerHTML =
         '<div class="ad-ed-topo"><div><div class="rotulo">Semana de ' + dataCurta(sel) + " a " + dataCurta(fim) + '</div><span class="ad-selo ' + sl[1] + '">' + sl[0] + "</span></div></div>" +
-        '<div class="ad-sec">Quadros</div>' + corpo +
+        '<div class="ad-sec">Quadros</div>' + corpo + '<div id="ad-extras">' + extras + "</div>" +
+        '<button type="button" class="btn btn-sec" id="ad-add" style="margin-top:14px">+ Adicionar um quadro</button>' +
         '<div class="ad-sec">Life Lab · até 3 indicações</div>' + lab +
         '<label for="ad-enc">Frase final (fecha a semana)</label><textarea id="ad-enc" rows="2" placeholder="Uma frase curta para fechar a semana">' + esc(r && r.encerramento || "") + "</textarea>" +
         (outras.length
@@ -1123,7 +1131,13 @@
 
     function ligarEd() {
       edEl.querySelectorAll("input, textarea").forEach(function (el) { el.addEventListener("input", function () { sujo = true; }); });
-      edEl.querySelectorAll(".ad-bloco[data-k]").forEach(function (b) {
+      function ligarBloco(b) {
+        b.querySelectorAll("input, textarea").forEach(function (el) { el.addEventListener("input", function () { sujo = true; }); });
+        var rm = b.querySelector(".ad-rm");
+        if (rm) rm.addEventListener("click", function () {
+          if (!window.confirm("Remover este quadro extra desta semana?")) return;
+          delete fotos[b.dataset.k]; b.remove(); sujo = true;
+        });
         var k = b.dataset.k, arq = b.querySelector('input[type="file"]');
         arq.addEventListener("change", async function () {
           var f = arq.files && arq.files[0];
@@ -1144,16 +1158,31 @@
           arq.value = "";
         });
         b.querySelector(".ad-p").addEventListener("change", function () {
-          if (!fotos[k]) b.querySelector(".ad-mini").style.backgroundImage = "url(img/rit/" + (b.querySelector(".ad-p").value || k) + ".jpg)";
+          if (!fotos[k]) b.querySelector(".ad-mini").style.backgroundImage = "url(img/rit/" + fotoPadrao(k, b.querySelector(".ad-p").value) + ".jpg)";
         });
         var lb = b.querySelector(".ad-limpa");
         function limpar() {
           delete fotos[k]; sujo = true;
-          b.querySelector(".ad-mini").style.backgroundImage = "url(img/rit/" + (b.querySelector(".ad-p").value || k) + ".jpg)";
+          b.querySelector(".ad-mini").style.backgroundImage = "url(img/rit/" + fotoPadrao(k, b.querySelector(".ad-p").value) + ".jpg)";
           var x = b.querySelector(".ad-limpa");
           if (x) { var sp = document.createElement("span"); sp.className = "ad-pad"; sp.textContent = "Foto padrão"; x.replaceWith(sp); }
         }
         if (lb) lb.addEventListener("click", limpar);
+      }
+      edEl.querySelectorAll(".ad-bloco[data-k]").forEach(ligarBloco);
+      document.getElementById("ad-add").addEventListener("click", function () {
+        var usados = {};
+        edEl.querySelectorAll(".ad-bloco[data-k]").forEach(function (b) { usados[b.dataset.k] = true; });
+        var n = 1;
+        while (usados["extra" + n] && n <= 8) n++;
+        if (n > 8) { msg("São no máximo 8 quadros extras por semana."); return; }
+        var cx = document.createElement("div");
+        cx.innerHTML = blocoExtraHtml("extra" + n, {});
+        var novo = cx.firstChild;
+        document.getElementById("ad-extras").appendChild(novo);
+        ligarBloco(novo);
+        sujo = true;
+        novo.querySelector(".ad-t").focus();
       });
       var cp = document.getElementById("ad-copiar");
       if (cp) cp.addEventListener("click", function () {
@@ -2157,6 +2186,7 @@
     var itens = Array.isArray(r && r.itens) ? r.itens : [];
     function foto(tipo, it) {
       if (it && it.p && /^[a-z-]+$/.test(it.p)) return it.p;
+      if (/^extra\d+$/.test(tipo)) return "lanterna";
       if (tipo === "aroma" && it && /lavanda/i.test(it.t || "")) return "aroma-lavanda";
       if (tipo === "aroma" && it && /eucalipto/i.test(it.t || "")) return "aroma-eucalipto";
       return tipo;
@@ -2195,7 +2225,9 @@
       cartao("aroma", "Aroma", "", "Saiba mais") +
       cartao("provar", "Provar", "Life Body", "Ver o passo a passo") +
       cartao("gesto", "Um gesto de 10 minutos", "Life Glow", "Ver no site") +
-      cartao("ler", "Ler", "", "Ler no site") + labHtml + "</div>" +
+      cartao("ler", "Ler", "", "Ler no site") +
+      itens.filter(function (x) { return /^extra\d+$/.test(x.k); }).map(function (x) { return cartao(x.k, "Mais uma sugestão", "", "Saiba mais"); }).join("") +
+      labHtml + "</div>" +
       "</section>" +
       (r.encerramento ? '<p class="encerra">' + esc(r.encerramento) + "</p>" : "");
   }
