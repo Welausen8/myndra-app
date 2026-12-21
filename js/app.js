@@ -2240,8 +2240,8 @@
     { id: 2, nome: "Mente Organizada", semanas: ["Prioridade", "Pendências", "Definição", "Ordem", "Sistema", "Revisão"] },
     { id: 3, nome: "Corpo e Energia", semanas: ["Presença", "Prazer", "Descanso", "Prevenção", "Nutrientes", "Atenção"] },
     { id: 4, nome: "Conexão Ampliada", semanas: ["Silêncio", "Intuição", "Sentido", "Prática", "Cotidiano", "Legado"] },
-    { id: 5, nome: "Expressão e Realização", semanas: ["Presença", "Coragem", "Talento", "Visibilidade", "Alinhamento", "Origem"] },
-    { id: 6, nome: "Afetos Conscientes", semanas: ["Origem", "Papel", "Verdade", "Liberdade", "Integração", "Apoio"] }
+    { id: 5, nome: "Expressão e Realização", semanas: ["Presença", "Coragem", "Talento", "Visibilidade", "Alinhamento", "Valor"] },
+    { id: 6, nome: "Afetos Conscientes", semanas: ["Origem", "Papel", "Verdade", "Afinidade", "Limite", "Apoio"] }
   ];
 
   async function telaEscolherFlow(user) {

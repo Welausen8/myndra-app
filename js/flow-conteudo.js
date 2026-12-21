@@ -1233,3 +1233,1282 @@ window.MYNDRA_FLOW["5-3"] = {
   "leva": "Um talento chamado volta aos poucos. Agora você sabe o que dá energia, que passo cabe na sua vida e o que tem esperado por você."
 };
 
+
+window.MYNDRA_FLOW["2-4"] = {
+  "resumo": "Um canto em ordem",
+  "porque": [
+    "Nas três primeiras semanas você decidiu o que vem primeiro, fechou algo parado e resolveu uma decisão. Agora o olhar vai para o lugar onde as coisas moram: a gaveta, a caixa de entrada, a pasta de fotos, a bolsa.",
+    "Quando as coisas não têm lugar, a cabeça vira o lugar delas. Você procura, lembra, repete “preciso achar aquilo”. Dar um lugar para cada coisa tira esse peso e poupa tempo."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai escolher um canto da sua vida, físico ou digital, e deixar cada coisa dele com um lugar.",
+    "Escolha um canto pequeno, que você usa toda semana. Não é uma faxina geral."
+  ],
+  "como": [
+    "Escolha um canto só, que caiba em alguns blocos de 15 minutos.",
+    "Tire tudo, ou abra tudo, antes de decidir o que fica.",
+    "Cada coisa fica, vai para outro lugar ou sai.",
+    "Organizado não é bonito. É o que você encontra sem pensar.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Escolhi a gaveta da cozinha, onde tudo cai. Separei em três grupos: usa toda semana, usa às vezes e não usa mais. A última caixa foi para doação. Agora acho a tesoura em dois segundos.",
+  "dias": [
+    {
+      "titulo": "Onde a cabeça tropeça",
+      "texto": "Anote três lugares ou coisas que fazem você perder tempo procurando ou se irritar. Escolha um deles como o canto da semana."
+    },
+    {
+      "titulo": "Como está hoje",
+      "texto": "Descreva o canto como ele está, sem arrumar nada ainda. Se puder, tire uma foto para comparar depois.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "Três grupos",
+      "texto": "Tire tudo ou abra tudo e separe em três grupos: fica, muda de lugar e sai. Não decida o destino ainda.",
+      "reler": [
+        2
+      ]
+    },
+    {
+      "titulo": "O que sai",
+      "texto": "Resolva o grupo de sair: jogar, doar, apagar ou devolver. Anote quanto espaço ou tempo voltou.",
+      "reler": [
+        3
+      ]
+    },
+    {
+      "titulo": "Um lugar para cada coisa",
+      "texto": "Defina onde cada item do grupo “fica” vai morar. Pense em como você usa, não em como fica na foto.",
+      "reler": [
+        3,
+        4
+      ]
+    },
+    {
+      "titulo": "Usar de verdade",
+      "texto": "Use o canto hoje como de costume. Anote o que ainda atrapalha e ajuste uma coisa.",
+      "reler": [
+        5
+      ]
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva: como o canto estava, como está agora e uma regra simples para ele não se desfazer.",
+      "reler": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 8
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "O que a desordem estava me pedindo, além de arrumação?",
+    "O que eu guardo por obrigação ou culpa?",
+    "Em que outro canto da minha vida esse mesmo método caberia?"
+  ],
+  "leva": "Um canto em ordem não precisa durar para sempre. Basta que você saiba como voltar a ele em poucos minutos."
+};
+
+window.MYNDRA_FLOW["2-5"] = {
+  "resumo": "Um sistema pequeno",
+  "porque": [
+    "Você deu lugar às coisas de um canto. Agora a pergunta é como isso se mantém sem depender da sua memória nem da sua força de vontade.",
+    "Um sistema é só um jeito simples e repetido de lidar com o que chega: a mensagem, o pedido, o papel, a ideia. Quando existe, você não decide tudo de novo todo dia."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai montar uma rotina curta de início e fim de dia e uma regra simples para o que chega, e vai testá-las.",
+    "Cada dia leva de 5 a 10 minutos. Um sistema pequeno que você usa vale mais que um completo que você abandona."
+  ],
+  "como": [
+    "Use o que você já tem: a lista da semana 1 e o lugar que você escolheu.",
+    "Prenda a rotina a algo que já acontece, como o café ou o fim do expediente.",
+    "Regra boa cabe em uma frase.",
+    "Se não funcionou, ajuste. Não é falha sua.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Meu início de dia: abrir a lista e escolher as três. Meu fim de dia: cinco minutos para passar o que sobrou para amanhã. Minha regra para pedidos: respondo “já te falo” e anoto na lista. Na quarta eu esqueci, e na quinta voltei sem culpa.",
+  "dias": [
+    {
+      "titulo": "O que chega",
+      "texto": "Anote de onde vem o que pede a sua atenção: mensagens, pessoas, e-mails, ideias, papel. Qual dessas fontes mais atrapalha?"
+    },
+    {
+      "titulo": "Uma regra",
+      "texto": "Escolha uma fonte e escreva uma regra de uma frase para ela. Por exemplo: “mensagens de trabalho só depois das 9h”.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "Começo do dia",
+      "texto": "Escreva os passos do seu início de dia em até 5 minutos. Use-os hoje.",
+      "reler": [
+        2
+      ]
+    },
+    {
+      "titulo": "Fim do dia",
+      "texto": "Escreva os passos do seu fim de dia em até 5 minutos. Use-os hoje e anote como foi.",
+      "reler": [
+        3
+      ]
+    },
+    {
+      "titulo": "O que escapou",
+      "texto": "Perceba o que o sistema ainda não pega. Anote uma situação em que você saiu do combinado e por quê.",
+      "reler": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "titulo": "Um ajuste",
+      "texto": "Mude uma coisa: a hora, a regra ou o lugar da lista. Só uma.",
+      "reler": [
+        5
+      ]
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva o seu sistema em poucas linhas: início, fim, regra e o que você ajustou.",
+      "reler": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 8
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "O que no meu sistema funciona porque é simples?",
+    "Onde eu ainda dependo só da memória?",
+    "O que eu tenho vontade de acrescentar e talvez não precise?"
+  ],
+  "leva": "Um sistema serve a você, e não o contrário. Se hoje ele cabe no seu dia, já está cumprindo o papel."
+};
+
+window.MYNDRA_FLOW["2-6"] = {
+  "resumo": "Uma revisão semanal",
+  "porque": [
+    "Você escolheu prioridades, fechou algo, decidiu, deu ordem a um canto e testou um sistema. Falta um hábito que mantém tudo isso vivo: olhar para trás e ajustar.",
+    "Sem revisão, a lista cresce de novo e o sistema envelhece sem você notar. Com uma revisão curta, você vê o que funcionou, o que não combinou com a sua vida e o que muda na semana seguinte."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai fazer duas pequenas revisões, uma no meio e outra no fim da semana, e escrever o que mantém, o que ajusta e o que larga.",
+    "Cada dia leva de 5 a 10 minutos. A revisão de domingo pode ser um pouco mais longa, até 15 minutos."
+  ],
+  "como": [
+    "Escolha um dia e uma hora para a revisão. Marque na agenda, como um compromisso com você.",
+    "Tenha à mão a lista, o seu sistema e a sua agenda.",
+    "Olhe para o que aconteceu, não para o que deveria ter acontecido.",
+    "Mantenha, ajuste ou largue. Três respostas bastam.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Na revisão de quarta eu vi que a rotina de fim de dia funcionava e a regra das mensagens, não. Mantive a primeira, ajustei a segunda para outro horário e larguei a lista de “coisas para um dia”, que eu nunca abria.",
+  "dias": [
+    {
+      "titulo": "O que funcionou",
+      "texto": "Releia a lista e o sistema das últimas semanas. Anote três coisas que funcionaram e três que não."
+    },
+    {
+      "titulo": "O que mudou",
+      "texto": "Perceba o que mudou na sua cabeça desde a semana 1. Anote uma situação que antes pesava e hoje pesa menos."
+    },
+    {
+      "titulo": "Manter, ajustar ou largar",
+      "texto": "Para cada item da lista do dia 1, escolha uma das três respostas.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "A primeira revisão",
+      "texto": "Faça hoje uma revisão de 10 minutos: lista, agenda e o que vem nos próximos dias. Anote como foi."
+    },
+    {
+      "titulo": "O que é só seu",
+      "texto": "Escolha algo que você só mantém por hábito ou por cobrança de fora e decida se continua."
+    },
+    {
+      "titulo": "A próxima semana",
+      "texto": "Olhe para a semana que vem, escolha as três prioridades principais e deixe um espaço livre.",
+      "reler": [
+        3
+      ]
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva a sua revisão: o que mantém, o que ajusta, o que larga e quando será a próxima.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 8
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "O que eu só percebo quando paro para olhar?",
+    "O que eu mantive por medo de largar?",
+    "O que eu quero que continue funcionando sem esforço?"
+  ],
+  "leva": "Revisar não é se cobrar. É um jeito de cuidar da sua cabeça para ela não precisar guardar tudo."
+};
+
+window.MYNDRA_FLOW["2-7"] = {
+  "resumo": "A sua página",
+  "porque": [
+    "Você passou seis semanas olhando para o que ocupa a sua cabeça: o que vem primeiro, o que ficou pela metade, o que estava parado, onde as coisas moram, como lidar com o que chega e como revisar. Cada semana teve o seu foco. Esta junta tudo.",
+    "Sem esse espaço, cada semana vira um pedaço solto. Olhar para trás ajuda a perceber o que ficou mais leve, mesmo que a mudança seja silenciosa, e a escolher o que vale levar."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai reler o que escreveu e montar uma página só sua, com o que mais fez sentido e uma carta breve.",
+    "Cada dia leva de 5 a 10 minutos. Quase tudo é releitura."
+  ],
+  "como": [
+    "Releia sem corrigir. O que está escrito é um registro, não uma prova.",
+    "Se algum dia ficou em branco, use o que tiver.",
+    "Escolha pouco. Uma frase vale mais que uma página.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": [
+    "Na semana 1 eu tinha uma lista de trinta itens e a sensação de nunca terminar. Hoje eu escolho três por dia e faço uma revisão curta no domingo. Vou continuar com as três do dia. O que larguei foi a lista de “um dia”.",
+    "Na carta, escrevi: “Você achava que precisava lembrar de tudo. Não precisava.”"
+  ],
+  "dias": [
+    {
+      "titulo": "A lista e as prioridades",
+      "texto": "Releia o que escreveu na semana 1. Sublinhe, de cabeça, uma frase que ainda é verdade.",
+      "antes": [
+        {
+          "semana": 1,
+          "dia": 7,
+          "rotulo": "Sua página, da semana 1"
+        }
+      ]
+    },
+    {
+      "titulo": "O que terminou e o que decidiu",
+      "texto": "Releia o que você fechou na semana 2 e a decisão da semana 3. O que mudou na forma como você olha para elas?",
+      "antes": [
+        {
+          "semana": 2,
+          "dia": 7,
+          "rotulo": "O que ficou livre, da semana 2"
+        },
+        {
+          "semana": 3,
+          "dia": 6,
+          "rotulo": "A sua decisão, da semana 3"
+        }
+      ]
+    },
+    {
+      "titulo": "Ordem e sistema",
+      "texto": "Releia o canto da semana 4 e o sistema da semana 5. O que continua funcionando?",
+      "antes": [
+        {
+          "semana": 4,
+          "dia": 7,
+          "rotulo": "Seu canto, da semana 4"
+        },
+        {
+          "semana": 5,
+          "dia": 7,
+          "rotulo": "Seu sistema, da semana 5"
+        }
+      ]
+    },
+    {
+      "titulo": "A revisão",
+      "texto": "Releia o que escreveu na semana 6. O que ficou mais fácil de fazer?",
+      "antes": [
+        {
+          "semana": 6,
+          "dia": 7,
+          "rotulo": "Sua revisão, da semana 6"
+        }
+      ]
+    },
+    {
+      "titulo": "O que muda",
+      "texto": "Escreva um momento, pequeno que seja, em que você fez ou percebeu algo diferente de seis semanas atrás."
+    },
+    {
+      "titulo": "O que fica e o que sai",
+      "texto": "Escolha uma prática que quer continuar e uma que não combinou com você. As duas respostas valem.",
+      "reler": [
+        5
+      ]
+    },
+    {
+      "titulo": "Uma carta",
+      "texto": "Escreva uma carta breve para a mulher que começou há seis semanas. Pode ser só um parágrafo.",
+      "reler": [
+        5,
+        6
+      ],
+      "linhas": 7
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "Como estava a minha cabeça há seis semanas, e como está hoje?",
+    "O que ficou mais leve sem eu perceber?",
+    "Do que observei, o que quero continuar olhando?"
+  ],
+  "leva": "A sua cabeça não precisa estar vazia, só organizada o bastante para você saber onde está cada coisa. O próximo Flow começa quando você quiser."
+};
+
+window.MYNDRA_FLOW["5-4"] = {
+  "resumo": "Ver o dinheiro como ele está",
+  "porque": [
+    "Nas três primeiras semanas você olhou para o seu trabalho. Agora o olhar vai para o que ele rende e para o que acontece com o dinheiro depois que chega.",
+    "Muita mulher evita olhar: abre o extrato com pressa, adia a conta, deixa o assunto para outra pessoa ou confia na memória. Não olhar não é preguiça. Costuma ser medo do que vai aparecer. Só que o que não se vê pesa do mesmo jeito, sem forma e sem tamanho.",
+    "Esta semana é só para ver, sem corrigir nada."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai olhar o que entra, o que sai de fixo e para onde vai o resto, anotando os seus gastos por três dias. Sem cortar nada e sem se cobrar.",
+    "Se hoje você não tem renda própria, vale do mesmo jeito: olhe o que entra na casa e o que você usa. Se existem dívidas que fogem do seu controle, converse com um profissional de finanças ou com um serviço de renegociação de confiança. Nesta semana, o trabalho é só olhar."
+  ],
+  "como": [
+    "Use o que for mais fácil: caderno, aplicativo ou planilha.",
+    "Anote o valor, sem julgar. Número não é culpa.",
+    "Registre também os gastos pequenos.",
+    "Não é hora de cortar nada.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Eu abria o extrato com pressa e fechava. Anotei por três dias tudo o que saiu. Vi que o que mais pesava eram três assinaturas que eu nem usava e a comida pedida nos dias cansados. Não cortei nada ainda. Só olhei, e já fiquei menos assustada.",
+  "dias": [
+    {
+      "titulo": "O que entra",
+      "texto": "Liste tudo o que entra por mês: salário, renda do negócio, trabalhos avulsos, benefício, pensão, ajuda. Inclua o que é irregular."
+    },
+    {
+      "titulo": "O que sai de fixo",
+      "texto": "Liste o que sai todo mês: moradia, contas da casa, parcelas, assinaturas, mensalidades."
+    },
+    {
+      "titulo": "Anotar o dia",
+      "texto": "Anote tudo o que você gastar hoje, inclusive café, transporte e o que parece pouco."
+    },
+    {
+      "titulo": "Anotar com uma palavra",
+      "texto": "Anote os gastos do dia e coloque ao lado de cada um uma palavra: necessário, prazer, impulso ou obrigação."
+    },
+    {
+      "titulo": "Anotar de novo",
+      "texto": "Terceiro dia de anotação. Perceba em que hora do dia e em que estado você mais gasta."
+    },
+    {
+      "titulo": "O que apareceu",
+      "texto": "Some por tipo de gasto e marque o que surpreendeu.",
+      "reler": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva o que entra, o que sai, o que surpreendeu e o que você sentiu ao olhar.",
+      "reler": [
+        1,
+        2,
+        6
+      ],
+      "linhas": 8
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "O que você sentiu ao olhar para o seu dinheiro?",
+    "O que você já sabia e evitava ver?",
+    "Que informação nova apareceu?"
+  ],
+  "leva": "Ver o dinheiro como ele é já é um passo. Com o que se vê, dá para decidir. Com o que se evita, só dá para ter medo."
+};
+
+window.MYNDRA_FLOW["5-5"] = {
+  "resumo": "O que cansa, o que perdeu o sentido e o que ainda vale",
+  "porque": [
+    "Você viu o seu dinheiro como ele está. Agora o olhar cruza isso com o trabalho: o que você faz, o que recebe por isso e o que importa para você batem?",
+    "Muita insatisfação com a profissão não é só salário. Pode ser cansaço. Pode ser um trabalho que perdeu o sentido. Pode ser um trabalho bom, em condições ruins. São três coisas diferentes, e cada uma pede uma resposta. Quem as confunde acha que precisa mudar de carreira quando precisava de descanso, ou aguenta calada quando precisava pedir uma mudança.",
+    "Se o cansaço é constante e vem com sono ruim, irritação ou desânimo, vale conversar com um médico. Nem tudo se resolve com organização ou com outro trabalho."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai olhar o trabalho que ocupa a maior parte dos seus dias, seja emprego, negócio, estudo, casa ou projeto, por três lentes: o que cansa, o que perdeu o sentido e o que ainda tem de bom.",
+    "Depois, vai cruzar isso com o que você recebe e com o que importa para você, e chegar à pergunta certa. Esta semana não pede decisão."
+  ],
+  "como": [
+    "Pense no trabalho que ocupa mais dos seus dias, pago ou não.",
+    "Separe com cuidado: cansaço, falta de sentido e condições são coisas diferentes.",
+    "Não decida nada esta semana.",
+    "O que você recebe também se mede em tempo, saúde e ânimo, não só em dinheiro.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Achei que queria largar a profissão. Quando separei as coisas, vi que o trabalho em si ainda me interessava. O cansaço vinha de reuniões sem fim e de não ter uma hora de almoço. O que não fazia mais sentido era um relatório semanal que ninguém lia. A pergunta certa deixou de ser “devo ir embora?” e virou “o que eu mudo ali?”",
+  "dias": [
+    {
+      "titulo": "O que cansa",
+      "texto": "Liste o que no seu trabalho gasta mais energia: tarefas, pessoas, horários, deslocamento. Marque o que cansa o corpo e o que cansa a cabeça."
+    },
+    {
+      "titulo": "O que perdeu o sentido",
+      "texto": "Liste o que você faz por obrigação e já não sabe para quê."
+    },
+    {
+      "titulo": "O que ainda vale",
+      "texto": "Liste o que ainda faz sentido ou dá satisfação, mesmo que seja pouco."
+    },
+    {
+      "titulo": "O que importa",
+      "texto": "Escreva três coisas que importam para você hoje: tempo livre, aprender, ser reconhecida, tranquilidade, ajudar, independência, ou outras."
+    },
+    {
+      "titulo": "Cruzar",
+      "texto": "Coloque lado a lado o que você faz, o que recebe (dinheiro, tempo, ânimo) e o que importa. Onde bate e onde não bate?",
+      "reler": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "titulo": "A pergunta",
+      "texto": "Escreva a pergunta certa: o que mudar no trabalho, o que pedir, o que descansar, se faz sentido sair. Só a pergunta, ainda sem resposta.",
+      "reler": [
+        5
+      ]
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva o que está alinhado, o que não está e qual é a pergunta que merece uma resposta.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 8
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "O que mais pesa: o cansaço, a falta de sentido ou as condições?",
+    "Se o dinheiro não fosse a questão, o que você manteria no seu trabalho?",
+    "Que conversa, com você ou com outra pessoa, essa pergunta pede?"
+  ],
+  "leva": "Nem toda insatisfação pede mudar de caminho. Às vezes pede descanso, às vezes um pedido, às vezes uma saída. Saber qual é poupa muita energia."
+};
+
+window.MYNDRA_FLOW["5-6"] = {
+  "resumo": "De onde vem o meu valor",
+  "porque": [
+    "Você viu o seu dinheiro e o que o trabalho dá e tira. Falta olhar para o que você acha que vale.",
+    "Muita mulher cobra menos do que poderia, aceita trabalho sem pagamento, evita falar de preço ou sente culpa por ganhar bem. Essas ideias raramente são só dela. Vieram de frases ouvidas em casa e em outros lugares: “dinheiro não traz felicidade”, “mulher não entende de dinheiro”, “pedir é feio”.",
+    "Nesta semana você vê de onde vem a sua ideia de valor e testa um pedido pequeno."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai anotar frases que ouviu sobre dinheiro e merecimento, escolher uma situação em que costuma pedir menos do que acha justo e dar um passo pequeno: dizer um valor, pedir, negociar, dizer não a um trabalho sem pagamento.",
+    "Se o passo envolver contrato, renda ou dívida, converse antes com quem entende do assunto."
+  ],
+  "como": [
+    "Anote as frases do jeito que ouviu, sem corrigir.",
+    "Escolha uma situação só.",
+    "O passo precisa ser pequeno e possível: uma pergunta, um valor dito em voz alta.",
+    "Pedir não obriga o outro a aceitar.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Aprendi em casa que falar de dinheiro era feio. Eu fazia trabalhos para conhecidas e dizia “depois a gente vê”. Esta semana disse o valor antes de começar. A pessoa respondeu: “claro, me manda a proposta”. A voz tremeu, mas saiu.",
+  "dias": [
+    {
+      "titulo": "Frases que ouvi",
+      "texto": "Anote frases sobre dinheiro, e sobre mulher e dinheiro, que você ouviu em casa, na escola, no trabalho."
+    },
+    {
+      "titulo": "De quem veio",
+      "texto": "Ao lado de cada frase, escreva quem dizia e em que situação. São ideias de outras pessoas, que você guardou.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "A que ainda uso",
+      "texto": "Marque a frase que ainda guia as suas decisões hoje, mesmo que você discorde dela.",
+      "reler": [
+        1,
+        2
+      ]
+    },
+    {
+      "titulo": "Onde peço menos",
+      "texto": "Lembre uma situação recente em que você pediu, cobrou ou aceitou menos do que achava justo. Escreva o que pensou na hora."
+    },
+    {
+      "titulo": "O passo pequeno",
+      "texto": "Escolha o passo e escreva a frase que vai dizer.",
+      "reler": [
+        4
+      ]
+    },
+    {
+      "titulo": "Dar o passo",
+      "texto": "Faça. Se travar, ensaie em voz alta ou escolha um passo menor.",
+      "reler": [
+        5
+      ]
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva a frase que quer deixar de usar, uma que prefere usar e o que o passo mostrou.",
+      "reler": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 8
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "Que frase sobre dinheiro você ouviu em casa e ainda mora em você?",
+    "O que você teme que aconteça quando pede o que acha justo?",
+    "O que você diria a uma amiga na mesma situação?"
+  ],
+  "leva": "As ideias sobre valor foram aprendidas, e o que se aprende também se revisa aos poucos. Um passo pequeno já mostra que dá."
+};
+
+window.MYNDRA_FLOW["5-7"] = {
+  "resumo": "A sua página do fazer",
+  "porque": [
+    "Você passou seis semanas olhando para o seu fazer: como passa os dias, a direção que adiava, o talento parado, o dinheiro como ele está, o que cansa e o que faz sentido, e o que você acha que vale. Cada semana teve o seu foco. Esta junta tudo.",
+    "Sem esse espaço, cada semana vira um pedaço solto. Olhar para trás ajuda a perceber o que mudou, mesmo que a mudança seja silenciosa, e a escolher o que vale levar."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai reler o que escreveu e montar uma página só sua, com o que mais fez sentido e uma carta breve.",
+    "Cada dia leva de 5 a 10 minutos. Quase tudo é releitura."
+  ],
+  "como": [
+    "Releia sem corrigir. O que está escrito é um registro, não uma prova.",
+    "Se algum dia ficou em branco, use o que tiver.",
+    "Escolha pouco. Uma frase vale mais do que uma página.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": [
+    "Na semana 1 eu tinha escrito que respondia e-mails com três abas abertas e saía cansada. Hoje fecho tudo quando preciso de atenção e termino mais cedo. Vou continuar com isso. O que larguei foi querer ter a resposta do trabalho toda de uma vez.",
+    "Na carta, escrevi: “Você não estava cansada por ser fraca. Faltava olhar com calma para cada tarefa.”"
+  ],
+  "dias": [
+    {
+      "titulo": "O dia comum",
+      "texto": "Releia o que escreveu sobre o seu dia e sobre o que dá energia e o que pesa. Sublinhe, de cabeça, uma frase que ainda é verdade.",
+      "antes": [
+        {
+          "semana": 1,
+          "dia": 7,
+          "rotulo": "Sua página, da semana 1"
+        }
+      ]
+    },
+    {
+      "titulo": "Direção e talento",
+      "texto": "Releia o passo que você deu e o talento que chamou de volta. O que seguiu na sua rotina?",
+      "antes": [
+        {
+          "semana": 2,
+          "dia": 7,
+          "rotulo": "Seu passo, da semana 2"
+        },
+        {
+          "semana": 3,
+          "dia": 7,
+          "rotulo": "Seu talento, da semana 3"
+        }
+      ]
+    },
+    {
+      "titulo": "O dinheiro",
+      "texto": "Releia a página em que você olhou para o que entra e sai. Mudou algo na forma como você olha para ele?",
+      "antes": [
+        {
+          "semana": 4,
+          "dia": 7,
+          "rotulo": "Seu dinheiro, da semana 4"
+        }
+      ]
+    },
+    {
+      "titulo": "A pergunta",
+      "texto": "Releia a pergunta sobre o seu trabalho. Já tem uma resposta, mesmo que parcial?",
+      "antes": [
+        {
+          "semana": 5,
+          "dia": 7,
+          "rotulo": "Sua pergunta, da semana 5"
+        }
+      ]
+    },
+    {
+      "titulo": "O valor",
+      "texto": "Releia a frase que quer deixar de usar e a que prefere usar. Anote um momento em que você usou a nova.",
+      "antes": [
+        {
+          "semana": 6,
+          "dia": 7,
+          "rotulo": "Suas frases, da semana 6"
+        }
+      ]
+    },
+    {
+      "titulo": "O que fica e o que sai",
+      "texto": "Escolha uma prática que quer continuar e uma que não combinou com você. As duas respostas valem.",
+      "reler": [
+        5
+      ]
+    },
+    {
+      "titulo": "Uma carta",
+      "texto": "Escreva uma carta breve para a mulher que começou há seis semanas. Pode ser só um parágrafo.",
+      "reler": [
+        5,
+        6
+      ],
+      "linhas": 7
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "Como você vive o seu fazer hoje, comparado com seis semanas atrás?",
+    "O que mudou de verdade, mesmo que ninguém tenha notado?",
+    "Do que observou, o que quer continuar olhando?"
+  ],
+  "leva": "O seu trabalho e o seu dinheiro não precisam estar resolvidos para estarem mais visíveis. Agora você sabe o que dá energia, o que cansa, o que importa e quanto acha que vale, e isso já muda as perguntas que você faz."
+};
+
+
+window.MYNDRA_FLOW["6-1"] = {
+  "resumo": "Quem está perto e como aprendi a me aproximar",
+  "abertura": {
+    "lifesense": "No seu Life Sense, Afetos Conscientes apareceu como uma área que pede atenção. É por ela que você começa.",
+    "outroFlow": "Você já cuidou de outras partes da sua vida por aqui. Agora o olhar vai para as pessoas que fazem parte dela."
+  },
+  "porque": [
+    "Afetos Conscientes é sobre as suas relações: amizades, família, parceiro ou parceira, colegas. Muita mulher chega aos 40 e poucos com poucas amigas, ou com uma família de quem se sente distante por dentro, e acha que foi só ela que deixou isso acontecer.",
+    "Quase nunca é falta de vontade. O jeito de chegar perto, de pedir e de ficar perto a gente aprende em casa, antes de escolher. Por isso este Flow começa pela origem, mas parte de onde você está hoje. Também é normal que amizades de uma fase da vida percam o lugar na seguinte: as pessoas mudam, e a afinidade muda com elas. Isso é assunto da segunda metade deste Flow, e já vale começar a perceber.",
+    "Este Flow começa com três semanas sobre o que veio de casa e como aparece nos vínculos de hoje. Nesta, você olha quem está perto e como aprendeu a se aproximar. Na segunda, olha para o papel que ocupa. Na terceira, escreve uma verdade que ficou sem ser dita."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai fazer o mapa das pessoas que fazem parte da sua vida hoje e observar três jeitos que aprendeu em casa: como se chegava perto, como se pedia ajuda e como se falava do que se sentia.",
+    "Uma lista curta não é falha. É um ponto de partida. Vá no seu ritmo: se aparecerem lembranças pesadas, pare, respire e, se precisar, converse com um profissional. Esta semana não pede que você reviva nada."
+  ],
+  "como": [
+    "Comece pelo hoje: quem faz parte da sua vida agora.",
+    "Anote sem julgar, sem explicar e sem defender ninguém.",
+    "Uma lista curta é só informação.",
+    "Não é preciso conversar com ninguém da família.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Escrevi os nomes e vi que só três pessoas sabiam como eu estava de verdade, e duas moravam longe. Em casa, ninguém perguntava como a gente estava. Eu aprendi a dizer “tudo bem”.",
+  "dias": [
+    {
+      "titulo": "Quem está perto",
+      "texto": "Liste as pessoas da sua vida hoje: família, amigas, parceiro ou parceira, colegas, vizinhas. Inclua amigas de outras fases, mesmo as que você já não vê. Sem ordem e sem julgar."
+    },
+    {
+      "titulo": "Quem sabe de verdade",
+      "texto": "Marque quem sabe como você está de verdade e com quem você pode ser você mesma. Marque também quem faz falta e não está, inclusive amigas que já foram muito próximas e hoje estão distantes, mesmo sem briga e sem culpa de ninguém.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "Como se chegava perto",
+      "texto": "Lembre como as pessoas se aproximavam em casa: conversa, comida, presença, presentes, ou pouco."
+    },
+    {
+      "titulo": "Como se pedia ajuda",
+      "texto": "Anote o que acontecia quando alguém precisava de ajuda em casa, e quais sentimentos podiam ser ditos e quais não.",
+      "reler": [
+        3
+      ]
+    },
+    {
+      "titulo": "Onde aparece hoje",
+      "texto": "Compare as duas listas: onde o seu jeito de hoje lembra o de casa?",
+      "reler": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "titulo": "Uma pessoa",
+      "texto": "Escolha alguém da lista, perto ou distante, e mande uma mensagem simples: uma pergunta ou uma lembrança. Sem cobrar resposta.",
+      "reler": [
+        2
+      ]
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva: quem está perto, quem faz falta, o que você aprendeu em casa sobre chegar perto e um jeito pequeno de fazer diferente.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 10
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "Quantas pessoas sabem como você está de verdade?",
+    "O que você aprendeu em casa sobre pedir e aceitar companhia?",
+    "Que relação você sente falta e ainda dá para retomar?"
+  ],
+  "leva": "Ter poucas pessoas por perto não diz nada sobre o seu valor. Diz sobre o caminho que você aprendeu. E caminho se ajusta."
+};
+
+window.MYNDRA_FLOW["6-2"] = {
+  "resumo": "O papel e o que ele deixa de fora",
+  "porque": [
+    "Na semana passada você viu quem está perto e como aprendeu a se aproximar. Com isso costuma vir um papel: a que cuida de todos, a que resolve, a que se basta, a que some para não incomodar.",
+    "Muita mulher cuida de todo mundo e sente que ninguém cuida dela. Papéis foram combinados um dia, sem que ninguém dissesse em voz alta. Alguns ajudam. Outros deixam pouco espaço para receber e acabam afastando."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai dar um nome ao papel que costuma ocupar nas suas relações, perceber o que ele deixa de fora e fazer um gesto pequeno fora dele.",
+    "O gesto deve ser leve e seguro: aceitar uma ajuda, pedir um favor, aceitar um convite, dizer que não pode. Não é preciso confrontar ninguém."
+  ],
+  "como": [
+    "Dê um nome curto ao papel.",
+    "Observe quando ele aparece e com quem.",
+    "Escolha um gesto pequeno fora dele.",
+    "Perceba como você se sente antes e depois.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Meu papel era o de quem resolve. Uma colega ofereceu ajuda com uma tarefa e eu aceitei, pela primeira vez. Fiquei incomodada por uns minutos. Depois, aliviada.",
+  "dias": [
+    {
+      "titulo": "Papéis comuns",
+      "texto": "Leia a lista e marque os que você reconhece: quem resolve, quem cuida, quem agrada, quem se basta, quem some, quem diverte."
+    },
+    {
+      "titulo": "O seu",
+      "texto": "Escreva qual foi o seu e como começou. Foi escolha, necessidade ou costume?",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "Quando aparece hoje",
+      "texto": "Observe com quem e em que situações você assume esse papel: em casa, no trabalho, com amigas.",
+      "reler": [
+        2
+      ]
+    },
+    {
+      "titulo": "O que dá e o que deixa de fora",
+      "texto": "Anote o que o papel trouxe de bom e o que ele deixa de fora: receber, pedir, descansar, ser cuidada, ter intimidade.",
+      "reler": [
+        2,
+        3
+      ]
+    },
+    {
+      "titulo": "Um gesto fora do papel",
+      "texto": "Escolha um gesto pequeno e faça: aceitar uma ajuda, pedir um favor, aceitar um convite, dizer não.",
+      "reler": [
+        4
+      ]
+    },
+    {
+      "titulo": "Um convite",
+      "texto": "Convide uma pessoa para algo simples, como um café ou uma caminhada. Se não houver ninguém por perto, escolha alguém que ficou distante."
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva como você quer ocupar esse papel daqui para a frente e quem você gostaria que estivesse mais perto.",
+      "reler": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 8
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "O que acontece com você quando alguém tenta cuidar de você?",
+    "Quem ganha e quem perde quando você mantém o papel?",
+    "Que pessoa você gostaria de ter mais perto, e o que impede?"
+  ],
+  "leva": "Receber também é uma forma de se relacionar. Um papel antigo pode ser ajustado aos poucos, e o primeiro passo já foi dado: você sabe qual é."
+};
+
+window.MYNDRA_FLOW["6-3"] = {
+  "resumo": "Uma verdade sem destinatário",
+  "porque": [
+    "Você viu quem está perto, como aprendeu a se aproximar e o papel que ocupa. Falta olhar para o que ficou sem ser dito.",
+    "O que não se diz não desaparece: muda de lugar e fica esperando. Às vezes é uma mágoa antiga. Às vezes é só um “sinto a sua falta” que nunca chegou a uma amiga ou a alguém da família. Dizer a si mesma já é um primeiro passo, e nem tudo precisa ser dito ao outro."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai escolher uma coisa que ficou sem ser dita e escrevê-la numa carta que não será enviada.",
+    "Depois, você decide se vai guardar, conversar ou deixar ir. Se a relação envolve medo ou violência, não é o caso de conversar sozinha: procure apoio profissional. No Brasil, o Ligue 180 atende mulheres em situação de violência."
+  ],
+  "como": [
+    "Uma verdade só.",
+    "Escreva do jeito que vier, sem corrigir.",
+    "Não envie nada nesta semana.",
+    "A carta é para você.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Escrevi para uma amiga que se afastou sem explicação. Falei da mágoa e do quanto sinto falta. Depois de escrever, percebi que queria mais o abraço do que a explicação.",
+  "dias": [
+    {
+      "titulo": "O que ficou sem dizer",
+      "texto": "Anote o que nunca foi dito: uma mágoa, uma saudade, um pedido. Anote a quem e sobre o quê. Não escolha ainda."
+    },
+    {
+      "titulo": "A escolhida",
+      "texto": "Escolha uma e escreva como você se sente ao pensar nela.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "A carta",
+      "texto": "Escreva para a pessoa, sem enviar, do jeito que vier.",
+      "reler": [
+        2
+      ]
+    },
+    {
+      "titulo": "Separar",
+      "texto": "Releia e marque o que é fato, o que é sentimento e o que é pedido.",
+      "reler": [
+        3
+      ]
+    },
+    {
+      "titulo": "Decidir",
+      "texto": "Escolha o destino da carta: guardar, conversar, enviar uma versão curta ou deixar ir.",
+      "reler": [
+        4
+      ]
+    },
+    {
+      "titulo": "Agir ou marcar",
+      "texto": "Faça o que decidiu, ou marque quando e como vai fazer, num momento calmo. Uma versão curta e simples basta, como “senti a sua falta”.",
+      "reler": [
+        5
+      ]
+    },
+    {
+      "titulo": "Três semanas",
+      "texto": "Releia o mapa, o papel e a carta. Escreva o que mudou na forma como você olha para as suas relações.",
+      "antes": [
+        {
+          "semana": 1,
+          "dia": 7,
+          "rotulo": "O seu mapa, da semana 1"
+        },
+        {
+          "semana": 2,
+          "dia": 7,
+          "rotulo": "O seu papel, da semana 2"
+        }
+      ],
+      "reler": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 10
+    }
+  ],
+  "refletirTitulo": "Para refletir, com as três semanas por perto",
+  "refletir": [
+    "O que você sentiu ao escrever o que nunca disse?",
+    "Qual é a diferença entre dizer para si e dizer para o outro?",
+    "Que relação você quer cuidar a partir de agora?"
+  ],
+  "leva": "Dizer a verdade, para si ou para o outro, tira o peso de ficar guardando. Na próxima fase, o olhar vai para as relações que você escolheu, já com mais pistas sobre o seu jeito de chegar perto."
+};
+
+window.MYNDRA_FLOW["6-4"] = {
+  "resumo": "Amizades que mudaram de lugar",
+  "porque": [
+    "Nas semanas anteriores você olhou para o que veio de casa e para o papel que ocupa. Agora o olhar vai para as pessoas que você escolheu, ou que a vida escolheu junto com você, e que foram ficando pelo caminho.",
+    "Grandes amizades de uma fase nem sempre seguem grandes na fase seguinte. Uma mudou de cidade, outra virou mãe, outra se separou, outra só fala de trabalho, e você também mudou. Um dia o assunto acaba. Não é falta de carinho: é afinidade que mudou de lugar. Acontece com quase todo mundo, só que se fala pouco.",
+    "Quem tenta manter tudo como era costuma se cansar. Quem se afasta sem dizer costuma sentir culpa. Esta semana oferece outro caminho: olhar cada amizade como ela está hoje."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai separar as suas amizades em três grupos: as que seguem vivas, as que mudaram de lugar e as que ficaram como carinho de longe. Depois, vai fazer um gesto pequeno para cada grupo.",
+    "Você pode gostar de alguém e se cansar de certas conversas. As duas coisas são verdade. Não é preciso resgatar ninguém nem encerrar nada."
+  ],
+  "como": [
+    "Comece pelas amizades que já foram muito próximas.",
+    "Anote o que vocês tinham em comum e o que mudou, sem culpar ninguém.",
+    "Gostar da pessoa e não ter mais afinidade podem ser verdade ao mesmo tempo.",
+    "Não é preciso decidir quem fica e quem sai. É só ver como está hoje.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Éramos inseparáveis. Quando a vida dela mudou, as conversas passaram a girar em torno de um assunto que não é o meu. Eu gosto dela e saio cansada dos encontros. Coloquei a amizade no grupo do carinho de longe e mandei uma mensagem no aniversário, sem marcar nada. Foi um alívio parar de me cobrar.",
+  "dias": [
+    {
+      "titulo": "As que já foram grandes",
+      "texto": "Liste as amizades que foram muito importantes em alguma fase, mesmo as de que você não fala mais."
+    },
+    {
+      "titulo": "O que tínhamos",
+      "texto": "Escolha duas e escreva o que vocês tinham em comum: assuntos, lugares, fase da vida. Depois, o que mudou, para uma das duas ou para as duas.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "Como me sinto hoje",
+      "texto": "Ao pensar nessas pessoas, anote o que sente: saudade, cansaço, culpa, alívio, indiferença. Todas valem.",
+      "reler": [
+        1,
+        2
+      ]
+    },
+    {
+      "titulo": "Três grupos",
+      "texto": "Separe cada amizade em: segue viva, mudou de lugar ou carinho de longe. Se alguma não couber em nenhum, deixe de lado por enquanto.",
+      "reler": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "titulo": "Quem mudou de lugar",
+      "texto": "Escolha uma amizade desse grupo e pense num jeito novo de estar com ela: encontros mais curtos, outro tipo de programa, outros assuntos. Ou aceitar o ritmo que existe hoje.",
+      "reler": [
+        4
+      ]
+    },
+    {
+      "titulo": "Carinho de longe",
+      "texto": "Mande uma mensagem simples para alguém desse grupo: uma lembrança, um parabéns, uma foto antiga. Sem cobrar resposta e sem marcar nada.",
+      "reler": [
+        4
+      ]
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva quais amizades seguem vivas, quais mudaram de lugar, com quais você fez as pazes sem culpa e o que você quer das que seguem vivas.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 8
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "O que você tem cobrado de si mesma em amizades que já mudaram?",
+    "O que faz uma amizade seguir viva, mesmo quando a vida das duas é diferente?",
+    "Que amizade viva merece mais do seu tempo agora?"
+  ],
+  "leva": "Uma amizade pode ter sido muito importante e, ainda assim, ser hoje outra coisa. Reconhecer isso não apaga o que foi. Só deixa tempo e atenção para quem está viva na sua vida agora."
+};
+
+window.MYNDRA_FLOW["6-5"] = {
+  "resumo": "Um limite pequeno",
+  "porque": [
+    "Na semana passada você viu amizades que mudaram de lugar. Existem também relações que continuam no mesmo lugar e pesam: a que só liga para desabafar, a que critica, a que ocupa toda a conversa, a colega que passa o trabalho dela para você.",
+    "Muita mulher sai desses encontros esgotada e não sabe se o problema é ela. Limite não é afastar a pessoa. É decidir quanto de você cabe naquela relação: tempo, assunto, disponibilidade. Quem não coloca limite costuma acabar se afastando de vez, e aí a relação se perde sem que ninguém tenha tido chance de ajustar."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai escolher uma relação que pesa mais do que sustenta, dar nome ao que pesa e testar um limite pequeno: encurtar uma conversa, dizer não a um pedido, não responder na hora.",
+    "Se a relação envolve medo, ameaça ou violência, não é o caso de testar limite sozinha: procure apoio profissional. No Brasil, o Ligue 180 atende mulheres em situação de violência."
+  ],
+  "como": [
+    "Escolha uma relação só.",
+    "Anote o que pesa em fatos: o que a pessoa faz, quando e com que frequência. Sem rótulos.",
+    "O limite precisa ser pequeno e simples: uma frase, um horário, um “hoje não consigo”.",
+    "Algum desconforto é esperado. Ele não prova que o limite está errado.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Uma amiga me liga quase toda noite para desabafar, e eu desligo exausta. Falei: “Hoje não consigo ouvir com atenção, posso te ligar no sábado?” Ela ficou quieta um segundo e disse que tudo bem. Eu me senti mal por uma hora e muito melhor depois.",
+  "dias": [
+    {
+      "titulo": "O que pesa",
+      "texto": "Liste as relações que, depois de uma conversa ou de um encontro, deixam você mais cansada do que antes. Pode ser amizade, família, trabalho, parceiro ou parceira."
+    },
+    {
+      "titulo": "A escolhida",
+      "texto": "Escolha uma e escreva o que acontece, em fatos: o que a pessoa faz, quando e com que frequência.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "A minha parte",
+      "texto": "Escreva o que você faz nessa relação: o que aceita sem querer, o que aguenta calada, o que não pede.",
+      "reler": [
+        2
+      ]
+    },
+    {
+      "titulo": "O limite",
+      "texto": "Escreva o limite numa frase curta e simples. Por exemplo: “hoje não consigo”, “posso ficar até as 20h”, “prefiro conversar por mensagem”.",
+      "reler": [
+        2,
+        3
+      ]
+    },
+    {
+      "titulo": "Testar",
+      "texto": "Use o limite uma vez, quando a situação aparecer. Se travar, ensaie a frase em voz alta antes.",
+      "reler": [
+        4
+      ]
+    },
+    {
+      "titulo": "Como foi",
+      "texto": "Anote o que a pessoa fez, o que você sentiu antes, durante e depois. Sem concluir nada ainda.",
+      "reler": [
+        5
+      ]
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva se o limite funcionou, o que ajustar e que outra relação também pede um limite.",
+      "reler": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 8
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "O que você sente quando diz não a alguém de quem gosta?",
+    "O que você tem medo de perder ao colocar um limite?",
+    "Que relação deixa você mais leve depois de um encontro?"
+  ],
+  "leva": "Um limite não afasta quem quer ficar perto. Ele só mostra a medida em que você consegue estar. E essa medida muda com o tempo."
+};
+
+window.MYNDRA_FLOW["6-6"] = {
+  "resumo": "Quem sustenta e como manter perto",
+  "porque": [
+    "Você olhou para as amizades que mudaram e para a relação que pesa. Falta olhar para o que sustenta: as poucas pessoas com quem você pode ser você mesma, sem arrumar a frase.",
+    "Uma ou duas já bastam. Mas elas precisam de tempo, e a rotina costuma tirar esse tempo sem avisar. Muita mulher espera que o apoio chegue sozinho e se decepciona. Apoio costuma ser pedido, combinado e repetido."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai identificar quem sustenta a sua vida hoje, fazer um pedido pequeno e concreto a uma pessoa e combinar um encontro ou uma conversa que se repita.",
+    "Pode ser uma amiga, um parceiro ou uma parceira, uma irmã, uma colega. Se hoje não houver ninguém, vale começar pequeno: uma conversa de cinco minutos com alguém que você conhece pouco e de quem gostou."
+  ],
+  "como": [
+    "Pense em quem, não em quantas pessoas.",
+    "Peça algo pequeno e concreto: ouvir por dez minutos, companhia numa consulta, uma indicação.",
+    "Combine um dia e um horário que se repitam, mesmo que seja a cada quinze dias.",
+    "Aceitar ajuda também dá à outra pessoa a chance de cuidar de você.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Tenho duas pessoas com quem posso falar sem arrumar a frase. Pedi a uma delas para me acompanhar numa consulta que eu vinha adiando. Ela respondeu: “claro, por que você não disse antes?” Combinamos um café no primeiro sábado de cada mês.",
+  "dias": [
+    {
+      "titulo": "Quem sustenta",
+      "texto": "Liste quem você procura quando está mal e quem procura você. Marque com quem você pode ser você mesma."
+    },
+    {
+      "titulo": "Do que preciso",
+      "texto": "Escreva o que mais faria diferença hoje: ser ouvida, companhia, ajuda prática, um conselho, ficar em silêncio junto com alguém.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "Quem pode dar",
+      "texto": "Ligue cada necessidade a uma pessoa. Se não houver ninguém para alguma delas, anote sem julgar. É informação, e pode apontar para um grupo, um curso ou um profissional.",
+      "reler": [
+        1,
+        2
+      ]
+    },
+    {
+      "titulo": "O pedido",
+      "texto": "Escreva, numa frase, um pedido pequeno e concreto a uma pessoa.",
+      "reler": [
+        3
+      ]
+    },
+    {
+      "titulo": "Pedir",
+      "texto": "Faça o pedido, por mensagem ou pessoalmente. Se travar, escolha um pedido ainda menor.",
+      "reler": [
+        4
+      ]
+    },
+    {
+      "titulo": "Combinar",
+      "texto": "Proponha um encontro ou uma conversa com data fixa e simples: um café, uma caminhada, uma ligação, um áudio. A cada quinze dias ou uma vez por mês já é bom."
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva quem sustenta você, o que você pediu, como foi receber e que encontro você vai manter.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 8
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "Quantas pessoas sabem de verdade como você está, e quantas você gostaria que soubessem?",
+    "O que muda em você quando alguém ajuda?",
+    "O que você oferece a quem sustenta você?"
+  ],
+  "leva": "Apoio não é fraqueza nem favor. É o que mantém uma relação viva dos dois lados. E um encontro marcado vale mais do que a vontade de se ver “um dia”."
+};
+
+window.MYNDRA_FLOW["6-7"] = {
+  "resumo": "A sua página das relações",
+  "porque": [
+    "Você passou seis semanas olhando para as suas relações: quem está perto, o papel que ocupa, o que ficou sem dizer, as amizades que mudaram, o que pesa e o que sustenta. Cada semana teve o seu foco. Esta junta tudo.",
+    "Sem esse espaço, cada semana vira um pedaço solto. Olhar para trás ajuda a perceber o que mudou, mesmo que a mudança seja silenciosa, e a escolher quem e o que vale levar adiante."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai reler o que escreveu e montar uma página só sua, com o que mais fez sentido e um bilhete breve para alguém que importa.",
+    "Cada dia leva de 5 a 10 minutos. Quase tudo é releitura."
+  ],
+  "como": [
+    "Releia sem corrigir. O que está escrito é um registro, não uma prova.",
+    "Se algum dia ficou em branco, use o que tiver.",
+    "Escolha pouco. Uma frase vale mais do que uma página.",
+    "Não é preciso enviar nada a ninguém.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": [
+    "Na semana 1 eu tinha escrito que só três pessoas sabiam como eu estava. Agora são três e uma quarta, a quem pedi ajuda sem me desculpar. A amizade que mudou de lugar virou um café de vez em quando, e parei de me cobrar. Vou continuar com o encontro mensal. O que larguei foi tentar agradar todo mundo.",
+    "No bilhete, escrevi: “Obrigada por ter ficado quando eu só sabia dizer que estava bem.”"
+  ],
+  "dias": [
+    {
+      "titulo": "O mapa",
+      "texto": "Releia o que escreveu sobre quem está perto e o que aprendeu em casa. Sublinhe, de cabeça, uma frase que ainda é verdade.",
+      "antes": [
+        {
+          "semana": 1,
+          "dia": 7,
+          "rotulo": "O seu mapa, da semana 1"
+        }
+      ]
+    },
+    {
+      "titulo": "Papel e verdade",
+      "texto": "Releia o papel que você nomeou e a carta que não enviou. Algo mudou na forma como você olha para eles?",
+      "antes": [
+        {
+          "semana": 2,
+          "dia": 7,
+          "rotulo": "O seu papel, da semana 2"
+        },
+        {
+          "semana": 3,
+          "dia": 3,
+          "rotulo": "A sua carta, da semana 3"
+        }
+      ]
+    },
+    {
+      "titulo": "Afinidade",
+      "texto": "Releia os três grupos de amizades. Alguma mudou de grupo depois da semana?",
+      "antes": [
+        {
+          "semana": 4,
+          "dia": 7,
+          "rotulo": "Suas amizades, da semana 4"
+        }
+      ]
+    },
+    {
+      "titulo": "Limite",
+      "texto": "Releia o limite que você testou. O que ficou mais fácil de dizer?",
+      "antes": [
+        {
+          "semana": 5,
+          "dia": 4,
+          "rotulo": "O seu limite, da semana 5"
+        }
+      ]
+    },
+    {
+      "titulo": "Apoio",
+      "texto": "Releia quem sustenta você e o pedido que fez. Escreva como foi receber.",
+      "antes": [
+        {
+          "semana": 6,
+          "dia": 7,
+          "rotulo": "O seu apoio, da semana 6"
+        }
+      ]
+    },
+    {
+      "titulo": "O que fica e o que sai",
+      "texto": "Escolha uma prática que quer manter, como o encontro marcado ou a frase de limite, e uma que não combinou com você. As duas respostas valem.",
+      "reler": [
+        5
+      ]
+    },
+    {
+      "titulo": "Um bilhete",
+      "texto": "Escreva um bilhete breve para uma pessoa que importa na sua vida: um agradecimento, uma lembrança ou só “pensei em você”. Envie se quiser. Pode ser só um parágrafo.",
+      "reler": [
+        5,
+        6
+      ],
+      "linhas": 7
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "Quem eram as pessoas da sua vida há seis semanas, e quem são hoje?",
+    "O que mudou de verdade nas suas relações, mesmo que ninguém tenha notado?",
+    "De tudo o que observou, o que você quer continuar cuidando?"
+  ],
+  "leva": "Você não precisa de muitas relações perfeitas. Precisa de algumas verdadeiras, e agora sabe um pouco mais sobre como cuidar delas. Esse cuidado não termina aqui: continua a cada semana, no seu ritmo."
+};
+
