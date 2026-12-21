@@ -390,7 +390,7 @@
 
     // Ritual da semana: n-esima semana da macrofase
     var rr = await sb.from("rituals_semanas")
-      .select("numero,microfase,palavra_tema,frase")
+      .select("numero,microfase,palavra_tema,frase,encerramento,itens")
       .eq("macrofase_id", out.acesso.macrofase_id)
       .order("numero", { ascending: true })
       .limit(Math.min(out.semana, 7));
