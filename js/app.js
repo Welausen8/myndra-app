@@ -632,10 +632,23 @@
     if (bj) bj.addEventListener("click", async function () {
       var msgj = document.getElementById("msg-journal");
       msgj.textContent = "Preparando o seu arquivo...";
-      var u = await sb.storage.from("journals").createSignedUrl(bj.dataset.arq, 120, { download: "Life Journal Identidade e Essencia.pdf" });
-      if (u.error || !u.data) { msgj.textContent = "O Journal ainda não está disponível. Fale com a Myndra pelo Perfil, que a gente resolve."; return; }
-      msgj.textContent = "";
-      location.href = u.data.signedUrl;
+      try {
+        var ses = await sb.auth.getSession();
+        var tk = ses.data && ses.data.session ? ses.data.session.access_token : "";
+        var resp = await fetch(CFG.supabaseUrl + "/functions/v1/journal?arq=" + encodeURIComponent(bj.dataset.arq), {
+          headers: { Authorization: "Bearer " + tk, apikey: CFG.supabaseKey }
+        });
+        if (!resp.ok) throw new Error("x");
+        var blob = await resp.blob();
+        var href = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = href; a.download = "Life Journal Identidade e Essencia.pdf";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(href); }, 60000);
+        msgj.textContent = "";
+      } catch (e) {
+        msgj.textContent = "O Journal ainda não está disponível. Fale com a Myndra pelo Perfil, que a gente resolve.";
+      }
     });
 
     var espera = {};
