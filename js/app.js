@@ -386,7 +386,7 @@
 
     // Life Rituals: a semana do calendario (domingo a sabado), igual para todas.
     // Mostra a mais recente publicada ate hoje; se a proxima nao estiver pronta, continua a ultima.
-    var rrit = await sb.from("rituais").select("semana_inicio,palavra_tema,frase,encerramento,itens")
+    var rrit = await sb.from("rituais").select("semana_inicio,encerramento,itens")
       .eq("publicado", true).lte("semana_inicio", hoje).order("semana_inicio", { ascending: false }).limit(1).maybeSingle();
     out.ritualSemana = rrit.data || null;
 
@@ -962,7 +962,7 @@
     if (!admAcesso) { location.hash = "#/inicio"; return; }
     telaCarregando();
     document.body.classList.add("adm-larga");
-    var rr = await sb.from("rituais").select("semana_inicio,palavra_tema,frase,encerramento,itens,publicado").order("semana_inicio", { ascending: true });
+    var rr = await sb.from("rituais").select("semana_inicio,encerramento,itens,publicado").order("semana_inicio", { ascending: true });
     if (rr.error) {
       app.innerHTML = '<main class="tela"><a class="voltar" href="#/perfil">‹ Perfil</a><div class="card"><h2>Não consegui abrir o calendário agora.</h2><p class="suave" style="margin-top:8px">Tente de novo em instantes.</p></div></main>';
       return;
@@ -980,6 +980,11 @@
       '<div class="ad-grade"><section id="ad-cal" class="ad-cal"></section><section id="ad-ed" class="ad-ed"></section></div>' +
       '<div id="ad-previa" class="ad-previa" hidden></div></main>';
     var calEl = document.getElementById("ad-cal"), edEl = document.getElementById("ad-ed"), preEl = document.getElementById("ad-previa");
+
+    function resumoSemana(r) {
+      var n = r && Array.isArray(r.itens) ? r.itens.length : 0;
+      return n ? n + (n === 1 ? " quadro" : " quadros") : "Sem quadros";
+    }
 
     function selo(s) {
       var r = linhas[s];
@@ -1002,7 +1007,7 @@
         var sl = selo(s), r = linhas[s];
         linhasHtml += '<button type="button" class="ad-sem' + (s === sel ? " sel" : "") + (s === semanaHoje ? " atual" : "") + '" data-s="' + s + '">' +
           '<span class="ad-dias">' + dias + "</span>" +
-          '<span class="ad-info"><b>' + esc(r && r.palavra_tema ? r.palavra_tema : "Sem palavra-tema") + '</b><i class="ad-selo ' + sl[1] + '">' + sl[0] + "</i></span></button>";
+          '<span class="ad-info"><b>' + esc(resumoSemana(r)) + '</b><i class="ad-selo ' + sl[1] + '">' + sl[0] + "</i></span></button>";
         s = isoMais(s, 7);
       }
       calEl.innerHTML =
@@ -1046,14 +1051,12 @@
       var publicada = !!(linhas[sel] && linhas[sel].publicado);
       edEl.innerHTML =
         '<div class="ad-ed-topo"><div><div class="rotulo">Semana de ' + dataCurta(sel) + " a " + dataCurta(fim) + '</div><span class="ad-selo ' + sl[1] + '">' + sl[0] + "</span></div></div>" +
-        '<label for="ad-pal">Palavra-tema</label><input type="text" id="ad-pal" value="' + esc(r && r.palavra_tema || "") + '" placeholder="Ex.: Presença">' +
-        '<label for="ad-fra">Frase da semana</label><textarea id="ad-fra" rows="2" placeholder="Uma frase curta">' + esc(r && r.frase || "") + "</textarea>" +
         '<div class="ad-sec">Quadros</div>' + corpo +
         '<div class="ad-sec">Life Lab · até 3 indicações</div>' + lab +
         '<label for="ad-enc">Frase final (fecha a semana)</label><textarea id="ad-enc" rows="2">' + esc(r && r.encerramento || "Estamos juntas, mas cada uma na sua semana.") + "</textarea>" +
         (outras.length
           ? '<div class="ad-copia"><label for="ad-de">Copiar de outra semana</label><div class="ad-copia-l"><select id="ad-de">' +
-            outras.map(function (k) { return '<option value="' + k + '">' + dataCurta(k) + (linhas[k].palavra_tema ? " · " + esc(linhas[k].palavra_tema) : "") + "</option>"; }).join("") +
+            outras.map(function (k) { return '<option value="' + k + '">Semana de ' + dataCurta(k) + " · " + esc(resumoSemana(linhas[k])) + "</option>"; }).join("") +
             '</select><button type="button" class="btn btn-sec" id="ad-copiar">Copiar</button></div></div>'
           : "") +
         '<div class="ad-acoes"><button type="button" class="btn btn-sec" id="ad-prev">Ver prévia</button>' +
@@ -1082,8 +1085,6 @@
       return {
         erroLink: erroLink,
         semana_inicio: sel,
-        palavra_tema: document.getElementById("ad-pal").value.trim() || null,
-        frase: document.getElementById("ad-fra").value.trim() || null,
         encerramento: document.getElementById("ad-enc").value.trim() || null,
         itens: itens
       };
@@ -1098,7 +1099,7 @@
       if (p.publicado && !p.itens.length) { msg("Preencha ao menos um quadro antes de publicar."); return false; }
       p.atualizado_em = new Date().toISOString();
       msg("Salvando...");
-      var rs = await sb.from("rituais").upsert(p, { onConflict: "semana_inicio" }).select("semana_inicio,palavra_tema,frase,encerramento,itens,publicado").single();
+      var rs = await sb.from("rituais").upsert(p, { onConflict: "semana_inicio" }).select("semana_inicio,encerramento,itens,publicado").single();
       if (rs.error || !rs.data) { msg("Não consegui salvar agora. Tente de novo."); return false; }
       linhas[sel] = rs.data;
       sujo = false;
@@ -1140,7 +1141,7 @@
       if (cp) cp.addEventListener("click", function () {
         var de = linhas[document.getElementById("ad-de").value];
         if (!de) return;
-        pintarEd({ palavra_tema: de.palavra_tema, frase: de.frase, encerramento: de.encerramento, itens: de.itens });
+        pintarEd({ encerramento: de.encerramento, itens: de.itens });
         ligarEd();
         msg("Copiado. Revise e clique em Salvar.");
       });
@@ -2165,10 +2166,7 @@
         '<p class="lab-aviso">Link de afiliada: a Myndra pode receber uma comissão se você comprar por ele.</p></div></div>'
       : "";
     return '<section class="rit-bloco"><div class="rotulo">Life Rituals</div>' +
-      (r.palavra_tema
-        ? '<h2 class="rit-titulo">' + esc(r.palavra_tema) + "</h2>" + (r.frase ? '<p class="rit-frase">' + esc(r.frase) + "</p>" : "") +
-          '<p class="rit-chamada">Escolha o que combina com a sua semana.</p>'
-        : '<h2 class="rit-titulo">Escolha o que combina com a sua semana</h2>') +
+      '<h2 class="rit-titulo">Escolha o que combina com a sua semana</h2>' +
       '<div class="rit-trilho">' +
       cartao("assistir", "Assistir", "", "Saiba mais") +
       cartao("ouvir", "Ouvir", "", "Abrir a playlist") +
