@@ -2661,9 +2661,88 @@ window.MYNDRA_FLOW["4-2"] = {
 };
 
 window.MYNDRA_FLOW["4-3"] = {
+  "resumo": "Em que você confia",
+  "porque": [
+    "Nas duas semanas anteriores você escutou: primeiro o silêncio, depois a intuição. Agora cabe olhar para uma pergunta que quase todo mundo carrega, mesmo sem falar dela: em que eu confio quando as coisas ficam difíceis?",
+    "A resposta é só sua. Pode ser Deus, uma fé que você herdou ou escolheu, a natureza, a vida, a ciência, uma pessoa, o tempo ou você mesma. Pode ser também “ainda não sei”, e essa é uma resposta honesta. Aqui ninguém diz em que você deve acreditar nem em que não deve.",
+    "Ter algo em que confiar costuma sustentar a rotina nos dias pesados. Nesta semana você só observa o que já sustenta você, sem mudar nada e sem convencer ninguém."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai observar o que sustenta você nos dias bons e nos difíceis, e escrever isso com as suas palavras, uma frase por dia.",
+    "Escreva do jeito que for verdadeiro para você, mesmo que seja dúvida. Não precisa ser bonito nem estar de acordo com ninguém. Se o tema trouxer uma dor grande, como uma perda ou uma fé abalada, converse com alguém de confiança ou com um profissional. Aqui você só observa, não precisa resolver."
+  ],
+  "como": [
+    "Uma frase por dia, com as suas palavras.",
+    "Use o nome que fizer sentido para você, ou nenhum.",
+    "Anote o que você faz quando precisa de apoio: rezar, caminhar, conversar, ficar em silêncio, ler.",
+    "Dúvida também vale como resposta.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": [
+    "“Nos dias pesados, eu confio que não estou sozinha.” No quarto dia percebi que, quando um problema me aperta, eu escrevo uma carta para Deus e guardo dentro da Bíblia. Depois que guardo, sinto que o problema deixou de ser só meu, e consigo dormir.",
+    "“Não professo uma fé, mas busco apoio em pessoas de confiança.” Nos dias pesados, eu confio nas pessoas que me conhecem e em mim. No terceiro dia, quando um problema me apertou, liguei para uma amiga antiga. Ela não resolveu nada, mas saí da conversa mais firme. Confiar também é saber a quem recorrer."
+  ],
+  "dias": [
+    {
+      "titulo": "A pergunta",
+      "texto": "Escreva: em que eu confio quando as coisas ficam difíceis? Responda sem pensar muito e guarde a resposta."
+    },
+    {
+      "titulo": "O que sustentou",
+      "texto": "Lembre de um dia difícil que passou. O que ajudou você a atravessá-lo? Anote pessoas, hábitos, lugares, fé.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "De onde veio",
+      "texto": "Anote o que você aprendeu sobre fé e confiança na infância e na família. O que você manteve e o que deixou para trás?"
+    },
+    {
+      "titulo": "O que você faz",
+      "texto": "Observe hoje: quando algo apertou, o que você fez para se acalmar? Anote sem julgar.",
+      "reler": [
+        2
+      ]
+    },
+    {
+      "titulo": "Uma dúvida",
+      "texto": "Escreva uma pergunta que você ainda carrega sobre o que é maior do que você. Não precisa responder."
+    },
+    {
+      "titulo": "Um gesto",
+      "texto": "Escolha um gesto simples que apoia a sua confiança: uma oração, uma caminhada, uma conversa ou um momento de gratidão. Faça hoje.",
+      "reler": [
+        4
+      ]
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva: em que você confia hoje, o que sustenta isso e o que você quer cuidar melhor.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 10
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "O que sustenta você que você ainda não tinha percebido?",
+    "O que você herdou sobre fé ou confiança e quer manter?",
+    "O que você respeita nas crenças dos outros, mesmo sendo diferentes das suas?"
+  ],
+  "leva": "Confiar não exige ter certeza. Você já sabe um pouco do que sustenta você, e na próxima semana vai olhar para uma pergunta maior: o que dá sentido ao que você faz."
+};
+
+window.MYNDRA_FLOW["4-4"] = {
   "resumo": "Uma pergunta maior",
   "porque": [
-    "Você abriu espaço para o silêncio e começou a notar os palpites. Agora cabe olhar para uma pergunta maior: o que dá sentido ao que você faz.",
+    "Você abriu espaço para o silêncio, começou a notar os palpites e olhou para aquilo em que confia. Agora cabe olhar para uma pergunta maior: o que dá sentido ao que você faz.",
     "É possível fazer tudo certo e ainda sentir um vazio. Não é falta de esforço. Muitas vezes falta uma pergunta que ajude a separar o que preenche o dia do que só ocupa."
   ],
   "tarefa": [
@@ -2713,8 +2792,8 @@ window.MYNDRA_FLOW["4-3"] = {
       ]
     },
     {
-      "titulo": "Três semanas",
-      "texto": "Releia o silêncio, os palpites e as respostas. Escreva o que você escutou e uma coisa que quer manter.",
+      "titulo": "Quatro semanas",
+      "texto": "Releia o silêncio, os palpites, a sua crença e as respostas. Escreva o que você escutou e uma coisa que quer manter.",
       "antes": [
         {
           "semana": 1,
@@ -2725,6 +2804,11 @@ window.MYNDRA_FLOW["4-3"] = {
           "semana": 2,
           "dia": 7,
           "rotulo": "Sua página, da semana 2"
+        },
+        {
+          "semana": 3,
+          "dia": 7,
+          "rotulo": "Sua página, da semana 3"
         }
       ],
       "reler": [
@@ -2737,12 +2821,263 @@ window.MYNDRA_FLOW["4-3"] = {
       "linhas": 10
     }
   ],
-  "refletirTitulo": "Para refletir, com as três semanas por perto",
+  "refletirTitulo": "Para refletir, com as quatro semanas por perto",
   "refletir": [
     "O que se repetiu nas suas respostas?",
     "O que você faz há tempo e já não sabe para quê?",
     "Que espaço de silêncio você quer manter no seu dia?"
   ],
-  "leva": "O sentido não precisa ser grande. Pode estar num almoço sem pressa ou numa ligação para uma amiga. Agora você tem um jeito de escutar: silêncio, intuição e pergunta."
+  "leva": "O sentido não precisa ser grande. Pode estar num almoço sem pressa ou numa ligação para uma amiga. Agora você tem um jeito de escutar: silêncio, intuição, crença e pergunta."
+};
+
+window.MYNDRA_FLOW["4-5"] = {
+  "resumo": "O que aprender por prazer",
+  "porque": [
+    "Até aqui você escutou o silêncio, a intuição, aquilo em que confia e o que dá sentido ao seu dia. A alma também se alimenta de fazer: aprender, mexer com as mãos, ler, tocar, ver coisas novas.",
+    "Depois de certa idade, muita gente deixa de aprender por prazer e passa a aprender só o que precisa, para o trabalho ou para a casa. Esta semana é para voltar a aprender só porque é bom, sem precisar ficar boa naquilo."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai olhar seis tipos de aprendizado, experimentar um deles por alguns minutos e escolher pelo menos três para 2027.",
+    "Você não precisa escolher as seis. Três já bastam, e podem ser coisas que você quer retomar. Nada precisa servir para o trabalho nem render dinheiro. Se a sua agenda já está cheia, escolha algo pequeno, de alguns minutos por semana."
+  ],
+  "como": [
+    "Escolha pelo prazer, não pela utilidade.",
+    "Vale retomar algo que você já fez e deixou de lado.",
+    "Três escolhas já bastam. Mais de três é opcional.",
+    "Você não precisa começar tudo agora, nem ser boa naquilo.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Olhei a lista e pensei logo no piano, que larguei aos 15 anos. Reservei dez minutos para ouvir uma música que eu tocava e me emocionei. Escolhi piano, um curso de fotografia e caminhar com um grupo. Ainda não sei se vou levar os três adiante, mas escolhi.",
+  "dias": [
+    {
+      "titulo": "As seis dimensões",
+      "texto": "Leia as seis: intelectual (idioma, curso, estudo), física (uma modalidade ou prática corporal), manual (artesanato, cozinha, jardim), artística (música, desenho, fotografia, escrita), cultural (história, arte, cinema, viagens) e comunicação (falar em público, conversar, escrever). Ao lado de cada uma, anote a primeira ideia que vier."
+    },
+    {
+      "titulo": "O que você já gostou de aprender",
+      "texto": "Lembre de algo que você aprendeu ou fez com prazer e deixou de lado. Anote o que era e por que parou."
+    },
+    {
+      "titulo": "Curiosidade",
+      "texto": "Anote cinco coisas que você teria curiosidade de aprender, sem pensar em tempo ou dinheiro."
+    },
+    {
+      "titulo": "Um teste de dez minutos",
+      "texto": "Escolha uma das cinco e experimente por dez minutos: um vídeo, um livro, um exercício, uma receita. Anote como se sentiu.",
+      "reler": [
+        3
+      ]
+    },
+    {
+      "titulo": "O que cabe",
+      "texto": "Olhe a sua semana e veja onde cabem 30 minutos livres para aprender. Anote os dias e os horários possíveis."
+    },
+    {
+      "titulo": "Uma intenção",
+      "texto": "Escreva uma frase sobre o que você quer cultivar neste ano, por exemplo: “quero voltar a ter prazer em aprender”. Uma intenção não garante nada. Ela só ajuda você a notar quando está indo na direção do que escolheu."
+    },
+    {
+      "titulo": "As suas escolhas para 2027",
+      "texto": "Releia a semana. Escolha pelo menos três dimensões e uma coisa para cada uma. Escreva tudo em uma página, com o que você quer experimentar primeiro.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 12
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "Quais das suas escolhas são por prazer e quais são por obrigação?",
+    "O que você deixou de aprender e sente falta?",
+    "O que facilita começar: um grupo, um horário fixo, um professor?"
+  ],
+  "leva": "Aprender por prazer também cuida da alma. Você não precisa ser boa naquilo. As suas escolhas ficam guardadas, e você pode voltar a elas ao longo do ano."
+};
+
+window.MYNDRA_FLOW["4-6"] = {
+  "resumo": "O que você deixa",
+  "porque": [
+    "Legado costuma soar como algo grande, deixado no fim da vida. Aqui ele é menor e mais próximo: o que as pessoas levam de você hoje.",
+    "Você já deixa marcas todos os dias, no jeito de ouvir, de cozinhar, de ensinar, de tratar quem está ao redor. Observar isso ajuda a escolher o que você quer continuar deixando."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai anotar por dia uma coisa que você faz ou diz e que fica com as pessoas, e uma coisa que você sabe e poderia passar adiante.",
+    "Pode ser uma receita, um jeito de resolver problemas, um conselho, um cuidado, um conhecimento do seu trabalho. Não precisa impressionar ninguém, nem depender de ter cargo, plateia ou família grande: vale para amigas, parentes, colegas e vizinhos."
+  ],
+  "como": [
+    "Duas anotações por dia: uma sobre o que você deixa e outra sobre o que você sabe.",
+    "Pense em coisas pequenas e reais, não em frases bonitas.",
+    "Pergunte-se: o que a pessoa leva depois de conversar comigo?",
+    "Você não precisa ensinar ninguém ainda. Esta semana você só observa.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Anotei: “minha vizinha disse que se sente acolhida quando passa aqui”. E também: “sei emendar roupas e poderia ensinar”. No quinto dia fiquei surpresa com quanta coisa eu sabia e nunca tinha dado valor.",
+  "dias": [
+    {
+      "titulo": "O que ficou",
+      "texto": "Lembre de uma pessoa que deixou algo bom em você: um conselho, um cuidado, um jeito. Anote o que ficou e como ela fazia."
+    },
+    {
+      "titulo": "O que fica de você",
+      "texto": "Anote o que você acha que as pessoas levam de você. Se não souber, pense no que elogiam ou procuram em você."
+    },
+    {
+      "titulo": "O que você sabe",
+      "texto": "Liste cinco coisas que você sabe fazer e que outras pessoas gostariam de aprender. Podem ser simples."
+    },
+    {
+      "titulo": "Um gesto de legado",
+      "texto": "Passe adiante uma delas hoje, de forma pequena: uma receita, uma dica, uma explicação. Anote como foi.",
+      "reler": [
+        3
+      ]
+    },
+    {
+      "titulo": "O que continuar deixando",
+      "texto": "Releia as anotações e marque o que você quer manter e o que preferia mudar no jeito como as pessoas lembram de você.",
+      "reler": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "titulo": "Aprender com quem veio antes",
+      "texto": "Escolha alguém mais experiente na sua vida e anote uma coisa que você quer aprender com ela. Se for possível, pergunte."
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva o que você deixa hoje, o que quer continuar deixando e uma pessoa com quem quer passar algo adiante.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 10
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "O que você deixa que ainda não tinha percebido?",
+    "O que você sabe que seria uma pena guardar só para você?",
+    "O que você quer que as pessoas lembrem do seu jeito de estar com elas?"
+  ],
+  "leva": "Legado não é um monumento. É o que fica nos dias comuns, no que você escolhe fazer e passar adiante. Na próxima semana você junta tudo o que escutou e escolheu neste Flow."
+};
+
+window.MYNDRA_FLOW["4-7"] = {
+  "resumo": "Reler e escolher o que manter",
+  "porque": [
+    "Seis semanas escutando e escolhendo. Antes de seguir, vale olhar tudo junto.",
+    "A semana de integração serve para perceber o que ficou, o que foi só uma tentativa e o que você quer levar para a rotina."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai reler as suas páginas, uma por dia, e escolher o que quer manter.",
+    "Você não precisa manter tudo. Escolha poucas coisas, que caibam na sua rotina."
+  ],
+  "como": [
+    "Releia uma página por dia, sem pressa.",
+    "Marque o que se repete.",
+    "Escolha no máximo três coisas para manter.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Reli a página do silêncio e a das escolhas para 2027. Percebi que o silêncio da manhã fazia diferença e que o curso de fotografia era vontade, não obrigação. Decidi manter só esses dois.",
+  "dias": [
+    {
+      "titulo": "Silêncio e intuição",
+      "texto": "Releia as páginas das semanas 1 e 2. O que continua valendo?",
+      "antes": [
+        {
+          "semana": 1,
+          "dia": 7,
+          "rotulo": "Sua página, da semana 1"
+        },
+        {
+          "semana": 2,
+          "dia": 7,
+          "rotulo": "Sua página, da semana 2"
+        }
+      ]
+    },
+    {
+      "titulo": "Crença",
+      "texto": "Releia a página da semana 3. Mudou alguma coisa no que sustenta você?",
+      "antes": [
+        {
+          "semana": 3,
+          "dia": 7,
+          "rotulo": "Sua página, da semana 3"
+        }
+      ]
+    },
+    {
+      "titulo": "Sentido",
+      "texto": "Releia a página da semana 4. Marque o que preenche e o que só ocupa.",
+      "antes": [
+        {
+          "semana": 4,
+          "dia": 7,
+          "rotulo": "Sua página, da semana 4"
+        }
+      ]
+    },
+    {
+      "titulo": "Alma na rotina",
+      "texto": "Releia as suas escolhas para 2027. Veja o que continua fazendo sentido.",
+      "antes": [
+        {
+          "semana": 5,
+          "dia": 7,
+          "rotulo": "Suas escolhas para 2027, da semana 5"
+        }
+      ]
+    },
+    {
+      "titulo": "Legado",
+      "texto": "Releia a página da semana 6. O que você quer continuar deixando?",
+      "antes": [
+        {
+          "semana": 6,
+          "dia": 7,
+          "rotulo": "Sua página, da semana 6"
+        }
+      ]
+    },
+    {
+      "titulo": "O que ficou",
+      "texto": "Escreva o que você escuta hoje que não escutava antes de começar este Flow.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "linhas": 8
+    },
+    {
+      "titulo": "Uma carta",
+      "texto": "Escreva uma carta curta para você mesma, para ler daqui a seis meses: o que você quer manter e como quer cuidar disso.",
+      "reler": [
+        6
+      ],
+      "linhas": 12
+    }
+  ],
+  "refletirTitulo": "Para refletir, com as páginas por perto",
+  "refletir": [
+    "O que você quer manter deste Flow?",
+    "O que ficou mais leve depois de olhar para isso?",
+    "O que você quer continuar observando?"
+  ],
+  "leva": "Conexão Ampliada não termina na semana 7. Você tem agora um jeito de escutar, algo em que confia e escolhas para o ano. É só continuar observando."
 };
 
