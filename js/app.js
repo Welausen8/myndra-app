@@ -2032,7 +2032,16 @@
         // quem deixa o app aberto no celular tambem precisa receber a versao nova
         document.addEventListener("visibilitychange", function () { if (!document.hidden) reg.update().catch(function () {}); });
       }).catch(function () {});
-      navigator.serviceWorker.addEventListener("controllerchange", function () { if (jaTinha) haVersaoNova = true; jaTinha = true; });
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (jaTinha) {
+          haVersaoNova = true;
+          // atualiza na hora, a menos que ela esteja escrevendo (nesse caso, na proxima troca de tela)
+          var el = document.activeElement, tag = el && el.tagName ? el.tagName.toLowerCase() : "";
+          var escrevendo = (tag === "textarea" || tag === "input") && el.value;
+          if (!escrevendo) location.reload();
+        }
+        jaTinha = true;
+      });
       // recarrega so na troca de tela, para nao perder o que ela esta escrevendo
       window.addEventListener("hashchange", function () { if (haVersaoNova) location.reload(); });
     });
