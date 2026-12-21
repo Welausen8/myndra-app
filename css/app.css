@@ -588,3 +588,8 @@ body.adm-larga #app { max-width: 1180px; }
 
 .rit-frase { font-size: 16px; line-height: 1.5; color: #5F6054; margin: -6px 0 10px; }
 .rit-chamada { font-size: 13px; color: #8A8472; margin: 0 0 16px; }
+
+.ad-pers { border-top: 1px dashed var(--borda); padding-top: 8px; }
+.ad-pers summary { font-size: 13px; color: #5C7148; cursor: pointer; font-weight: 600; }
+.ad-pers label { margin: 10px 0 4px; font-size: 12px; }
+.ad-pers input[type="text"], .ad-pers select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--borda); background: #fff; font: inherit; font-size: 15px; }

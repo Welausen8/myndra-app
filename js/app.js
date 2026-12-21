@@ -919,6 +919,9 @@
     ["gesto", "Um gesto de 10 minutos", "Nome do gesto", "Link no site"],
     ["ler", "Ler", "Texto ou livro", "Link (o quadro só aparece com link)"]
   ];
+  var TAGS_RIT = { provar: "Life Body", gesto: "Life Glow" };
+  var BOTOES_RIT = { assistir: "Saiba mais", ouvir: "Abrir a playlist", aroma: "Saiba mais", provar: "Ver o passo a passo", gesto: "Ver no site", ler: "Ler no site" };
+  var FOTOS_RIT = [["", "A do próprio quadro"], ["assistir", "Tela"], ["ouvir", "Fones"], ["aroma", "Aroma"], ["provar", "Comida"], ["gesto", "Gesto"], ["ler", "Leitura"], ["body", "Corpo"], ["bussola", "Bússola"], ["lanterna", "Lanterna"]];
   var MESES_ADM = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 
   function isoMais(iso, n) {
@@ -1024,7 +1027,13 @@
         '<input type="text" class="ad-t" placeholder="' + esc(ph1) + '" value="' + esc(it.t || "") + '">' +
         '<textarea class="ad-d" rows="2" placeholder="Texto curto">' + esc(it.d || "") + "</textarea>" +
         '<input type="text" class="ad-u" inputmode="url" placeholder="' + esc(ph2) + '" value="' + esc(it.u || "") + '">' +
-        '<div class="ad-foto"><span class="ad-mini" style="background-image:url(' + (foto ? esc(foto) : "img/rit/" + tipo + ".jpg") + ')"></span>' +
+        '<details class="ad-pers"' + (it.r || it.g !== undefined || it.b || it.p ? " open" : "") + "><summary>Personalizar este quadro</summary>" +
+        '<label>Nome do quadro</label><input type="text" class="ad-r" placeholder="' + esc(rotulo) + '" value="' + esc(it.r || "") + '">' +
+        '<label>Etiqueta (opcional)</label><input type="text" class="ad-g" placeholder="Sem etiqueta" value="' + esc(it.g !== undefined ? it.g : (TAGS_RIT[tipo] || "")) + '">' +
+        '<label>Texto do botão</label><input type="text" class="ad-b" placeholder="' + esc(BOTOES_RIT[tipo] || "") + '" value="' + esc(it.b || "") + '">' +
+        '<label>Foto padrão (quando não houver foto sua)</label><select class="ad-p">' +
+        FOTOS_RIT.map(function (f) { return '<option value="' + f[0] + '"' + ((it.p || "") === f[0] ? " selected" : "") + ">" + f[1] + "</option>"; }).join("") + "</select></details>" +
+        '<div class="ad-foto"><span class="ad-mini" style="background-image:url(' + (foto ? esc(foto) : "img/rit/" + (it.p || tipo) + ".jpg") + ')"></span>' +
         '<label class="ad-up">Escolher foto<input type="file" accept="image/*" hidden></label>' +
         (foto ? '<button type="button" class="ad-limpa">Usar a foto padrão</button>' : '<span class="ad-pad">Foto padrão</span>') + "</div></div>";
     }
@@ -1078,6 +1087,12 @@
         var u = linkLimpo(b.querySelector(".ad-u").value);
         if (u === null) erroLink = true; else if (u) it.u = u;
         if (comFoto && fotos[k]) it.f = fotos[k];
+        if (comFoto) {
+          var rr2 = b.querySelector(".ad-r").value.trim(); if (rr2) it.r = rr2;
+          var gg = b.querySelector(".ad-g").value.trim(); if (gg !== (TAGS_RIT[k] || "")) it.g = gg;
+          var bb = b.querySelector(".ad-b").value.trim(); if (bb) it.b = bb;
+          var pp = b.querySelector(".ad-p").value; if (pp) it.p = pp;
+        }
         itens.push(it);
       }
       edEl.querySelectorAll(".ad-bloco[data-k]").forEach(function (b) { lerBloco(b, b.dataset.k, true); });
@@ -1128,10 +1143,13 @@
           } catch (e) { msg("Não consegui enviar a foto. Tente outra imagem."); }
           arq.value = "";
         });
+        b.querySelector(".ad-p").addEventListener("change", function () {
+          if (!fotos[k]) b.querySelector(".ad-mini").style.backgroundImage = "url(img/rit/" + (b.querySelector(".ad-p").value || k) + ".jpg)";
+        });
         var lb = b.querySelector(".ad-limpa");
         function limpar() {
           delete fotos[k]; sujo = true;
-          b.querySelector(".ad-mini").style.backgroundImage = "url(img/rit/" + k + ".jpg)";
+          b.querySelector(".ad-mini").style.backgroundImage = "url(img/rit/" + (b.querySelector(".ad-p").value || k) + ".jpg)";
           var x = b.querySelector(".ad-limpa");
           if (x) { var sp = document.createElement("span"); sp.className = "ad-pad"; sp.textContent = "Foto padrão"; x.replaceWith(sp); }
         }
@@ -2138,6 +2156,7 @@
   function ritualItensHtml(r) {
     var itens = Array.isArray(r && r.itens) ? r.itens : [];
     function foto(tipo, it) {
+      if (it && it.p && /^[a-z-]+$/.test(it.p)) return it.p;
       if (tipo === "aroma" && it && /lavanda/i.test(it.t || "")) return "aroma-lavanda";
       if (tipo === "aroma" && it && /eucalipto/i.test(it.t || "")) return "aroma-eucalipto";
       return tipo;
@@ -2145,6 +2164,9 @@
     function cartao(tipo, rotulo, tag, textoLink, rel) {
       var it = itens.filter(function (x) { return x.k === tipo; })[0];
       if (!it || (tipo === "ler" && !it.u)) return "";
+      if (it.r) rotulo = it.r;
+      if (it.g !== undefined) tag = it.g;
+      if (it.b) textoLink = it.b;
       return '<div class="rit-cartao rit-' + tipo + '">' +
         '<div class="rit-foto" style="background-image:url(' + (it.f && /^https:\/\//.test(it.f) ? esc(it.f) : "img/rit/" + foto(tipo, it) + ".jpg") + ')"><span class="rit-pilula">' + esc(rotulo) + "</span></div>" +
         '<div class="rit-corpo">' +
