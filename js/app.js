@@ -553,6 +553,10 @@
       }).join("");
       paginaTres = '<div class="card pag-tres"><div class="rotulo">A sua página das três semanas</div><p class="suave" style="margin:6px 0 4px">Com as suas palavras, para guardar.</p>' +
         (blocos || '<p class="reler-t">Quando você escrever o retrato, os valores e o nome do padrão, eles aparecem aqui.</p>') + "</div>" +
+        '<div class="card journal-card"><div class="rotulo">Life Journal · Identidade e Essência</div>' +
+          '<p class="lin">Para imprimir e desenhar o que você escreveu no app, com a roda do agora, a linha da energia e a carta para a sua reação. São 9 páginas, em A4.</p>' +
+          '<button type="button" class="btn" id="baixar-journal" data-arq="1-1.pdf" style="margin-top:12px;width:100%">Baixar o Journal em PDF</button>' +
+          '<p class="msg" id="msg-journal" role="status" style="margin-top:8px"></p></div>' +
         (acesso.tipo === "gratuito" && !admAcesso ? '<div class="card convite"><div class="rotulo">Se quiser continuar</div>' +
           '<p class="lin">Você passou três semanas olhando para quem é hoje, para o que importa e para o que se repete. O que você escreveu fica guardado na sua conta.</p>' +
           '<p class="lin">As próximas três semanas, o Ciclo Emocional Consciente, olham para o que você sente, para a pausa antes de responder e para os limites. Fazem parte do Myndra365, que também abre os outros cinco Flows.</p>' +
@@ -624,6 +628,15 @@
     }
     montarReler();
     ligarImagens(user, sem.numero);
+    var bj = document.getElementById("baixar-journal");
+    if (bj) bj.addEventListener("click", async function () {
+      var msgj = document.getElementById("msg-journal");
+      msgj.textContent = "Preparando o seu arquivo...";
+      var u = await sb.storage.from("journals").createSignedUrl(bj.dataset.arq, 120, { download: "Life Journal Identidade e Essencia.pdf" });
+      if (u.error || !u.data) { msgj.textContent = "O Journal ainda não está disponível. Fale com a Myndra pelo Perfil, que a gente resolve."; return; }
+      msgj.textContent = "";
+      location.href = u.data.signedUrl;
+    });
 
     var espera = {};
     async function guardar(k) {
