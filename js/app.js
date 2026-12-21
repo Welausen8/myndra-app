@@ -402,12 +402,6 @@
       .limit(Math.min(out.semana, 7));
     if (rr.data && rr.data.length) out.ritual = rr.data[rr.data.length - 1];
 
-    if (out.ritual) {
-      var rt = await sb.from("flow_tarefas").select("titulo,tipo").eq("semana_numero", out.ritual.numero).eq("dia", out.diaDaSemana).maybeSingle();
-      out.passo = rt.data;
-      var rd = await sb.rpc("dias_com_registro", { p_semana: out.ritual.numero });
-      out.diasComRegistro = rd.data || 0;
-    }
     return out;
   }
 
@@ -1934,30 +1928,11 @@
     }
     if (d.ritualSemana && Array.isArray(d.ritualSemana.itens) && d.ritualSemana.itens.length) blocoRituais = ritualItensHtml(d.ritualSemana);
 
-    var cartaoPasso = "";
-    if (d.acesso && !fimGratis) {
-      var pontos = "";
-      var letras = ["D", "S", "T", "Q", "Q", "S", "S"];
-      var base = d.acesso && d.acesso.inicio_em ? new Date(dataLocalISO(d.acesso.inicio_em) + "T12:00:00") : new Date();
-      for (var i = 1; i <= 7; i++) {
-        var dt = new Date(base.getTime() + (i - 1) * 86400000);
-        pontos += '<span class="' + (i === d.diaDaSemana ? "hoje" : (i < d.diaDaSemana ? "passou" : "")) + '">' + letras[dt.getDay()] + "</span>";
-      }
-      cartaoPasso =
-        '<div class="card"><div class="rotulo">Seu passo de hoje</div>' +
-        '<div class="passo"><div class="dia">' + esc(["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"][new Date().getDay()]) + "</div><div>" +
-        (d.passo
-          ? "<h3>" + esc(d.passo.titulo) + "</h3>"
-          : '<h3>Hoje, observe o seu dia</h3><p class="suave" style="margin-top:4px">As tarefas desta semana estão sendo preparadas.</p>') +
-        "</div></div>" +
-        '<div class="semana" aria-label="Dias da sua semana">' + pontos + '</div><p class="suave" style="margin-top:10px;font-size:12px">' + esc(d.diasComRegistro) + " de 7 dias com registro</p></div>";
-    }
-
     app.innerHTML =
       '<main class="tela home">' + topoInicio(primeiroNome) +
       '<div class="data-hoje">' + esc(dataPorExtenso()) + "</div>" +
       '<h1 class="saudacao">' + esc(saudacaoDoHorario()) + (primeiroNome ? ", " + esc(primeiroNome) : "") + ".</h1>" +
-      cartaoPasso + cartaoRitual + blocoRituais +
+      cartaoRitual + blocoRituais +
       '<p class="bordao">Estamos juntas, mas cada uma na sua semana.</p>' +
       '<a class="atalho-perfil" href="#/perfil">Seu perfil, privacidade e acesso</a>' +
       '<button class="sair" id="sair">Sair da conta</button></main>' + abas("inicio");
