@@ -1873,11 +1873,17 @@
         (it.u ? '<a class="rit-link" href="' + esc(it.u) + '" target="_blank" rel="' + (rel || "noopener") + '">' + esc(textoLink) + " ›</a>" : "") + "</div></div>";
     }
     var lab = itens.filter(function (x) { return x.k === "lab"; }).slice(0, 3);
-    var labHtml = lab.map(function (it) {
-      return '<div class="rit-cartao rit-lab"><div class="rit-foto" style="background-image:url(img/rit/lab.jpg)"><span class="rit-pilula">Life Lab</span></div><div class="rit-corpo">' +
-        '<div class="rit-tit">' + esc(it.t) + "</div>" + (it.d ? '<p class="rit-txt">' + esc(it.d) + "</p>" : "") +
-        (it.u ? '<a class="rit-link" href="' + esc(it.u) + '" target="_blank" rel="noopener sponsored">Ver o produto ›</a>' : "") + "</div></div>";
+    var labLinhas = lab.map(function (it) {
+      return '<div class="lab-item"><div class="rit-tit lab-tit">' + esc(it.t) + "</div>" + (it.d ? '<p class="rit-txt">' + esc(it.d) + "</p>" : "") +
+        (it.u ? '<a class="rit-link" href="' + esc(it.u) + '" target="_blank" rel="noopener sponsored">Ver o produto ›</a>' : "") + "</div>";
     }).join("");
+    var labHtml = lab.length
+      ? '<div class="rit-cartao rit-lab"><div class="rit-foto" style="background-image:url(img/rit/lab.jpg)"><span class="rit-pilula">Life Lab</span></div>' +
+        '<div class="rit-corpo"><div class="rit-tit">Indicações da semana</div>' +
+        '<p class="rit-txt">Escolhas da Myndra para acompanhar esta semana.</p>' +
+        '<div class="lab-lista">' + labLinhas + "</div>" +
+        '<p class="lab-aviso">Link de afiliada: a Myndra pode receber uma comissão se você comprar por ele.</p></div></div>'
+      : "";
     return '<section class="rit-bloco"><div class="rotulo">Life Rituals</div>' +
       '<h2 class="rit-titulo">Escolha o que combina com a sua semana</h2>' +
       '<div class="rit-trilho">' +
@@ -1886,8 +1892,7 @@
       cartao("aroma", "Aroma", "", "Saiba mais") +
       cartao("provar", "Provar", "Life Body", "Ver o passo a passo") +
       cartao("gesto", "Um gesto de 10 minutos", "Life Glow", "Ver no site") +
-      cartao("ler", "Ler", "", "Ler no site") + "</div>" +
-      (lab.length ? '<div class="rotulo" style="margin-top:24px">Life Lab · indicações da semana</div><div class="rit-trilho">' + labHtml + '</div><p class="suave pequeno" style="margin-top:8px">Link de afiliada: a Myndra pode receber uma comissão se você comprar por ele.</p>' : "") +
+      cartao("ler", "Ler", "", "Ler no site") + labHtml + "</div>" +
       "</section>" +
       (r.encerramento ? '<p class="encerra">' + esc(r.encerramento) + "</p>" : "");
   }

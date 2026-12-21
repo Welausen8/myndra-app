@@ -535,3 +535,11 @@ button.cal-fert.cal-hoje { box-shadow: inset 0 0 0 1.5px var(--salvia-borda), 0 
 .rit-link { margin-top: 12px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: #5C7148; text-decoration: none; }
 .rit-assistir .rit-foto { background-position: 70% 50%; }
 .rit-ouvir .rit-foto { background-position: 50% 50%; }
+
+/* Life Lab: um quadro com a lista de indicações da semana */
+.rit-lab .lab-lista { width: 100%; margin-top: 14px; border-top: 1px solid var(--h-borda, #E6DCC8); }
+.rit-lab .lab-item { padding: 14px 0; border-bottom: 1px solid var(--h-borda, #E6DCC8); display: flex; flex-direction: column; align-items: flex-start; }
+.rit-lab .lab-tit { font-size: 21px; }
+.rit-lab .lab-item .rit-txt { margin-top: 4px; }
+.rit-lab .lab-item .rit-link { margin-top: 8px; }
+.rit-lab .lab-aviso { font-size: 11.5px; line-height: 1.5; color: #8A8472; margin-top: 12px; }
