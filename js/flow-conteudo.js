@@ -773,3 +773,228 @@ window.MYNDRA_FLOW["2-3"] = {
   "leva": "Nem toda escolha parece certa na hora. Agora você tem um jeito de olhar para a próxima sem guardar tudo só na cabeça."
 };
 
+
+window.MYNDRA_FLOW["3-1"] = {
+  "resumo": "Ouvir o corpo",
+  "abertura": {
+    "lifesense": "No seu Life Sense, Corpo & Energia apareceu como uma área que pede atenção. É por ela que você começa.",
+    "outroFlow": "Você já cuidou de outras partes da sua vida por aqui. Agora o olhar vai para o corpo que carrega tudo isso."
+  },
+  "porque": [
+    "Corpo & Energia é sobre a sua relação com o corpo como casa: o sono, o movimento, a comida, o ritmo do dia. Aqui ele não é projeto nem vitrine. O que importa é como você se sente nele.",
+    "Quando a rotina aperta, o corpo vira segundo plano. Ele pede água, pausa, um alongamento, e a resposta é “depois eu cuido disso”. O depois vai ficando longe, e o cansaço vira o normal.",
+    "Este Flow começa com três semanas sobre cuidar de onde você mora. Nesta, você só observa o corpo. Na segunda, escolhe um movimento que dá prazer. Na terceira, protege o seu descanso."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai parar três vezes por dia, por um minuto, para perceber como o corpo está. Sem consertar nada e sem dar nota.",
+    "Cada dia leva uns 5 minutos no total. Se alguma sensação se repetir e te preocupar, vale marcar uma consulta. Esta semana é para observar."
+  ],
+  "como": [
+    "Escolha três momentos fixos: ao acordar, depois do almoço e antes de dormir.",
+    "Feche os olhos por um minuto e pergunte: como está o meu corpo agora?",
+    "Anote uma palavra, a primeira que vier.",
+    "Não precisa mudar nada do que perceber.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": [
+    "Às três da tarde, fechei os olhos por um minuto. Ombros quase nas orelhas, mandíbula travada. Eu nem sabia. Anotei “apertada”, soltei os ombros e voltei para o trabalho.",
+    "Depois do almoço, fechei os olhos e percebi que nem senti o gosto do que comi: almocei olhando o celular, e o estômago ficou pesado. Anotei “apressada”. Na refeição seguinte, comi sem tela e reparei no sabor."
+  ],
+  "dias": [
+    {
+      "titulo": "Três pausas",
+      "texto": "Faça as três pausas de um minuto e anote uma palavra em cada. Não procure a palavra certa."
+    },
+    {
+      "titulo": "De baixo para cima",
+      "texto": "Numa das pausas, passe a atenção dos pés até a cabeça, devagar. Anote onde sentiu algo e onde não sentiu nada.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "O que o corpo pediu",
+      "texto": "Perceba um pedido que você adiou hoje: água, banheiro, alongar, sentar, comer. Anote quanto tempo esperou."
+    },
+    {
+      "titulo": "A respiração",
+      "texto": "Fique dois minutos respirando do jeito que já respira. Só observe onde o ar chega."
+    },
+    {
+      "titulo": "O corpo em ação",
+      "texto": "Durante uma tarefa comum, como lavar louça ou ficar no computador, perceba ombros, mandíbula e mãos. Mude uma coisa, se quiser."
+    },
+    {
+      "titulo": "O que alivia",
+      "texto": "Anote duas coisas pequenas que deixaram o corpo mais confortável esta semana."
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia as palavras da semana e escreva: como o corpo costuma estar durante o dia, o que ele pediu e você adiou, e uma pequena atenção para a próxima semana.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 10
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "Em que momentos do dia o seu corpo mais fica em segundo plano?",
+    "O que ele costuma pedir e você deixa para depois?",
+    "O que mudou quando você parou para perceber?"
+  ],
+  "leva": "Você não precisa gostar de tudo o que sentiu. Perceber já é um jeito de cuidar. Na semana que vem o corpo ganha movimento, do jeito que for bom para ele."
+};
+
+window.MYNDRA_FLOW["3-2"] = {
+  "resumo": "Um movimento com prazer",
+  "porque": [
+    "Na semana passada você passou a perceber o corpo. Agora vale olhar para o movimento. Para muita gente ele virou obrigação, ou foi embora da rotina de vez.",
+    "Movimento que dá prazer costuma durar mais. Nesta semana, a ideia é voltar a mexer o corpo por gosto, sem tempo para bater, resultado ou comparação."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai escolher um jeito de se mexer de que gosta, ou que tem curiosidade de experimentar, e fazer por pelo menos 10 minutos em três dias.",
+    "Movimento aqui é qualquer coisa que tire o corpo da cadeira: caminhar, dançar na cozinha, alongar, cuidar das plantas com calma, nadar. Se você tem alguma dor, limitação ou orientação médica, escolha dentro do que é seguro para você e, na dúvida, converse com quem acompanha a sua saúde."
+  ],
+  "como": [
+    "Escolha um movimento só.",
+    "Dez minutos já valem.",
+    "Sem contar passos, repetições ou resultado.",
+    "Se não estiver bom, troque por outro. Trocar é permitido.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Eu dizia que não era de me exercitar. Lembrei que adorava dançar. Coloquei uma música na cozinha por dez minutos e ri sozinha. No dia seguinte, repeti.",
+  "dias": [
+    {
+      "titulo": "O que já deu prazer",
+      "texto": "Anote movimentos de que você gostou em qualquer fase da vida, mesmo os que parecem bobos."
+    },
+    {
+      "titulo": "A escolhida",
+      "texto": "Escolha um, de preferência fácil de começar. Defina quando e onde.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "Dez minutos",
+      "texto": "Faça. Depois anote como o corpo ficou, não o quanto você fez."
+    },
+    {
+      "titulo": "Repetir ou descansar",
+      "texto": "Repita se estiver com vontade. Se não, descanse sem culpa."
+    },
+    {
+      "titulo": "Do seu jeito",
+      "texto": "Mude uma coisa: a música, o lugar, a companhia ou a hora. Perceba o que fica melhor."
+    },
+    {
+      "titulo": "A voz que cobra",
+      "texto": "Se aparecer um “tinha que fazer mais”, anote a frase. É ela que costuma fazer o movimento virar castigo."
+    },
+    {
+      "titulo": "O que ficou",
+      "texto": "Releia a semana e escreva qual movimento você quer manter, do tamanho que couber, e como se sentiu depois de cada um.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 8
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a semana por perto",
+  "refletir": [
+    "Quando o movimento deixou de ser prazer para você?",
+    "O que muda quando ninguém está avaliando?",
+    "Que tamanho de movimento cabe na sua semana normal?"
+  ],
+  "leva": "Um movimento pequeno de que você gosta vale mais do que um grande que você evita. O corpo costuma lembrar do que foi bom."
+};
+
+window.MYNDRA_FLOW["3-3"] = {
+  "resumo": "Uma pausa por dia",
+  "porque": [
+    "Depois de perceber o corpo e dar a ele um movimento de que gosta, falta olhar para o descanso. Muita gente dorme e acorda cansada, ou só para quando o corpo obriga.",
+    "Descansar não é recompensa por ter dado conta de tudo. É parte do que sustenta o resto. Nesta semana você vai olhar para como descansa hoje e proteger uma pausa por dia."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai reservar 15 minutos por dia sem tela e sem tarefa, e observar como está o seu sono, sem tentar corrigi-lo.",
+    "Se o cansaço não passa mesmo dormindo, ou se o sono está muito alterado há semanas, vale conversar com um médico. Esta tarefa ajuda a observar, mas não substitui uma avaliação."
+  ],
+  "como": [
+    "Escolha um horário e um lugar para a pausa.",
+    "Quinze minutos sem celular, sem tarefa, sem ser útil.",
+    "Sentada, deitada ou olhando pela janela, como preferir.",
+    "Se a mente correr para a lista, deixe, e volte ao que está vendo ou ouvindo.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Minha pausa foi no banco do prédio, às quatro da tarde. No primeiro dia fiquei inquieta e olhei o relógio três vezes. No quarto, percebi que estava ouvindo os passarinhos.",
+  "dias": [
+    {
+      "titulo": "Ponto de partida",
+      "texto": "Anote que horas deitou, que horas acordou e como acordou. Escolha o horário e o lugar da sua pausa."
+    },
+    {
+      "titulo": "Primeira pausa",
+      "texto": "Quinze minutos sem tela e sem tarefa. Anote o que a mente tentou fazer."
+    },
+    {
+      "titulo": "O que cansa",
+      "texto": "Anote o que mais gastou a sua energia hoje: uma pessoa, uma tarefa, o barulho, uma decisão."
+    },
+    {
+      "titulo": "Um sinal de fim de dia",
+      "texto": "Escolha um gesto que avise o corpo de que o dia acabou: baixar a luz, guardar o celular, tomar um chá. Faça 30 minutos antes de deitar."
+    },
+    {
+      "titulo": "Pausa e sinal",
+      "texto": "Faça a pausa da tarde e o sinal da noite. Perceba se o corpo respondeu diferente."
+    },
+    {
+      "titulo": "Descanso sem sono",
+      "texto": "Faça uma coisa só por gosto, sem precisar render nada: ler, ouvir música, olhar plantas."
+    },
+    {
+      "titulo": "Três semanas",
+      "texto": "Releia as palavras da semana 1, o movimento da semana 2 e as pausas desta. Escreva o que o corpo vem pedindo e o que você pode atender na próxima semana.",
+      "antes": [
+        {
+          "semana": 1,
+          "dia": 7,
+          "rotulo": "Sua página, da semana 1"
+        },
+        {
+          "semana": 2,
+          "dia": 7,
+          "rotulo": "O movimento que ficou, da semana 2"
+        }
+      ],
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 10
+    }
+  ],
+  "refletirTitulo": "Para refletir, com as três semanas por perto",
+  "refletir": [
+    "O que o seu corpo pede com mais frequência?",
+    "Onde fica difícil parar: a tela, a lista, a culpa?",
+    "O que você quer manter dessas três semanas?"
+  ],
+  "leva": "Descansar também é uma forma de se levar a sério. Agora você tem três jeitos de escutar o corpo: perceber, mexer e pausar."
+};
+
