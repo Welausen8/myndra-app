@@ -498,18 +498,17 @@ button.cal-fert.cal-hoje { box-shadow: inset 0 0 0 1.5px var(--salvia-borda), 0 
 .fim-mural { text-align: center; margin: 30px 12px 6px; }
 .fim-mural a { color: var(--lavanda-escura); }
 
-/* Life Ritual na Home: cartoes para deslizar */
+/* Life Ritual na Home: cartoes empilhados */
 .rit-bloco { margin-top: 26px; }
 .rit-titulo { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.15; color: var(--floresta); margin: 4px 0 14px; }
-.rit-trilho { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 2px 20px 14px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-.rit-trilho::-webkit-scrollbar { display: none; }
-.rit-cartao { position: relative; flex: 0 0 76%; max-width: 300px; min-height: 230px; scroll-snap-align: start; border-radius: 24px; padding: 18px 18px 16px; display: flex; flex-direction: column; background: var(--lavanda-suave); color: var(--floresta); box-shadow: 0 6px 18px rgba(51, 61, 41, 0.07); }
+.rit-trilho { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0 0 6px; }
+.rit-cartao { position: relative; width: 100%; border-radius: 24px; padding: 18px 18px 16px; display: flex; flex-direction: column; background: var(--lavanda-suave); color: var(--floresta); box-shadow: 0 6px 18px rgba(51, 61, 41, 0.07); }
 .rit-ic { width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, 0.85); display: inline-flex; align-items: center; justify-content: center; color: var(--lavanda-escura); }
 .rit-ic svg { width: 22px; height: 22px; }
 .rit-rot { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--texto-2); margin-top: 14px; }
 .rit-tag { align-self: flex-start; margin-top: 6px; font-size: 10.5px; letter-spacing: 0.06em; background: rgba(255, 255, 255, 0.75); border-radius: 999px; padding: 3px 9px; font-weight: 600; color: var(--floresta); }
 .rit-tit { font-family: var(--serif); font-size: 24px; line-height: 1.12; margin-top: 8px; color: var(--floresta); }
-.rit-txt { font-size: 14px; line-height: 1.5; color: var(--texto-2); margin-top: 8px; flex: 1; }
+.rit-txt { font-size: 14px; line-height: 1.5; color: var(--texto-2); margin-top: 8px; }
 .rit-link { margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--lavanda-escura); text-decoration: none; }
 .rit-assistir { background: #EEEAF9; }
 .rit-ouvir { background: #E6EFE6; }
