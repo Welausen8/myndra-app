@@ -595,3 +595,39 @@ body.adm-larga #app { max-width: 1180px; }
 .ad-pers input[type="text"], .ad-pers select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--borda); background: #fff; font: inherit; font-size: 15px; }
 
 .ad-rm { float: right; background: transparent; border: 0; color: var(--texto-2); text-decoration: underline; font-size: 12px; text-transform: none; letter-spacing: 0; font-weight: 400; }
+
+/* ---------- Jogos da sexta ---------- */
+.jg-card { margin-top: 18px; }
+.jg-linha { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-decoration: none; color: inherit; padding: 14px 0; border-top: 1px solid var(--borda); margin-top: 10px; }
+.jg-card .jg-linha:first-of-type { margin-top: 12px; }
+.jg-lt { display: flex; flex-direction: column; gap: 2px; }
+.jg-t { font-weight: 600; color: var(--floresta); font-size: 16px; }
+.jg-s { color: var(--texto-2); font-size: 14px; }
+.jg-linha .lt-seta { color: var(--lavanda-escura); font-size: 22px; }
+.jg-antigos { display: block; margin-top: 12px; color: var(--lavanda-escura); font-size: 14.5px; text-decoration: none; }
+.mem-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+.mem-carta { position: relative; min-height: 96px; padding: 6px 4px; border-radius: 16px; border: 1.5px solid var(--borda); background: var(--areia); color: var(--floresta); font: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; }
+.mem-carta .mem-frente { font-size: 26px; color: var(--dourado); }
+.mem-carta .mem-verso { display: none; font-size: 12.5px; line-height: 1.25; font-weight: 600; overflow-wrap: break-word; hyphens: auto; }
+.mem-carta.aberta, .mem-carta.achada { background: #fff; border-color: var(--musgo); }
+.mem-carta.aberta .mem-frente, .mem-carta.achada .mem-frente { display: none; }
+.mem-carta.aberta .mem-verso, .mem-carta.achada .mem-verso { display: block; }
+.mem-carta.achada { background: var(--tint); border-style: solid; border-width: 2px; }
+.mem-carta.achada::after { content: "✓"; position: absolute; top: 4px; right: 8px; font-size: 13px; color: var(--musgo); }
+.mem-carta:focus-visible, .qz-alt:focus-visible { outline: 3px solid var(--lavanda); outline-offset: 2px; }
+.mem-cont { margin-top: 14px; color: var(--texto-2); font-size: 14.5px; text-align: center; }
+.mem-info { margin-top: 12px; }
+.qz-q { margin-top: 6px; font-size: 26px; line-height: 1.2; }
+.qz-alts { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.qz-alt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; min-height: 54px; padding: 12px 16px; border-radius: 16px; border: 1.5px solid var(--borda); background: #fff; color: var(--texto); font: inherit; font-size: 16px; cursor: pointer; }
+.qz-alt .qz-m { font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.qz-alt .qz-m:empty { display: none; }
+.qz-alt.certa { background: var(--tint); border: 2px solid var(--musgo); color: var(--floresta); }
+.qz-alt.outra { background: var(--lavanda-suave); border: 2px dashed var(--lavanda-escura); }
+.qz-alt:disabled { opacity: 1; cursor: default; }
+.qz-fb { margin: 14px 0; }
+#qz-prox, #qz-de-novo, #mem-de-novo { margin-top: 4px; }
+.jg-bloco { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--borda); }
+.jg-alt { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.jg-alt input[type="radio"] { width: 20px; height: 20px; flex: none; }
+.jg-alt .campo-lin { flex: 1; margin: 0; }

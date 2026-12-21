@@ -221,6 +221,7 @@
       '<div class="card" id="cartao-foco" hidden></div>' +
       '<div class="card" id="cartao-aprovar" hidden><div class="rotulo">Life Bloom</div><h2>Imagens para aprovar</h2><a class="btn" href="#/aprovar" style="display:block;text-align:center;text-decoration:none">Abrir a fila</a></div>' +
       '<div class="card" id="cartao-rit-adm" hidden><div class="rotulo">Life Rituals</div><h2>Intranet do Ritual</h2><p class="suave" style="margin-top:6px">Calendário das semanas: textos, fotos, links e publicação.</p><a class="btn" href="#/admin/rituais" style="display:block;text-align:center;text-decoration:none">Abrir o calendário</a></div>' +
+      '<div class="card" id="cartao-jogos-adm" hidden><div class="rotulo">Jogos da sexta</div><h2>Intranet dos jogos</h2><p class="suave" style="margin-top:6px">Memória e perguntas: edições, prévia e publicação.</p><a class="btn" href="#/admin/jogos" style="display:block;text-align:center;text-decoration:none">Abrir os jogos</a></div>' +
       '<div class="card"><div class="rotulo">Suporte</div><h2>Fale com a Myndra</h2><p class="suave" style="margin-top:6px">Dúvidas sobre o acesso ou sobre uma imagem do Life Bloom.</p><a class="btn btn-sec" href="#/suporte" style="display:block;text-align:center;text-decoration:none">Escrever para a Myndra</a></div>' +
       '<div class="card" id="cartao-senha"></div>' +
       '<div class="card"><div class="rotulo">Privacidade</div><h2>Seus dados são seus</h2>' +
@@ -233,6 +234,8 @@
       if (ca && r.data === true) ca.hidden = false;
       var cr = document.getElementById("cartao-rit-adm");
       if (cr && r.data === true) cr.hidden = false;
+      var cj = document.getElementById("cartao-jogos-adm");
+      if (cj && r.data === true) cj.hidden = false;
     });
 
     (async function () {
@@ -2267,16 +2270,280 @@
         '<a class="btn" href="#/flow" style="display:block;text-align:center;text-decoration:none">Abrir o meu Life Flow</a></div>';
     }
     if (d.ritualSemana && Array.isArray(d.ritualSemana.itens) && d.ritualSemana.itens.length) blocoRituais = ritualItensHtml(d.ritualSemana);
+    var blocoJogos = await blocoJogosHome();
 
     app.innerHTML =
       '<main class="tela home">' + topoInicio(primeiroNome) +
       '<div class="data-hoje">' + esc(dataPorExtenso()) + "</div>" +
       '<h1 class="saudacao">' + esc(saudacaoDoHorario()) + (primeiroNome ? ", " + esc(primeiroNome) : "") + ".</h1>" +
-      cartaoRitual + blocoRituais +
+      cartaoRitual + blocoRituais + blocoJogos +
       '<a class="atalho-perfil" href="#/perfil">Seu perfil, privacidade e acesso</a>' +
       '<button class="sair" id="sair">Sair da conta</button></main>' + abas("inicio");
 
     document.getElementById("sair").addEventListener("click", sair);
+  }
+
+  /* ---------- Jogos da sexta: memoria e perguntas ---------- */
+  var JOGO_NOME = { memoria: "Jogo de memória", quiz: "Perguntas e respostas" };
+
+  function embaralhar(v) {
+    var a = v.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+
+  async function blocoJogosHome() {
+    try {
+      var r = await sb.from("jogos").select("id,tipo,titulo,sexta").eq("publicado", true).lte("sexta", hojeISO()).order("sexta", { ascending: false }).limit(12);
+      var lista = r.data || [];
+      var mem = lista.filter(function (x) { return x.tipo === "memoria"; })[0];
+      var qz = lista.filter(function (x) { return x.tipo === "quiz"; })[0];
+      if (!mem && !qz) return "";
+      function linha(j, rot, txt) {
+        return j ? '<a class="jg-linha" href="#/jogos/' + j.id + '"><span class="jg-lt"><span class="jg-t">' + esc(rot) + '</span><span class="jg-s">' + esc(txt) + '</span></span><span class="lt-seta" aria-hidden="true">›</span></a>' : "";
+      }
+      return '<div class="card jg-card"><div class="rotulo">Sexta-feira</div><h2>Vamos brincar e aprender juntas?</h2>' +
+        '<p class="suave" style="margin-top:6px">Um café, alguns minutos e uma boa dose de curiosidade.</p>' +
+        linha(mem, JOGO_NOME.memoria, "Encontrar os pares") + linha(qz, JOGO_NOME.quiz, "Descobrir algo novo") +
+        '<a class="jg-antigos" href="#/jogos">Jogos anteriores ›</a></div>';
+    } catch (e) { return ""; }
+  }
+
+  async function telaJogos(user) {
+    telaCarregando();
+    var r = await sb.from("jogos").select("id,tipo,titulo,tema,sexta").eq("publicado", true).lte("sexta", hojeISO()).order("sexta", { ascending: false });
+    var grupos = {}, ordem = [];
+    (r.data || []).forEach(function (j) { if (!grupos[j.sexta]) { grupos[j.sexta] = []; ordem.push(j.sexta); } grupos[j.sexta].push(j); });
+    var corpo = ordem.length ? ordem.map(function (d) {
+      return '<div class="card"><div class="rotulo">Sexta, ' + esc(datasLonga(d)) + "</div>" +
+        grupos[d].map(function (j) {
+          return '<a class="jg-linha" href="#/jogos/' + j.id + '"><span class="jg-lt"><span class="jg-t">' + esc(JOGO_NOME[j.tipo] || j.titulo) + '</span><span class="jg-s">' + esc(j.tema || "") + '</span></span><span class="lt-seta" aria-hidden="true">›</span></a>';
+        }).join("") + "</div>";
+    }).join("") : '<div class="card"><p class="suave">' + (r.error ? "Não consegui abrir os jogos agora. Tente de novo em instantes." : "Os jogos chegam toda sexta-feira.") + "</p></div>";
+    app.innerHTML = '<main class="tela">' + cabecalhoMarca() + '<a class="voltar" href="#/inicio">‹ Início</a>' +
+      '<div class="rotulo" style="margin-top:14px">Sexta-feira</div><h1 class="titulo-pg">Jogos anteriores</h1>' +
+      '<p class="suave" style="margin-top:8px;font-size:14.5px">Todos continuam aqui. Jogue quando quiser, sem pressa.</p>' + corpo + "</main>" + abas("inicio");
+    window.scrollTo(0, 0);
+  }
+
+  async function telaJogo(user, id) {
+    telaCarregando();
+    var r = await sb.from("jogos").select("id,tipo,titulo,tema,sexta,publicado,conteudo").eq("id", id).maybeSingle();
+    var j = r.data;
+    if (!j) { location.hash = "#/jogos"; return; }
+    var cont = j.conteudo || {};
+    var topo = '<main class="tela">' + cabecalhoMarca() + '<a class="voltar" href="#/inicio">‹ Início</a>' +
+      '<div class="rotulo" style="margin-top:14px">' + esc(j.tema || "Sexta-feira") + '</div><h1 class="titulo-pg">' + esc(JOGO_NOME[j.tipo] || j.titulo) + "</h1>" +
+      (!j.publicado ? '<div class="nota-areia" style="margin-top:12px">Prévia de um rascunho. As alunas ainda não veem esta edição.</div>' : "");
+    if (j.tipo === "memoria" && Array.isArray(cont.pares) && cont.pares.length) return jogoMemoria(topo, cont.pares);
+    if (j.tipo === "quiz" && Array.isArray(cont.perguntas) && cont.perguntas.length) return jogoQuiz(topo, cont.perguntas);
+    app.innerHTML = topo + '<div class="card"><p class="suave">Esta edição ainda não está pronta.</p></div></main>' + abas("inicio");
+  }
+
+  function jogoMemoria(topo, pares) {
+    function nova() {
+      var cartas = [];
+      pares.forEach(function (p, i) { cartas.push({ par: i, t: p.a }); cartas.push({ par: i, t: p.b }); });
+      cartas = embaralhar(cartas);
+      var abertas = [], achados = 0, ocupado = false;
+      app.innerHTML = topo + '<p class="suave" style="margin-top:8px;font-size:14.5px">Um instante de atenção. Encontre os pares, no seu ritmo.</p>' +
+        '<div class="mem-grade" id="mem-grade">' + cartas.map(function (c, k) {
+          return '<button type="button" class="mem-carta" data-k="' + k + '" aria-label="Carta virada para baixo"><span class="mem-frente" aria-hidden="true">✿</span><span class="mem-verso">' + esc(c.t) + "</span></button>";
+        }).join("") + "</div>" +
+        '<p class="mem-cont" id="mem-cont" role="status">0 de ' + pares.length + " pares encontrados</p>" +
+        '<div class="card mem-info" id="mem-info" hidden></div><div id="mem-fim"></div></main>' + abas("inicio");
+      window.scrollTo(0, 0);
+      var btns = app.querySelectorAll(".mem-carta");
+      function virar(b, sim) {
+        var c = cartas[Number(b.dataset.k)];
+        b.classList.toggle("aberta", sim);
+        b.setAttribute("aria-label", sim ? c.t : "Carta virada para baixo");
+      }
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (ocupado || b.classList.contains("aberta") || b.classList.contains("achada")) return;
+          virar(b, true); abertas.push(b);
+          if (abertas.length < 2) return;
+          ocupado = true;
+          var a = abertas[0], c2 = abertas[1];
+          var ca = cartas[Number(a.dataset.k)], cb = cartas[Number(c2.dataset.k)];
+          if (ca.par === cb.par) {
+            [a, c2].forEach(function (x) { x.classList.add("achada"); x.setAttribute("aria-label", cartas[Number(x.dataset.k)].t + ", par encontrado"); });
+            achados++; abertas = []; ocupado = false;
+            document.getElementById("mem-cont").textContent = achados + " de " + pares.length + (pares.length === 1 ? " par encontrado" : " pares encontrados");
+            var info = document.getElementById("mem-info"), cur = pares[ca.par].c;
+            if (cur) { info.hidden = false; info.innerHTML = '<div class="rotulo">Para a coleção de coisas que aprendemos</div><p class="lin" style="margin-top:6px">' + esc(cur) + "</p>"; }
+            if (achados === pares.length) {
+              document.getElementById("mem-fim").innerHTML = '<div class="card"><div class="rotulo">Todos os pares</div><h2>Olha só quem lembrou!</h2>' +
+                '<p class="suave" style="margin-top:6px">Obrigada pelo momento dedicado a você.</p>' +
+                '<button type="button" class="btn" id="mem-de-novo">Jogar de novo</button></div>';
+              document.getElementById("mem-de-novo").addEventListener("click", nova);
+            }
+          } else {
+            setTimeout(function () { virar(a, false); virar(c2, false); abertas = []; ocupado = false; }, 1100);
+          }
+        });
+      });
+    }
+    nova();
+  }
+
+  function jogoQuiz(topo, perguntas) {
+    function nova() {
+      var i = 0;
+      var qs = perguntas.map(function (q) {
+        var alts = embaralhar(q.alt.map(function (t, k) { return { t: t, certa: k === q.certa }; }));
+        return { q: q.q, alts: alts, e: q.e };
+      });
+      function tela() {
+        var q = qs[i], respondida = false;
+        app.innerHTML = topo + '<div class="rotulo" style="margin-top:14px">Pergunta ' + (i + 1) + " de " + qs.length + "</div>" +
+          '<h2 class="qz-q">' + esc(q.q) + "</h2>" +
+          '<div class="qz-alts" id="qz-alts">' + q.alts.map(function (a, k) {
+            return '<button type="button" class="qz-alt" data-k="' + k + '"><span class="qz-t">' + esc(a.t) + '</span><span class="qz-m" aria-hidden="true"></span></button>';
+          }).join("") + '</div><div id="qz-fb" role="status"></div></main>' + abas("inicio");
+        window.scrollTo(0, 0);
+        app.querySelectorAll(".qz-alt").forEach(function (b) {
+          b.addEventListener("click", function () {
+            if (respondida) return; respondida = true;
+            var esc_ = q.alts[Number(b.dataset.k)];
+            app.querySelectorAll(".qz-alt").forEach(function (o) {
+              var al = q.alts[Number(o.dataset.k)];
+              o.disabled = true;
+              if (al.certa) { o.classList.add("certa"); o.querySelector(".qz-m").textContent = "Resposta certa"; }
+              else if (o === b) { o.classList.add("outra"); o.querySelector(".qz-m").textContent = "Sua escolha"; }
+            });
+            var ult = i === qs.length - 1;
+            document.getElementById("qz-fb").innerHTML = '<div class="card qz-fb"><div class="rotulo">' + (esc_.certa ? "Muito bem!" : "Uma nova descoberta!") + '</div><p class="lin" style="margin-top:6px">' + esc(q.e || "") + "</p></div>" +
+              '<button type="button" class="btn" id="qz-prox">' + (ult ? "Concluir" : "Próxima descoberta") + "</button>";
+            var p = document.getElementById("qz-prox"); p.focus();
+            p.addEventListener("click", function () { if (ult) fim(); else { i++; tela(); } });
+          });
+        });
+      }
+      function fim() {
+        app.innerHTML = topo + '<div class="card" style="margin-top:18px"><div class="rotulo">Até a próxima sexta</div><h2>Obrigada por esse momento</h2>' +
+          '<p class="suave" style="margin-top:6px">Mais algumas coisas para a coleção do que aprendemos.</p>' +
+          '<button type="button" class="btn" id="qz-de-novo">Jogar de novo</button></div>' +
+          '<a class="jg-antigos" href="#/jogos">Jogos anteriores ›</a></main>' + abas("inicio");
+        document.getElementById("qz-de-novo").addEventListener("click", nova);
+        window.scrollTo(0, 0);
+      }
+      tela();
+    }
+    nova();
+  }
+
+  /* ---------- intranet dos jogos (so administradora) ---------- */
+  async function telaAdminJogos(user) {
+    if (!admAcesso) { location.hash = "#/inicio"; return; }
+    telaCarregando();
+    var rr = await sb.from("jogos").select("id,tipo,titulo,tema,sexta,publicado,conteudo").order("sexta", { ascending: false });
+    var lista = rr.data || [];
+    var hoje = hojeISO();
+    function proximaSexta() { var d = new Date(hoje + "T12:00:00"); var add = (5 - d.getDay() + 7) % 7; return isoMais(hoje, add); }
+    app.innerHTML = '<main class="tela"><a class="voltar" href="#/perfil">‹ Perfil</a>' +
+      '<div class="rotulo" style="margin-top:14px">Intranet</div><h1 class="titulo-pg">Jogos da sexta</h1>' +
+      '<p class="suave" style="margin-top:6px;font-size:14.5px">Uma edição de cada jogo por sexta. Só aparece para as alunas depois de marcada como publicada.</p>' +
+      '<button type="button" class="btn" id="jg-nova" style="margin-top:12px">Nova edição</button>' +
+      '<div id="jg-ed"></div><div id="jg-lista"></div></main>';
+    var edEl = document.getElementById("jg-ed"), liEl = document.getElementById("jg-lista");
+
+    function pintarLista() {
+      liEl.innerHTML = lista.length ? lista.map(function (j) {
+        var st = !j.publicado ? "Rascunho" : (j.sexta > hoje ? "Agendada" : "Publicada");
+        return '<div class="card"><div class="rotulo">Sexta, ' + esc(datasLonga(j.sexta)) + " · " + st + "</div><h2>" + esc(JOGO_NOME[j.tipo]) + '</h2><p class="suave" style="margin-top:4px">' + esc(j.tema || "") + "</p>" +
+          '<div class="med-botoes"><button type="button" class="chip" data-ed="' + j.id + '">Editar</button><a class="chip" href="#/jogos/' + j.id + '" style="text-decoration:none">Prévia</a></div></div>';
+      }).join("") : '<div class="card"><p class="suave">Nenhuma edição ainda.</p></div>';
+      liEl.querySelectorAll("[data-ed]").forEach(function (b) { b.addEventListener("click", function () { editar(lista.filter(function (x) { return String(x.id) === b.dataset.ed; })[0]); }); });
+    }
+
+    function campo(id, rot, val, ph, linhas) {
+      return '<label for="' + id + '" class="pequeno suave" style="display:block;margin-top:10px">' + rot + "</label>" +
+        (linhas ? '<textarea class="campo-obs" id="' + id + '" rows="' + linhas + '" placeholder="' + (ph || "") + '">' + esc(val || "") + "</textarea>"
+          : '<input class="campo-lin" id="' + id + '" value="' + esc(val || "") + '" placeholder="' + (ph || "") + '" autocomplete="off">');
+    }
+
+    function editar(j) {
+      var novo = !j;
+      j = j || { tipo: "memoria", titulo: "", tema: "", sexta: proximaSexta(), publicado: false, conteudo: {} };
+      function corpo(tipo, c) {
+        var h = "";
+        if (tipo === "memoria") {
+          var ps = (c.pares || []).slice(); while (ps.length < 6) ps.push({});
+          h += '<p class="suave pequeno" style="margin-top:10px">Seis pares. Cada carta pertence a um único par. A curiosidade aparece quando a aluna encontra o par.</p>';
+          ps.slice(0, 6).forEach(function (p, k) {
+            h += '<div class="jg-bloco"><div class="rotulo">Par ' + (k + 1) + "</div>" + campo("pa" + k, "Carta A", p.a, k ? "" : "Botticelli") + campo("pb" + k, "Carta B", p.b, k ? "" : "O Nascimento de Vênus") + campo("pc" + k, "Curiosidade (opcional, curta)", p.c, "", 2) + "</div>";
+          });
+        } else {
+          var qs = (c.perguntas || []).slice(); while (qs.length < 5) qs.push({});
+          h += '<p class="suave pequeno" style="margin-top:10px">Até cinco perguntas, no mínimo três completas. Quatro alternativas e uma resposta inequívoca.</p>';
+          qs.slice(0, 5).forEach(function (q, k) {
+            var alt = q.alt || [];
+            h += '<div class="jg-bloco"><div class="rotulo">Pergunta ' + (k + 1) + "</div>" + campo("qq" + k, "Enunciado", q.q) +
+              [0, 1, 2, 3].map(function (n) {
+                return '<div class="jg-alt"><input type="radio" name="qc' + k + '" value="' + n + '" id="qr' + k + n + '"' + (q.certa === n ? " checked" : "") + ' aria-label="Marcar como correta">' +
+                  '<input class="campo-lin" id="qa' + k + n + '" value="' + esc(alt[n] || "") + '" placeholder="Alternativa ' + (n + 1) + '" autocomplete="off"></div>';
+              }).join("") + '<p class="suave pequeno" style="margin:4px 0 0">A bolinha marca a resposta correta.</p>' +
+              campo("qe" + k, "Explicação (aparece mesmo se errar)", q.e, "", 2) + "</div>";
+          });
+        }
+        return h;
+      }
+      edEl.innerHTML = '<div class="card" style="margin-top:14px"><div class="rotulo">' + (novo ? "Nova edição" : "Editar edição") + "</div>" +
+        '<label for="jg-tipo" class="pequeno suave" style="display:block;margin-top:10px">Jogo</label>' +
+        '<select class="campo-lin" id="jg-tipo"' + (novo ? "" : " disabled") + '><option value="memoria"' + (j.tipo === "memoria" ? " selected" : "") + '>Jogo de memória</option><option value="quiz"' + (j.tipo === "quiz" ? " selected" : "") + ">Perguntas e respostas</option></select>" +
+        '<label for="jg-sexta" class="pequeno suave" style="display:block;margin-top:10px">Sexta-feira de entrada</label><input class="campo-lin" type="date" id="jg-sexta" value="' + esc(j.sexta) + '">' +
+        campo("jg-tema", "Tema da edição", j.tema, "Arte, livros e ideias") +
+        '<div id="jg-corpo">' + corpo(j.tipo, j.conteudo || {}) + "</div>" +
+        '<label style="display:flex;gap:8px;align-items:center;margin-top:14px"><input type="checkbox" id="jg-pub"' + (j.publicado ? " checked" : "") + '> Publicar (aparece na Home a partir da sexta)</label>' +
+        '<div class="med-botoes" style="margin-top:12px"><button type="button" class="btn" id="jg-salvar">Salvar</button><button type="button" class="chip" id="jg-cancelar">Fechar</button>' + (novo ? "" : '<button type="button" class="chip" id="jg-apagar">Apagar</button>') + '</div><p class="msg" id="jg-msg" role="status"></p></div>';
+      edEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      var tipoSel = document.getElementById("jg-tipo");
+      tipoSel.addEventListener("change", function () { document.getElementById("jg-corpo").innerHTML = corpo(tipoSel.value, {}); });
+      document.getElementById("jg-cancelar").addEventListener("click", function () { edEl.innerHTML = ""; });
+      function v(id) { var e = document.getElementById(id); return e ? e.value.trim() : ""; }
+      function aviso(t) { var m = document.getElementById("jg-msg"); m.className = "msg erro"; m.textContent = t; }
+      document.getElementById("jg-salvar").addEventListener("click", async function () {
+        var tipo = tipoSel.value, sexta = v("jg-sexta"), conteudo = {};
+        if (!sexta || new Date(sexta + "T12:00:00").getDay() !== 5) return aviso("Escolha uma sexta-feira.");
+        if (tipo === "memoria") {
+          var pares = [], vistos = {};
+          for (var k = 0; k < 6; k++) {
+            var a = v("pa" + k), b = v("pb" + k), c = v("pc" + k);
+            if (!a || !b) return aviso("Preencha as duas cartas dos seis pares.");
+            if (vistos[a.toLowerCase()] || vistos[b.toLowerCase()] || a.toLowerCase() === b.toLowerCase()) return aviso("Há cartas repetidas. Cada carta pertence a um único par.");
+            vistos[a.toLowerCase()] = vistos[b.toLowerCase()] = 1;
+            var p = { a: a, b: b }; if (c) p.c = c; pares.push(p);
+          }
+          conteudo = { pares: pares };
+        } else {
+          var perguntas = [];
+          for (var q = 0; q < 5; q++) {
+            var enun = v("qq" + q), alts = [0, 1, 2, 3].map(function (n) { return v("qa" + q + n); });
+            var marcada = document.querySelector('input[name="qc' + q + '"]:checked');
+            if (!enun && alts.every(function (x) { return !x; })) continue;
+            if (!enun || alts.some(function (x) { return !x; }) || !marcada) return aviso("A pergunta " + (q + 1) + " está incompleta: enunciado, quatro alternativas e a resposta certa.");
+            perguntas.push({ q: enun, alt: alts, certa: Number(marcada.value), e: v("qe" + q) });
+          }
+          if (perguntas.length < 3) return aviso("Complete pelo menos três perguntas.");
+          conteudo = { perguntas: perguntas };
+        }
+        var linha = { titulo: JOGO_NOME[tipo], tema: v("jg-tema") || null, sexta: sexta, publicado: document.getElementById("jg-pub").checked, conteudo: conteudo, atualizado_em: new Date().toISOString() };
+        var res = novo ? await sb.from("jogos").insert(Object.assign({ tipo: tipo }, linha)) : await sb.from("jogos").update(linha).eq("id", j.id);
+        if (res.error) return aviso(/duplicate|unique/i.test(res.error.message || "") ? "Já existe uma edição deste jogo para essa sexta." : "Não consegui salvar agora. Tente de novo.");
+        telaAdminJogos(user);
+      });
+      var ap = document.getElementById("jg-apagar");
+      if (ap) ap.addEventListener("click", async function () {
+        if (!confirm("Apagar esta edição? Isso não pode ser desfeito.")) return;
+        var res = await sb.from("jogos").delete().eq("id", j.id);
+        if (res.error) return aviso("Não consegui apagar agora.");
+        telaAdminJogos(user);
+      });
+    }
+    document.getElementById("jg-nova").addEventListener("click", function () { editar(null); });
+    pintarLista();
   }
 
   /* ---------- sessao e rotas ---------- */
@@ -2305,6 +2572,10 @@
     if (/^body(\/|$)/.test(r) && !bodyAberto) return telaBodyFechado();
     if (r === "escolher") return telaEscolherFlow(usuario);
     if (r === "admin/rituais") return telaAdminRituais(usuario);
+    if (r === "admin/jogos") return telaAdminJogos(usuario);
+    if (r === "jogos") return telaJogos(usuario);
+    var mj = r.match(/^jogos\/(\d+)$/);
+    if (mj) return telaJogo(usuario, Number(mj[1]));
     if (r === "ritual") return telaRitual(usuario);
     if (r === "flow") return telaFlow(usuario);
     if (r === "proximo") return telaProximo(usuario);
