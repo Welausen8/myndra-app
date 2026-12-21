@@ -2512,3 +2512,237 @@ window.MYNDRA_FLOW["6-7"] = {
   "leva": "Você não precisa de muitas relações perfeitas. Precisa de algumas verdadeiras, e agora sabe um pouco mais sobre como cuidar delas. Esse cuidado não termina aqui: continua a cada semana, no seu ritmo."
 };
 
+
+window.MYNDRA_FLOW["4-1"] = {
+  "resumo": "Um espaço de silêncio",
+  "abertura": {
+    "lifesense": "No seu Life Sense, Conexão Ampliada apareceu como uma área que pede atenção. É por ela que você começa.",
+    "outroFlow": "Você já cuidou de outras partes da sua vida por aqui. Agora o olhar vai para o que dá sentido a tudo isso."
+  },
+  "porque": [
+    "Conexão Ampliada é sobre a sua relação com algo maior do que a rotina do dia: pode ser fé, natureza, arte, o silêncio ou uma pergunta que você carrega. Cada uma vive isso do seu jeito, e nenhum jeito é o certo.",
+    "Quando a vida está cheia de tarefas e de barulho, é comum fazer tudo certo e sentir que falta alguma coisa. Muitas vezes falta um espaço para escutar.",
+    "Este Flow começa com três semanas sobre escutar. Nesta, você abre um espaço de silêncio. Na segunda, presta atenção na intuição. Na terceira, olha para o que dá sentido ao seu dia."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai reservar 10 minutos por dia de silêncio: sem celular, sem música, sem podcast e sem tarefa.",
+    "Se o silêncio trouxer lembranças ou emoções difíceis demais, pare e converse com alguém de confiança ou com um profissional. Aqui o silêncio é para acalmar, não para enfrentar tudo de uma vez."
+  ],
+  "como": [
+    "Escolha um lugar onde você não será interrompida.",
+    "Deixe o celular em outro cômodo.",
+    "No primeiro dia, 5 minutos já valem. Aumente aos poucos.",
+    "Não precisa meditar nem esvaziar a mente.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Sentei na varanda com uma xícara de chá e nada mais. Nos primeiros minutos só ouvi barulho: carro, vizinho, a minha lista. No quinto dia, achei que o tempo tinha passado rápido.",
+  "dias": [
+    {
+      "titulo": "O primeiro silêncio",
+      "texto": "Escolha o lugar e o horário. Fique 5 minutos. Anote o que mais apareceu: barulhos, pensamentos, inquietação."
+    },
+    {
+      "titulo": "Dez minutos",
+      "texto": "Fique 10 minutos. Quando a mente correr, volte para o que está ouvindo ao redor."
+    },
+    {
+      "titulo": "Os barulhos de fora e de dentro",
+      "texto": "Anote o que veio de fora (carro, vozes) e o que veio de dentro (lista, preocupação, lembrança).",
+      "reler": [
+        1,
+        2
+      ]
+    },
+    {
+      "titulo": "Silêncio com o céu",
+      "texto": "Faça os 10 minutos perto de uma janela ou ao ar livre, olhando para longe."
+    },
+    {
+      "titulo": "Silêncio no meio do dia",
+      "texto": "Entre duas tarefas, pare 5 minutos antes de abrir o celular. Perceba como começa a próxima tarefa."
+    },
+    {
+      "titulo": "Sem relógio",
+      "texto": "Fique em silêncio até sentir que é hora de parar. Anote quanto tempo achou que foi."
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia as anotações e escreva: o que apareceu no silêncio, quando foi mais difícil e onde ele cabe na sua semana.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 10
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "O que você ouviu no silêncio que não costuma ouvir?",
+    "Em que momentos do dia você mais foge do silêncio?",
+    "Como foi voltar para o barulho depois?"
+  ],
+  "leva": "O silêncio não precisa ser longo para fazer efeito. Guarde o seu cantinho, porque na próxima semana você vai usá-lo para escutar uma coisa mais baixa: a intuição."
+};
+
+window.MYNDRA_FLOW["4-2"] = {
+  "resumo": "Um caderno de palpites",
+  "porque": [
+    "Na semana passada você abriu espaço para o silêncio. Nele, algumas coisas costumam ficar mais audíveis, como aquele palpite que aparece antes de qualquer lógica.",
+    "Intuição não é adivinhação. É a percepção rápida de algo que você já sabe, mas ainda não parou para pensar. Ela fala baixo, por isso é fácil de ignorar e difícil de esquecer depois. Nesta semana você só aprende a notá-la, sem precisar obedecer."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai anotar um palpite por dia, pequeno e do cotidiano, e conferir depois o que aconteceu.",
+    "Escolha palpites leves: quem vai ligar, qual caminho está mais livre, como vai ser a reunião. Decisões grandes, de saúde, dinheiro ou família, pedem fatos e conversa com quem entende. Nelas, a intuição entra como mais uma informação, não como a única."
+  ],
+  "como": [
+    "Um palpite por dia, em uma frase.",
+    "Anote antes de saber o resultado.",
+    "Perceba como o corpo avisa: um aperto, uma leveza, um sim ou um não.",
+    "Depois, confira sem se cobrar. Acertar ou errar é só informação.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Anotei: “a reunião vai mudar de horário”. No fim do dia mudou. No dia seguinte anotei outro palpite e errei. Fiquei mais curiosa do que frustrada.",
+  "dias": [
+    {
+      "titulo": "Uma vez em que você sabia",
+      "texto": "Lembre de um momento em que sentiu algo antes de ter provas. Anote o que sentiu no corpo e o que aconteceu depois."
+    },
+    {
+      "titulo": "O primeiro palpite",
+      "texto": "Anote um palpite do dia e deixe guardado até a noite."
+    },
+    {
+      "titulo": "Sim e não no corpo",
+      "texto": "Perceba como o corpo reage quando você pensa em algo que quer e em algo que não quer. Anote as diferenças."
+    },
+    {
+      "titulo": "Uma escolha pequena",
+      "texto": "Escolha entre duas coisas sem importância, como o caminho ou o que comer, seguindo o primeiro palpite."
+    },
+    {
+      "titulo": "Conferir",
+      "texto": "Releia os palpites e marque o que se confirmou, o que não e o que ainda não dá para saber.",
+      "reler": [
+        2
+      ]
+    },
+    {
+      "titulo": "Palpite, medo ou vontade",
+      "texto": "Para um palpite do dia, pergunte: isso é uma percepção, um medo ou um desejo? Anote o que achou.",
+      "reler": [
+        5
+      ]
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva como a sua intuição costuma chegar, quando você confia nela e quando a ignora.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 8
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "Como a sua intuição costuma aparecer: imagem, frase, sensação no corpo?",
+    "Quando você a ouviu e deu certo? E quando a ignorou?",
+    "O que ajuda você a ouvi-la melhor?"
+  ],
+  "leva": "A intuição melhora com atenção, não com pressão. Um palpite é uma informação a mais, não uma ordem."
+};
+
+window.MYNDRA_FLOW["4-3"] = {
+  "resumo": "Uma pergunta maior",
+  "porque": [
+    "Você abriu espaço para o silêncio e começou a notar os palpites. Agora cabe olhar para uma pergunta maior: o que dá sentido ao que você faz.",
+    "É possível fazer tudo certo e ainda sentir um vazio. Não é falta de esforço. Muitas vezes falta uma pergunta que ajude a separar o que preenche o dia do que só ocupa."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai escolher uma pergunta sobre o que importa para você e vai carregá-la durante a semana, anotando respostas pequenas.",
+    "Não é preciso encontrar a resposta da vida. Uma resposta pequena já serve. Se a pergunta trouxer uma tristeza forte, converse com alguém de confiança ou com um profissional."
+  ],
+  "como": [
+    "Escolha uma pergunta só, que você possa responder em uma frase.",
+    "Leia a pergunta de manhã e responda à noite.",
+    "Respostas pequenas e concretas valem mais do que respostas grandes.",
+    "Não precisa ser coerente de um dia para o outro.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Escolhi: “O que me faz sentir que o dia valeu?”. As respostas foram simples: almoçar sem pressa, a ligação com uma amiga, terminar uma coisa de que eu gosto. Quase nada tinha a ver com a minha lista.",
+  "dias": [
+    {
+      "titulo": "O que preenche e o que ocupa",
+      "texto": "Faça duas colunas: o que preenche o seu dia e o que só ocupa o seu tempo."
+    },
+    {
+      "titulo": "A pergunta",
+      "texto": "Escolha uma: “O que me faz sentir que o dia valeu?”, “Para quem e para quê eu faço o que faço?” ou uma sua. Escreva e leia de manhã.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "Quando importou",
+      "texto": "Lembre de um momento recente em que você sentiu que importava. O que estava acontecendo?"
+    },
+    {
+      "titulo": "Obrigação e vontade",
+      "texto": "Anote o que fez hoje por obrigação e o que fez por vontade. Perceba a proporção, sem se julgar."
+    },
+    {
+      "titulo": "Um gesto pequeno",
+      "texto": "Escolha algo do que preenche e faça um pouco mais disso hoje.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "Conversar",
+      "texto": "Conte a sua pergunta a alguém de confiança ou escreva uma carta para você mesma, e escute o que voltar.",
+      "reler": [
+        2
+      ]
+    },
+    {
+      "titulo": "Três semanas",
+      "texto": "Releia o silêncio, os palpites e as respostas. Escreva o que você escutou e uma coisa que quer manter.",
+      "antes": [
+        {
+          "semana": 1,
+          "dia": 7,
+          "rotulo": "Sua página, da semana 1"
+        },
+        {
+          "semana": 2,
+          "dia": 7,
+          "rotulo": "Sua página, da semana 2"
+        }
+      ],
+      "reler": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 10
+    }
+  ],
+  "refletirTitulo": "Para refletir, com as três semanas por perto",
+  "refletir": [
+    "O que se repetiu nas suas respostas?",
+    "O que você faz há tempo e já não sabe para quê?",
+    "Que espaço de silêncio você quer manter no seu dia?"
+  ],
+  "leva": "O sentido não precisa ser grande. Pode estar num almoço sem pressa ou numa ligação para uma amiga. Agora você tem um jeito de escutar: silêncio, intuição e pergunta."
+};
+
