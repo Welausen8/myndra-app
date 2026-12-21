@@ -1,6 +1,6 @@
 // Service worker simples: guarda a "casca" do app para abrir rapido.
 // Dados do Supabase nunca ficam em cache.
-const VERSAO = "myndra-v74";
+const VERSAO = "myndra-v75";
 const CASCA = [
   "./",
   "index.html",

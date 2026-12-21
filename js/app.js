@@ -365,7 +365,7 @@
 
   /* ---------- dados ---------- */
   async function carregarInicio(user) {
-    var out = { perfil: null, acesso: null, ritual: null, passo: null, diasComRegistro: 0, humor: null, semana: 1, diaDaSemana: 1 };
+    var out = { perfil: null, acesso: null, ritual: null, ritualSemana: null, passo: null, diasComRegistro: 0, humor: null, semana: 1, diaDaSemana: 1 };
 
     var rp = await sb.from("perfis").select("nome,visibilidade").eq("id", user.id).maybeSingle();
     out.perfil = rp.data;
@@ -381,6 +381,12 @@
     var rh = await sb.from("corpo_registros").select("dia_nivel").eq("data", hoje).maybeSingle();
     out.humor = rh.data ? rh.data.dia_nivel : null;
 
+    // Life Rituals: a semana do calendario (domingo a sabado), igual para todas.
+    // Mostra a mais recente publicada ate hoje; se a proxima nao estiver pronta, continua a ultima.
+    var rrit = await sb.from("rituais").select("semana_inicio,palavra_tema,frase,encerramento,itens")
+      .eq("publicado", true).lte("semana_inicio", hoje).order("semana_inicio", { ascending: false }).limit(1).maybeSingle();
+    out.ritualSemana = rrit.data || null;
+
     if (!out.acesso) return out;
 
     var inicio = dataLocalISO(out.acesso.inicio_em);
@@ -389,8 +395,8 @@
     out.diaDaSemana = (dias % 7) + 1;
 
     // Ritual da semana: n-esima semana da macrofase
-    var rr = await sb.from("rituals_semanas")
-      .select("numero,microfase,palavra_tema,frase,encerramento,itens")
+    var rr = await sb.from("flow_semanas")
+      .select("numero,microfase,palavra_tema,frase")
       .eq("macrofase_id", out.acesso.macrofase_id)
       .order("numero", { ascending: true })
       .limit(Math.min(out.semana, 7));
@@ -461,7 +467,7 @@
     var registros = 0;
     var pre = revendo ? "#/flow/m/" + ra.data.macrofase_id + "/semana/" : "#/flow/semana/";
     if (!revendo && semana <= limite) {
-      var rr = await sb.from("rituals_semanas").select("numero").eq("macrofase_id", ra.data.macrofase_id).order("numero", { ascending: true }).limit(semana);
+      var rr = await sb.from("flow_semanas").select("numero").eq("macrofase_id", ra.data.macrofase_id).order("numero", { ascending: true }).limit(semana);
       var atual = rr.data && rr.data.length ? rr.data[rr.data.length - 1] : null;
       if (atual) { var rd = await sb.rpc("dias_com_registro", { p_semana: atual.numero }); registros = rd.data || 0; }
     }
@@ -522,7 +528,7 @@
   /* ---------- Life Flow: a semana (contexto, tarefa e os 7 dias) ---------- */
   // número da semana no calendário de 52, os 7 dias e o que ela já escreveu
   async function dadosSemana(macro, n) {
-    var rs = await sb.from("rituals_semanas").select("numero").eq("macrofase_id", macro).order("numero", { ascending: true }).limit(n);
+    var rs = await sb.from("flow_semanas").select("numero").eq("macrofase_id", macro).order("numero", { ascending: true }).limit(n);
     if (rs.error || !rs.data || rs.data.length < n) return null;
     var numero = rs.data[n - 1].numero;
     var rt = await sb.from("flow_tarefas").select("id,dia").eq("semana_numero", numero);
@@ -1593,9 +1599,9 @@
     var dias = Math.max(0, diasEntre(dataLocalISO(ra.data.inicio_em), hojeISO()));
     var semana = Math.floor(dias / 7) + 1;
     if (ra.data.tipo === "gratuito" && !admAcesso && semana > SEMANAS_GRATIS) { location.hash = "#/inicio"; return; }
-    var rr = await sb.from("rituals_semanas").select("*").eq("macrofase_id", ra.data.macrofase_id).order("numero", { ascending: true }).limit(Math.min(semana, 7));
+    var rr = await sb.from("flow_semanas").select("*").eq("macrofase_id", ra.data.macrofase_id).order("numero", { ascending: true }).limit(Math.min(semana, 7));
     var r = rr.data && rr.data.length ? rr.data[rr.data.length - 1] : null;
-    if (!r || (Array.isArray(r.itens) && r.itens.length)) { location.hash = "#/inicio"; return; }
+    if (!r) { location.hash = "#/inicio"; return; }
 
     function secao(titulo, corpo, aberta) {
       if (!corpo) return "";
@@ -1656,7 +1662,7 @@
       '<div class="rotulo" style="margin:26px 0 0">Life Flow</div><h2 class="titulo-sec">Os seus 7 dias</h2><p class="suave" style="margin-top:4px">Sem pressa. Faça cada passo no dia que preferir: o que ficar para depois continua com você.</p>' + listaDias;
     app.innerHTML =
       '<main class="tela"><a class="voltar" href="#/inicio">‹ Início</a>' +
-      '<div class="card"><div class="rotulo">Life Ritual · Semana ' + esc(semanaRit) + "</div>" +
+      '<div class="card"><div class="rotulo">Life Flow · Semana ' + esc(semanaRit) + "</div>" +
       (r.microfase ? '<div class="ritual-fase">' + esc(r.microfase) + "</div>" : "") +
       '<div class="ritual-tema">' + esc(r.palavra_tema) + "</div>" +
       '<p class="ritual-frase">' + esc(r.frase) + "</p>" +
@@ -1915,7 +1921,7 @@
         '<a class="btn" href="#/proximo" style="display:block;text-align:center;text-decoration:none">Escolher o próximo Flow</a></div>';
     } else if (!d.acesso) {
       cartaoRitual =
-        '<div class="card"><div class="rotulo">Life Ritual</div><h2>Seu Ritual começa quando você escolher seu Flow</h2>' +
+        '<div class="card"><div class="rotulo">Life Flow</div><h2>Seu Life Flow começa quando você escolher</h2>' +
         '<p class="suave" style="margin-top:8px">Escolha o foco das suas 3 primeiras semanas, gratuitas.</p>' +
         '<a class="btn" href="#/escolher" style="display:block;text-align:center;text-decoration:none">Escolher meu Flow</a></div>';
     } else if (d.ritual) {
@@ -1925,8 +1931,8 @@
         '<div class="ritual-tema">' + esc(d.ritual.palavra_tema) + "</div>" +
         '<p class="ritual-frase">' + esc(d.ritual.frase) + "</p>" +
         '<a class="btn" href="#/flow" style="display:block;text-align:center;text-decoration:none">Abrir o meu Life Flow</a></div>';
-      if (Array.isArray(d.ritual.itens) && d.ritual.itens.length) blocoRituais = ritualItensHtml(d.ritual);
     }
+    if (d.ritualSemana && Array.isArray(d.ritualSemana.itens) && d.ritualSemana.itens.length) blocoRituais = ritualItensHtml(d.ritualSemana);
 
     var cartaoPasso = "";
     if (d.acesso && !fimGratis) {
