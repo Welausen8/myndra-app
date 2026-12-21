@@ -2165,7 +2165,10 @@
         '<p class="lab-aviso">Link de afiliada: a Myndra pode receber uma comissão se você comprar por ele.</p></div></div>'
       : "";
     return '<section class="rit-bloco"><div class="rotulo">Life Rituals</div>' +
-      '<h2 class="rit-titulo">Escolha o que combina com a sua semana</h2>' +
+      (r.palavra_tema
+        ? '<h2 class="rit-titulo">' + esc(r.palavra_tema) + "</h2>" + (r.frase ? '<p class="rit-frase">' + esc(r.frase) + "</p>" : "") +
+          '<p class="rit-chamada">Escolha o que combina com a sua semana.</p>'
+        : '<h2 class="rit-titulo">Escolha o que combina com a sua semana</h2>') +
       '<div class="rit-trilho">' +
       cartao("assistir", "Assistir", "", "Saiba mais") +
       cartao("ouvir", "Ouvir", "", "Abrir a playlist") +

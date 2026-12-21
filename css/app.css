@@ -585,3 +585,6 @@ body.adm-larga #app { max-width: 1180px; }
 .ad-previa[hidden] { display: none; }
 .ad-previa-caixa { max-width: 430px; margin: 0 auto; background: #fff; border-radius: 24px; padding: 18px 18px 30px; }
 .ad-fechar { width: 100%; padding: 12px; border-radius: 999px; border: 1px solid var(--floresta); background: #fff; color: var(--floresta); font-weight: 600; margin-bottom: 14px; }
+
+.rit-frase { font-size: 16px; line-height: 1.5; color: #5F6054; margin: -6px 0 10px; }
+.rit-chamada { font-size: 13px; color: #8A8472; margin: 0 0 16px; }
