@@ -518,7 +518,7 @@
         return f2 ? '<a class="lt-cartao" href="#/flow/m/' + f2.id + '" style="display:flex;margin-top:8px"><span class="lt-txt"><span class="lt-nome">' + esc(f2.nome) + '</span><span class="lt-sub">Reler o que você escreveu</span></span><span class="lt-seta" aria-hidden="true">›</span></a>' : "";
       }).join("") + "</div>" : "") +
       (gratis ? '<div class="nota-areia">' + (semana > limite ? "As suas três semanas gratuitas foram concluídas." : "Quando as três semanas terminarem, você decide se o Myndra365 é para você.") + " O que você viveu fica guardado.</div>" : "") +
-      '<p class="bordao">Estamos juntas, mas cada uma na sua semana.</p></main>' + abas("flow");
+      '<p class="bordao">Todas estamos em movimento, cada uma na sua semana.</p></main>' + abas("flow");
     window.scrollTo(0, 0);
   }
 
