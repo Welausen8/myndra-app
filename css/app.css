@@ -543,3 +543,45 @@ button.cal-fert.cal-hoje { box-shadow: inset 0 0 0 1.5px var(--salvia-borda), 0 
 .rit-lab .lab-item .rit-txt { margin-top: 4px; }
 .rit-lab .lab-item .rit-link { margin-top: 8px; }
 .rit-lab .lab-aviso { font-size: 11.5px; line-height: 1.5; color: #8A8472; margin-top: 12px; }
+
+/* Intranet do Life Rituals (so administradora) */
+body.adm-larga #app { max-width: 1180px; }
+.adm-titulo { font-size: 38px; margin-top: 2px; }
+.ad-grade { display: grid; grid-template-columns: 1fr; gap: 26px; margin-top: 22px; align-items: start; }
+@media (min-width: 900px) { .ad-grade { grid-template-columns: 380px 1fr; } .ad-cal { position: sticky; top: 16px; } }
+.ad-cal, .ad-ed { background: #fff; border: 1px solid var(--borda); border-radius: 22px; padding: 18px; }
+.ad-mes { display: flex; align-items: center; justify-content: space-between; font-family: "The Seasons", Georgia, serif; font-size: 24px; color: var(--floresta); text-transform: capitalize; }
+.ad-nav { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--borda); background: #fff; color: var(--floresta); font-size: 20px; }
+.ad-cab { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; letter-spacing: .1em; color: var(--texto-2); margin: 14px 0 6px; padding: 0 12px; }
+.ad-sem { display: block; width: 100%; text-align: left; background: #fff; border: 1px solid var(--borda); border-radius: 16px; padding: 10px 12px; margin-bottom: 8px; color: var(--texto); }
+.ad-sem.sel { border-color: #5C7148; box-shadow: 0 0 0 2px rgba(92,113,72,.18); }
+.ad-sem.atual .ad-dias { color: #5C7148; font-weight: 600; }
+.ad-dias { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 14px; }
+.ad-dias .fora { opacity: .3; }
+.ad-dias .hoje { background: #5C7148; color: #fff; border-radius: 50%; width: 26px; height: 26px; line-height: 26px; margin: 0 auto; }
+.ad-info { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; }
+.ad-info b { font-family: "The Seasons", Georgia, serif; font-weight: 400; font-size: 17px; color: var(--floresta); }
+.ad-selo { font-style: normal; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; border-radius: 999px; padding: 4px 10px; display: inline-block; }
+.ad-selo.vazia { background: #F3EEE2; color: #8A8472; }
+.ad-selo.rascunho { background: #FBF2D9; color: #8A6A12; }
+.ad-selo.publicada { background: #E9EFE3; color: #3F5A2E; }
+.ad-selo.agendada { background: #EDE6F6; color: #5B3F8A; }
+.ad-hoje { width: 100%; margin-top: 6px; background: transparent; border: 0; color: #5C7148; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; padding: 10px; }
+.ad-ed-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.ad-ed textarea, .ad-ed select { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--borda); background: #fff; font: inherit; font-size: 16px; color: var(--texto); resize: vertical; }
+.ad-sec { font-family: "The Seasons", Georgia, serif; font-size: 24px; color: var(--floresta); margin: 28px 0 8px; }
+.ad-bloco { border: 1px solid var(--borda); border-radius: 16px; padding: 14px; margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.ad-bt { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: #5C7148; }
+.ad-foto { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ad-mini { width: 64px; height: 44px; border-radius: 10px; background-size: cover; background-position: center; background-color: #EFE6D2; flex: none; }
+.ad-up { margin: 0; display: inline-block; padding: 9px 16px; border-radius: 999px; background: #5C7148; color: #fff; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; cursor: pointer; }
+.ad-limpa { background: transparent; border: 0; color: var(--texto-2); text-decoration: underline; font-size: 13px; padding: 4px; }
+.ad-pad { font-size: 13px; color: var(--texto-2); }
+.ad-copia-l { display: flex; gap: 10px; align-items: center; }
+.ad-copia-l .btn { width: auto; margin-top: 0; padding: 12px 22px; }
+.ad-acoes { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.ad-acoes .btn { flex: 1; min-width: 130px; margin-top: 0; }
+.ad-previa { position: fixed; inset: 0; background: rgba(51,61,41,.55); z-index: 50; overflow-y: auto; padding: 24px 12px 60px; }
+.ad-previa[hidden] { display: none; }
+.ad-previa-caixa { max-width: 430px; margin: 0 auto; background: #fff; border-radius: 24px; padding: 18px 18px 30px; }
+.ad-fechar { width: 100%; padding: 12px; border-radius: 999px; border: 1px solid var(--floresta); background: #fff; color: var(--floresta); font-weight: 600; margin-bottom: 14px; }

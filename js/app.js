@@ -220,6 +220,7 @@
       '<div class="card" id="cartao-voce"><div class="rotulo">Você</div><h2>' + esc(user.email || "") + "</h2></div>" +
       '<div class="card" id="cartao-foco" hidden></div>' +
       '<div class="card" id="cartao-aprovar" hidden><div class="rotulo">Life Bloom</div><h2>Imagens para aprovar</h2><a class="btn" href="#/aprovar" style="display:block;text-align:center;text-decoration:none">Abrir a fila</a></div>' +
+      '<div class="card" id="cartao-rit-adm" hidden><div class="rotulo">Life Rituals</div><h2>Intranet do Ritual</h2><p class="suave" style="margin-top:6px">Calendário das semanas: textos, fotos, links e publicação.</p><a class="btn" href="#/admin/rituais" style="display:block;text-align:center;text-decoration:none">Abrir o calendário</a></div>' +
       '<div class="card"><div class="rotulo">Suporte</div><h2>Fale com a Myndra</h2><p class="suave" style="margin-top:6px">Dúvidas sobre o acesso ou sobre uma imagem do Life Bloom.</p><a class="btn btn-sec" href="#/suporte" style="display:block;text-align:center;text-decoration:none">Escrever para a Myndra</a></div>' +
       '<div class="card" id="cartao-senha"></div>' +
       '<div class="card"><div class="rotulo">Privacidade</div><h2>Seus dados são seus</h2>' +
@@ -230,6 +231,8 @@
     sb.rpc("sou_administradora").then(function (r) {
       var ca = document.getElementById("cartao-aprovar");
       if (ca && r.data === true) ca.hidden = false;
+      var cr = document.getElementById("cartao-rit-adm");
+      if (cr && r.data === true) cr.hidden = false;
     });
 
     (async function () {
@@ -907,6 +910,283 @@
   }
 
   /* ---------- aprovação das imagens (só a administradora) ---------- */
+  /* ---------- Intranet: calendario do Life Rituals (so administradora) ---------- */
+  var RIT_TIPOS = [
+    ["assistir", "Assistir", "Filme, série ou documentário", "Link para saber mais"],
+    ["ouvir", "Ouvir", "Playlist, podcast ou álbum", "Link da playlist"],
+    ["aroma", "Aroma", "Aroma da semana", "Link (opcional)"],
+    ["provar", "Provar", "Receita ou bebida", "Link do passo a passo"],
+    ["gesto", "Um gesto de 10 minutos", "Nome do gesto", "Link no site"],
+    ["ler", "Ler", "Texto ou livro", "Link (o quadro só aparece com link)"]
+  ];
+  var MESES_ADM = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+
+  function isoMais(iso, n) {
+    var d = new Date(iso + "T12:00:00Z");
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  function domingoDe(iso) {
+    return isoMais(iso, -new Date(iso + "T12:00:00Z").getUTCDay());
+  }
+  function dataCurta(iso) { var p = iso.split("-"); return p[2] + "/" + p[1]; }
+
+  // reduz a foto no proprio aparelho antes de enviar (fica leve e rapida no app)
+  function reduzirImagem(arquivo, maxLado) {
+    return new Promise(function (ok, erro) {
+      var img = new Image(), url = URL.createObjectURL(arquivo);
+      img.onload = function () {
+        var k = Math.min(1, maxLado / Math.max(img.width, img.height));
+        var c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(img.width * k));
+        c.height = Math.max(1, Math.round(img.height * k));
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) { if (b) ok(b); else erro(new Error("sem imagem")); }, "image/jpeg", 0.85);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); erro(new Error("imagem invalida")); };
+      img.src = url;
+    });
+  }
+
+  // aceita só links http(s); sem esquema, completa com https://
+  function linkLimpo(txt) {
+    var u = String(txt || "").trim();
+    if (!u) return "";
+    if (/^https?:\/\//i.test(u)) return u;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(u)) return null;
+    return "https://" + u;
+  }
+
+  async function telaAdminRituais(user) {
+    if (!admAcesso) { location.hash = "#/inicio"; return; }
+    telaCarregando();
+    document.body.classList.add("adm-larga");
+    var rr = await sb.from("rituais").select("semana_inicio,palavra_tema,frase,encerramento,itens,publicado").order("semana_inicio", { ascending: true });
+    if (rr.error) {
+      app.innerHTML = '<main class="tela"><a class="voltar" href="#/perfil">‹ Perfil</a><div class="card"><h2>Não consegui abrir o calendário agora.</h2><p class="suave" style="margin-top:8px">Tente de novo em instantes.</p></div></main>';
+      return;
+    }
+    var linhas = {};
+    (rr.data || []).forEach(function (x) { linhas[x.semana_inicio] = x; });
+    var hoje = hojeISO(), semanaHoje = domingoDe(hoje);
+    var mes = hoje.slice(0, 7), sel = semanaHoje;
+    var fotos = {}, sujo = false;
+
+    app.innerHTML =
+      '<main class="tela adm"><a class="voltar" href="#/perfil">‹ Perfil</a>' +
+      '<div class="rotulo" style="margin-top:14px">Intranet</div><h1 class="adm-titulo">Life Rituals</h1>' +
+      '<p class="suave" style="margin-top:4px">Cada semana vai de domingo a sábado. A semana publicada entra no app sozinha no domingo.</p>' +
+      '<div class="ad-grade"><section id="ad-cal" class="ad-cal"></section><section id="ad-ed" class="ad-ed"></section></div>' +
+      '<div id="ad-previa" class="ad-previa" hidden></div></main>';
+    var calEl = document.getElementById("ad-cal"), edEl = document.getElementById("ad-ed"), preEl = document.getElementById("ad-previa");
+
+    function selo(s) {
+      var r = linhas[s];
+      if (!r) return ['Vazia', 'vazia'];
+      if (!r.publicado) return ['Rascunho', 'rascunho'];
+      return s > hoje ? ['Agendada', 'agendada'] : ['Publicada', 'publicada'];
+    }
+
+    function pintarCal() {
+      var ano = Number(mes.slice(0, 4)), m = Number(mes.slice(5, 7));
+      var ultimoDia = new Date(Date.UTC(ano, m, 0)).getUTCDate();
+      var ultimo = mes + "-" + (ultimoDia < 10 ? "0" : "") + ultimoDia;
+      var s = domingoDe(mes + "-01"), linhasHtml = "";
+      while (s <= ultimo) {
+        var dias = "";
+        for (var i = 0; i < 7; i++) {
+          var di = isoMais(s, i);
+          dias += '<span class="' + (di.slice(0, 7) === mes ? "" : "fora") + (di === hoje ? " hoje" : "") + '">' + Number(di.slice(8, 10)) + "</span>";
+        }
+        var sl = selo(s), r = linhas[s];
+        linhasHtml += '<button type="button" class="ad-sem' + (s === sel ? " sel" : "") + (s === semanaHoje ? " atual" : "") + '" data-s="' + s + '">' +
+          '<span class="ad-dias">' + dias + "</span>" +
+          '<span class="ad-info"><b>' + esc(r && r.palavra_tema ? r.palavra_tema : "Sem palavra-tema") + '</b><i class="ad-selo ' + sl[1] + '">' + sl[0] + "</i></span></button>";
+        s = isoMais(s, 7);
+      }
+      calEl.innerHTML =
+        '<div class="ad-mes"><button type="button" class="ad-nav" data-nav="-1" aria-label="Mês anterior">‹</button>' +
+        "<div>" + MESES_ADM[m - 1] + " de " + ano + '</div><button type="button" class="ad-nav" data-nav="1" aria-label="Próximo mês">›</button></div>' +
+        '<div class="ad-cab"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>' +
+        linhasHtml + '<button type="button" class="ad-hoje" data-hoje="1">Ir para a semana de hoje</button>';
+    }
+
+    function blocoHtml(tipo, rotulo, ph1, ph2, it) {
+      it = it || {};
+      var foto = fotos[tipo] || "";
+      return '<div class="ad-bloco" data-k="' + tipo + '"><div class="ad-bt">' + esc(rotulo) + "</div>" +
+        '<input type="text" class="ad-t" placeholder="' + esc(ph1) + '" value="' + esc(it.t || "") + '">' +
+        '<textarea class="ad-d" rows="2" placeholder="Texto curto">' + esc(it.d || "") + "</textarea>" +
+        '<input type="text" class="ad-u" inputmode="url" placeholder="' + esc(ph2) + '" value="' + esc(it.u || "") + '">' +
+        '<div class="ad-foto"><span class="ad-mini" style="background-image:url(' + (foto ? esc(foto) : "img/rit/" + tipo + ".jpg") + ')"></span>' +
+        '<label class="ad-up">Escolher foto<input type="file" accept="image/*" hidden></label>' +
+        (foto ? '<button type="button" class="ad-limpa">Usar a foto padrão</button>' : '<span class="ad-pad">Foto padrão</span>') + "</div></div>";
+    }
+
+    function pintarEd(base) {
+      var r = base || linhas[sel] || null;
+      var itens = r && Array.isArray(r.itens) ? r.itens : [];
+      fotos = {};
+      itens.forEach(function (x) { if (x.f && x.k !== "lab") fotos[x.k] = x.f; });
+      var labs = itens.filter(function (x) { return x.k === "lab"; }).slice(0, 3);
+      var fim = isoMais(sel, 6), sl = selo(sel);
+      var outras = Object.keys(linhas).filter(function (k) { return k !== sel; }).sort().reverse();
+      var corpo = RIT_TIPOS.map(function (t) {
+        return blocoHtml(t[0], t[1], t[2], t[3], itens.filter(function (x) { return x.k === t[0]; })[0]);
+      }).join("");
+      var lab = "";
+      for (var i = 0; i < 3; i++) {
+        var l = labs[i] || {};
+        lab += '<div class="ad-bloco" data-lab="1"><div class="ad-bt">Indicação ' + (i + 1) + "</div>" +
+          '<input type="text" class="ad-t" placeholder="Nome do produto" value="' + esc(l.t || "") + '">' +
+          '<textarea class="ad-d" rows="2" placeholder="Por que indicar (curto)">' + esc(l.d || "") + "</textarea>" +
+          '<input type="text" class="ad-u" inputmode="url" placeholder="Link de afiliada" value="' + esc(l.u || "") + '"></div>';
+      }
+      var publicada = !!(linhas[sel] && linhas[sel].publicado);
+      edEl.innerHTML =
+        '<div class="ad-ed-topo"><div><div class="rotulo">Semana de ' + dataCurta(sel) + " a " + dataCurta(fim) + '</div><span class="ad-selo ' + sl[1] + '">' + sl[0] + "</span></div></div>" +
+        '<label for="ad-pal">Palavra-tema</label><input type="text" id="ad-pal" value="' + esc(r && r.palavra_tema || "") + '" placeholder="Ex.: Presença">' +
+        '<label for="ad-fra">Frase da semana</label><textarea id="ad-fra" rows="2" placeholder="Uma frase curta">' + esc(r && r.frase || "") + "</textarea>" +
+        '<div class="ad-sec">Quadros</div>' + corpo +
+        '<div class="ad-sec">Life Lab · até 3 indicações</div>' + lab +
+        '<label for="ad-enc">Frase final (fecha a semana)</label><textarea id="ad-enc" rows="2">' + esc(r && r.encerramento || "Estamos juntas, mas cada uma na sua semana.") + "</textarea>" +
+        (outras.length
+          ? '<div class="ad-copia"><label for="ad-de">Copiar de outra semana</label><div class="ad-copia-l"><select id="ad-de">' +
+            outras.map(function (k) { return '<option value="' + k + '">' + dataCurta(k) + (linhas[k].palavra_tema ? " · " + esc(linhas[k].palavra_tema) : "") + "</option>"; }).join("") +
+            '</select><button type="button" class="btn btn-sec" id="ad-copiar">Copiar</button></div></div>'
+          : "") +
+        '<div class="ad-acoes"><button type="button" class="btn btn-sec" id="ad-prev">Ver prévia</button>' +
+        '<button type="button" class="btn btn-sec" id="ad-salvar">Salvar</button>' +
+        '<button type="button" class="btn" id="ad-pub">' + (publicada ? "Voltar para rascunho" : "Publicar") + "</button></div>" +
+        '<p class="msg" role="status" id="ad-msg"></p>';
+      sujo = !!base;
+    }
+
+    function msg(t) { var el = document.getElementById("ad-msg"); if (el) el.textContent = t; }
+
+    function coletar() {
+      var itens = [], erroLink = false;
+      function lerBloco(b, k, comFoto) {
+        var t = b.querySelector(".ad-t").value.trim();
+        if (!t) return;
+        var it = { k: k, t: t };
+        var d = b.querySelector(".ad-d").value.trim(); if (d) it.d = d;
+        var u = linkLimpo(b.querySelector(".ad-u").value);
+        if (u === null) erroLink = true; else if (u) it.u = u;
+        if (comFoto && fotos[k]) it.f = fotos[k];
+        itens.push(it);
+      }
+      edEl.querySelectorAll(".ad-bloco[data-k]").forEach(function (b) { lerBloco(b, b.dataset.k, true); });
+      edEl.querySelectorAll(".ad-bloco[data-lab]").forEach(function (b) { lerBloco(b, "lab", false); });
+      return {
+        erroLink: erroLink,
+        semana_inicio: sel,
+        palavra_tema: document.getElementById("ad-pal").value.trim() || null,
+        frase: document.getElementById("ad-fra").value.trim() || null,
+        encerramento: document.getElementById("ad-enc").value.trim() || null,
+        itens: itens
+      };
+    }
+
+    async function salvar(novoPublicado) {
+      var p = coletar();
+      if (p.erroLink) { msg("Um dos links não parece um endereço da internet. Confira e tente de novo."); return false; }
+      delete p.erroLink;
+      var atual = linhas[sel] ? !!linhas[sel].publicado : false;
+      p.publicado = novoPublicado === null ? atual : novoPublicado;
+      if (p.publicado && !p.itens.length) { msg("Preencha ao menos um quadro antes de publicar."); return false; }
+      p.atualizado_em = new Date().toISOString();
+      msg("Salvando...");
+      var rs = await sb.from("rituais").upsert(p, { onConflict: "semana_inicio" }).select("semana_inicio,palavra_tema,frase,encerramento,itens,publicado").single();
+      if (rs.error || !rs.data) { msg("Não consegui salvar agora. Tente de novo."); return false; }
+      linhas[sel] = rs.data;
+      sujo = false;
+      return true;
+    }
+
+    function ligarEd() {
+      edEl.querySelectorAll("input, textarea").forEach(function (el) { el.addEventListener("input", function () { sujo = true; }); });
+      edEl.querySelectorAll(".ad-bloco[data-k]").forEach(function (b) {
+        var k = b.dataset.k, arq = b.querySelector('input[type="file"]');
+        arq.addEventListener("change", async function () {
+          var f = arq.files && arq.files[0];
+          if (!f) return;
+          msg("Enviando a foto...");
+          try {
+            var blob = await reduzirImagem(f, 1400);
+            var caminho = sel + "/" + k + "-" + Date.now() + ".jpg";
+            var up = await sb.storage.from("rituais").upload(caminho, blob, { contentType: "image/jpeg" });
+            if (up.error) throw up.error;
+            fotos[k] = sb.storage.from("rituais").getPublicUrl(caminho).data.publicUrl;
+            sujo = true;
+            b.querySelector(".ad-mini").style.backgroundImage = "url(" + fotos[k] + ")";
+            var pad = b.querySelector(".ad-pad");
+            if (pad) { var bt = document.createElement("button"); bt.type = "button"; bt.className = "ad-limpa"; bt.textContent = "Usar a foto padrão"; pad.replaceWith(bt); bt.addEventListener("click", limpar); }
+            msg("Foto enviada. Clique em Salvar para guardar.");
+          } catch (e) { msg("Não consegui enviar a foto. Tente outra imagem."); }
+          arq.value = "";
+        });
+        var lb = b.querySelector(".ad-limpa");
+        function limpar() {
+          delete fotos[k]; sujo = true;
+          b.querySelector(".ad-mini").style.backgroundImage = "url(img/rit/" + k + ".jpg)";
+          var x = b.querySelector(".ad-limpa");
+          if (x) { var sp = document.createElement("span"); sp.className = "ad-pad"; sp.textContent = "Foto padrão"; x.replaceWith(sp); }
+        }
+        if (lb) lb.addEventListener("click", limpar);
+      });
+      var cp = document.getElementById("ad-copiar");
+      if (cp) cp.addEventListener("click", function () {
+        var de = linhas[document.getElementById("ad-de").value];
+        if (!de) return;
+        pintarEd({ palavra_tema: de.palavra_tema, frase: de.frase, encerramento: de.encerramento, itens: de.itens });
+        ligarEd();
+        msg("Copiado. Revise e clique em Salvar.");
+      });
+      document.getElementById("ad-prev").addEventListener("click", function () {
+        var p = coletar();
+        preEl.innerHTML = '<div class="ad-previa-caixa"><button type="button" class="ad-fechar" id="ad-fechar">Fechar a prévia</button>' +
+          '<div class="home" style="background:#fff">' + ritualItensHtml(p) + "</div></div>";
+        preEl.hidden = false;
+        document.getElementById("ad-fechar").addEventListener("click", function () { preEl.hidden = true; });
+      });
+      document.getElementById("ad-salvar").addEventListener("click", async function () {
+        if (await salvar(null)) { msg("Salvo."); pintarCal(); }
+      });
+      document.getElementById("ad-pub").addEventListener("click", async function () {
+        var publicada = !!(linhas[sel] && linhas[sel].publicado);
+        if (await salvar(!publicada)) {
+          var dom = sel > hoje ? " Ela entra no app no domingo, " + dataCurta(sel) + "." : " Já está no app.";
+          pintarEd(); ligarEd();
+          msg(publicada ? "A semana voltou para rascunho e saiu do app." : "Publicada." + dom);
+          pintarCal();
+        }
+      });
+    }
+
+    calEl.addEventListener("click", function (e) {
+      var nav = e.target.closest("[data-nav]"), sm = e.target.closest(".ad-sem"), h = e.target.closest("[data-hoje]");
+      if (nav) {
+        var a = Number(mes.slice(0, 4)), m = Number(mes.slice(5, 7)) + Number(nav.dataset.nav);
+        if (m < 1) { m = 12; a--; } else if (m > 12) { m = 1; a++; }
+        mes = a + "-" + (m < 10 ? "0" : "") + m;
+        pintarCal();
+        return;
+      }
+      var alvo = h ? semanaHoje : (sm ? sm.dataset.s : null);
+      if (!alvo) return;
+      if (alvo !== sel && sujo && !window.confirm("Você tem alterações sem salvar nesta semana. Trocar de semana mesmo assim?")) return;
+      sel = alvo;
+      if (h) mes = hoje.slice(0, 7);
+      pintarCal(); pintarEd(); ligarEd();
+      if (window.innerWidth < 900) edEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    pintarCal(); pintarEd(); ligarEd();
+    window.scrollTo(0, 0);
+  }
+
   async function telaAprovar() {
     telaCarregando();
     var r = await sb.rpc("fila_aprovacao");
@@ -1865,7 +2145,7 @@
       var it = itens.filter(function (x) { return x.k === tipo; })[0];
       if (!it || (tipo === "ler" && !it.u)) return "";
       return '<div class="rit-cartao rit-' + tipo + '">' +
-        '<div class="rit-foto" style="background-image:url(img/rit/' + foto(tipo, it) + '.jpg)"><span class="rit-pilula">' + esc(rotulo) + "</span></div>" +
+        '<div class="rit-foto" style="background-image:url(' + (it.f && /^https:\/\//.test(it.f) ? esc(it.f) : "img/rit/" + foto(tipo, it) + ".jpg") + ')"><span class="rit-pilula">' + esc(rotulo) + "</span></div>" +
         '<div class="rit-corpo">' +
         (tag ? '<span class="rit-tag">' + esc(tag) + "</span>" : "") +
         '<div class="rit-tit">' + esc(it.t) + "</div>" +
@@ -1958,7 +2238,7 @@
   }
 
   async function desenhar() {
-    document.body.classList.remove("home-bg");
+    document.body.classList.remove("home-bg", "adm-larga");
     if (!usuario) return telaLogin();
     var recuperando = false;
     try { recuperando = sessionStorage.getItem("myndra_recuperar") === "1"; if (recuperando) sessionStorage.removeItem("myndra_recuperar"); } catch (e) {}
@@ -1970,6 +2250,7 @@
     var r = rota();
     if (/^body(\/|$)/.test(r) && !bodyAberto) return telaBodyFechado();
     if (r === "escolher") return telaEscolherFlow(usuario);
+    if (r === "admin/rituais") return telaAdminRituais(usuario);
     if (r === "ritual") return telaRitual(usuario);
     if (r === "flow") return telaFlow(usuario);
     if (r === "proximo") return telaProximo(usuario);
