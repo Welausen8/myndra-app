@@ -1006,7 +1006,32 @@
       '<div class="rotulo" style="margin-top:14px">Intranet</div><h1 class="adm-titulo">Life Rituals</h1>' +
       '<p class="suave" style="margin-top:4px">Cada semana vai de domingo a sábado. A semana publicada entra no app sozinha no domingo.</p>' +
       '<div class="ad-grade"><section id="ad-cal" class="ad-cal"></section><section id="ad-ed" class="ad-ed"></section></div>' +
+      '<section class="ad-glow card" id="ad-glow"><div class="rotulo">Life Glow</div><h2>Cartão fixo no Início</h2>' +
+      '<p class="suave" style="margin:4px 0 10px">Aparece antes do Life Lab. Atualize sempre que houver assunto novo na seção do site.</p>' +
+      '<label for="gl-t">Título</label><input type="text" id="gl-t" maxlength="90" placeholder="Ex.: Novo no Life Glow">' +
+      '<label for="gl-d">Texto curto</label><textarea id="gl-d" rows="3" maxlength="240" placeholder="Uma ou duas frases sobre o assunto"></textarea>' +
+      '<label for="gl-u">Link da página no site</label><input type="text" id="gl-u" inputmode="url" placeholder="https://...">' +
+      '<label for="gl-b">Texto do botão</label><input type="text" id="gl-b" maxlength="30" placeholder="Ver no site">' +
+      '<label class="gl-chk"><input type="checkbox" id="gl-p"> Mostrar no Início</label>' +
+      '<div class="ad-acoes"><button type="button" class="btn" id="gl-salvar">Salvar o cartão</button></div><p class="msg" role="status" id="gl-msg"></p></section>' +
       '<div id="ad-previa" class="ad-previa" hidden></div></main>';
+    (async function () {
+      var g = await sb.from("life_glow_cartao").select("titulo,texto,url,botao,publicado").eq("id", 1).maybeSingle();
+      var d = g.data || {};
+      document.getElementById("gl-t").value = d.titulo || "";
+      document.getElementById("gl-d").value = d.texto || "";
+      document.getElementById("gl-u").value = d.url || "";
+      document.getElementById("gl-b").value = d.botao || "";
+      document.getElementById("gl-p").checked = !!d.publicado;
+      document.getElementById("gl-salvar").addEventListener("click", async function () {
+        var m = document.getElementById("gl-msg"), t = document.getElementById("gl-t").value.trim(), u = linkLimpo(document.getElementById("gl-u").value);
+        var pub = document.getElementById("gl-p").checked;
+        if (u === null) { m.textContent = "O link precisa começar com https://"; return; }
+        if (pub && !t) { m.textContent = "Escreva um título para mostrar o cartão."; return; }
+        var r = await sb.from("life_glow_cartao").upsert({ id: 1, titulo: t, texto: document.getElementById("gl-d").value.trim(), url: u || null, botao: document.getElementById("gl-b").value.trim() || "Ver no site", publicado: pub, atualizado_em: new Date().toISOString() });
+        m.textContent = r.error ? "Não consegui salvar agora. Tente de novo." : (pub ? "Salvo. O cartão já aparece no Início." : "Salvo. O cartão está escondido do Início.");
+      });
+    })();
     var calEl = document.getElementById("ad-cal"), edEl = document.getElementById("ad-ed"), preEl = document.getElementById("ad-previa");
 
     function resumoSemana(r) {
@@ -2399,6 +2424,7 @@
 
   /* ---------- Inicio ---------- */
   /* itens do Life Ritual (Assistir, Ouvir, Aroma, Provar, gesto, Ler, Life Lab) */
+  var glowCartao = null;
   function ritualItensHtml(r, depois) {
     var itens = Array.isArray(r && r.itens) ? r.itens : [];
     function foto(tipo, it) {
@@ -2427,6 +2453,12 @@
       return '<div class="lab-item"><div class="rit-tit lab-tit">' + esc(it.t) + "</div>" + (it.d ? '<p class="rit-txt">' + esc(it.d) + "</p>" : "") +
         (it.u ? '<a class="rit-link" href="' + esc(it.u) + '" target="_blank" rel="noopener sponsored">Ver o produto ›</a>' : "") + "</div>";
     }).join("");
+    var glowHtml = (glowCartao && glowCartao.publicado && glowCartao.titulo)
+      ? '<div class="rit-cartao rit-glow"><div class="rit-foto" style="background-image:url(img/rit/gesto.jpg)"><span class="rit-pilula">Life Glow</span></div>' +
+        '<div class="rit-corpo"><div class="rit-tit">' + esc(glowCartao.titulo) + "</div>" +
+        (glowCartao.texto ? '<p class="rit-txt">' + esc(glowCartao.texto) + "</p>" : "") +
+        (glowCartao.url && /^https?:\/\//i.test(glowCartao.url) ? '<a class="rit-link" href="' + esc(glowCartao.url) + '" target="_blank" rel="noopener">' + esc(glowCartao.botao || "Ver no site") + " ›</a>" : "") + "</div></div>"
+      : "";
     var labHtml = lab.length
       ? '<div class="rit-cartao rit-lab"><div class="rit-foto" style="background-image:url(img/rit/lab.jpg)"><span class="rit-pilula">Life Lab</span></div>' +
         '<div class="rit-corpo"><div class="rit-tit">Indicações da semana</div>' +
@@ -2444,7 +2476,7 @@
       cartao("gesto", "Um gesto de 10 minutos", "Life Glow", "Ver no site") +
       cartao("ler", "Ler", "", "Ler no site") +
       itens.filter(function (x) { return /^extra\d+$/.test(x.k); }).map(function (x) { return cartao(x.k, "Mais uma sugestão", "", "Saiba mais"); }).join("") +
-      labHtml + "</div>" +
+      glowHtml + labHtml + "</div>" +
       "</section>" + (depois || "") +
       (r.encerramento ? '<p class="encerra">' + esc(r.encerramento) + "</p>" : "");
   }
@@ -2483,6 +2515,7 @@
         '<p class="ritual-frase">' + esc(d.ritual.frase) + "</p>" +
         '<a class="btn" href="#/flow" style="display:block;text-align:center;text-decoration:none">Abrir o meu Life Flow</a></div>';
     }
+    try { var gg = await sb.from("life_glow_cartao").select("titulo,texto,url,botao,publicado").eq("id", 1).maybeSingle(); glowCartao = gg.data || null; } catch (e) { glowCartao = null; }
     var blocoJogos = await blocoJogosHome();
     if (d.ritualSemana && Array.isArray(d.ritualSemana.itens) && d.ritualSemana.itens.length) blocoRituais = ritualItensHtml(d.ritualSemana, blocoJogos);
     else blocoRituais = blocoJogos;

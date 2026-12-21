@@ -568,7 +568,7 @@ body.adm-larga #app { max-width: 1180px; }
 .ad-selo.agendada { background: #EDE6F6; color: #5B3F8A; }
 .ad-hoje { width: 100%; margin-top: 6px; background: transparent; border: 0; color: #5C7148; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; padding: 10px; }
 .ad-ed-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-.ad-ed textarea, .ad-ed select { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--borda); background: #fff; font: inherit; font-size: 16px; color: var(--texto); resize: vertical; }
+.ad-ed textarea, .ad-ed select, .ad-glow textarea { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--borda); background: #fff; font: inherit; font-size: 16px; color: var(--texto); resize: vertical; }
 .ad-sec { font-family: "The Seasons", Georgia, serif; font-size: 24px; color: var(--floresta); margin: 28px 0 8px; }
 .ad-bloco { border: 1px solid var(--borda); border-radius: 16px; padding: 14px; margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
 .ad-bt { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: #5C7148; }
@@ -679,3 +679,7 @@ body.adm-larga #app { max-width: 1180px; }
 .modal-cx { background: #fff; border-radius: 22px; padding: 22px 20px; max-width: 420px; width: 100%; display: grid; gap: 12px; }
 .modal-cx h2 { margin: 0; font-size: 22px; }
 .modal-cx p { margin: 0; line-height: 1.5; }
+
+.ad-glow { margin-top: 22px; }
+.ad-glow label { display: block; margin-top: 10px; }
+.gl-chk { display: flex !important; align-items: center; gap: 8px; }
