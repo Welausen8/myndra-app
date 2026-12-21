@@ -2185,7 +2185,7 @@
 
   /* ---------- Inicio ---------- */
   /* itens do Life Ritual (Assistir, Ouvir, Aroma, Provar, gesto, Ler, Life Lab) */
-  function ritualItensHtml(r) {
+  function ritualItensHtml(r, depois) {
     var itens = Array.isArray(r && r.itens) ? r.itens : [];
     function foto(tipo, it) {
       if (it && it.p && /^[a-z-]+$/.test(it.p)) return it.p;
@@ -2231,7 +2231,7 @@
       cartao("ler", "Ler", "", "Ler no site") +
       itens.filter(function (x) { return /^extra\d+$/.test(x.k); }).map(function (x) { return cartao(x.k, "Mais uma sugestão", "", "Saiba mais"); }).join("") +
       labHtml + "</div>" +
-      "</section>" +
+      "</section>" + (depois || "") +
       (r.encerramento ? '<p class="encerra">' + esc(r.encerramento) + "</p>" : "");
   }
 
@@ -2269,14 +2269,15 @@
         '<p class="ritual-frase">' + esc(d.ritual.frase) + "</p>" +
         '<a class="btn" href="#/flow" style="display:block;text-align:center;text-decoration:none">Abrir o meu Life Flow</a></div>';
     }
-    if (d.ritualSemana && Array.isArray(d.ritualSemana.itens) && d.ritualSemana.itens.length) blocoRituais = ritualItensHtml(d.ritualSemana);
     var blocoJogos = await blocoJogosHome();
+    if (d.ritualSemana && Array.isArray(d.ritualSemana.itens) && d.ritualSemana.itens.length) blocoRituais = ritualItensHtml(d.ritualSemana, blocoJogos);
+    else blocoRituais = blocoJogos;
 
     app.innerHTML =
       '<main class="tela home">' + topoInicio(primeiroNome) +
       '<div class="data-hoje">' + esc(dataPorExtenso()) + "</div>" +
       '<h1 class="saudacao">' + esc(saudacaoDoHorario()) + (primeiroNome ? ", " + esc(primeiroNome) : "") + ".</h1>" +
-      cartaoRitual + blocoRituais + blocoJogos +
+      cartaoRitual + blocoRituais +
       '<a class="atalho-perfil" href="#/perfil">Seu perfil, privacidade e acesso</a>' +
       '<button class="sair" id="sair">Sair da conta</button></main>' + abas("inicio");
 
@@ -2302,10 +2303,11 @@
       function linha(j, rot, txt) {
         return j ? '<a class="jg-linha" href="#/jogos/' + j.id + '"><span class="jg-lt"><span class="jg-t">' + esc(rot) + '</span><span class="jg-s">' + esc(txt) + '</span></span><span class="lt-seta" aria-hidden="true">›</span></a>' : "";
       }
-      return '<div class="card jg-card"><div class="rotulo">Sexta-feira</div><h2>Vamos brincar e aprender juntas?</h2>' +
-        '<p class="suave" style="margin-top:6px">Um café, alguns minutos e uma boa dose de curiosidade.</p>' +
+      return '<div class="rit-trilho jg-home"><div class="rit-cartao jg-card"><div class="rit-foto" style="background-image:url(img/rit/lanterna.jpg)"><span class="rit-pilula">Sexta-feira</span></div>' +
+        '<div class="rit-corpo"><div class="rit-tit">Vamos brincar e aprender juntas?</div>' +
+        '<p class="rit-txt">Um café, alguns minutos e uma boa dose de curiosidade.</p>' +
         linha(mem, JOGO_NOME.memoria, "Encontrar os pares") + linha(qz, JOGO_NOME.quiz, "Descobrir algo novo") +
-        '<a class="jg-antigos" href="#/jogos">Jogos anteriores ›</a></div>';
+        '<a class="jg-antigos" href="#/jogos">Jogos anteriores ›</a></div></div></div>';
     } catch (e) { return ""; }
   }
 

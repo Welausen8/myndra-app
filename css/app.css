@@ -597,9 +597,9 @@ body.adm-larga #app { max-width: 1180px; }
 .ad-rm { float: right; background: transparent; border: 0; color: var(--texto-2); text-decoration: underline; font-size: 12px; text-transform: none; letter-spacing: 0; font-weight: 400; }
 
 /* ---------- Jogos da sexta ---------- */
-.jg-card { margin-top: 18px; }
+.jg-home { margin-top: 18px; }
+.jg-card .jg-linha:first-of-type { margin-top: 14px; }
 .jg-linha { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-decoration: none; color: inherit; padding: 14px 0; border-top: 1px solid var(--borda); margin-top: 10px; }
-.jg-card .jg-linha:first-of-type { margin-top: 12px; }
 .jg-lt { display: flex; flex-direction: column; gap: 2px; }
 .jg-t { font-weight: 600; color: var(--floresta); font-size: 16px; }
 .jg-s { color: var(--texto-2); font-size: 14px; }
@@ -631,3 +631,5 @@ body.adm-larga #app { max-width: 1180px; }
 .jg-alt { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
 .jg-alt input[type="radio"] { width: 20px; height: 20px; flex: none; }
 .jg-alt .campo-lin { flex: 1; margin: 0; }
+.jg-card .jg-linha { align-self: stretch; width: 100%; box-sizing: border-box; }
+.jg-card .rit-foto { background-position: 50% 62%; }
