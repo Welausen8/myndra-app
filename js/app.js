@@ -518,7 +518,7 @@
         return f2 ? '<a class="lt-cartao" href="#/flow/m/' + f2.id + '" style="display:flex;margin-top:8px"><span class="lt-txt"><span class="lt-nome">' + esc(f2.nome) + '</span><span class="lt-sub">Reler o que você escreveu</span></span><span class="lt-seta" aria-hidden="true">›</span></a>' : "";
       }).join("") + "</div>" : "") +
       (gratis ? '<div class="nota-areia">' + (semana > limite ? "As suas três semanas gratuitas foram concluídas." : "Quando as três semanas terminarem, você decide se o Myndra365 é para você.") + " O que você viveu fica guardado.</div>" : "") +
-      '<p class="bordao">Todas estamos em movimento, cada uma na sua semana.</p></main>' + abas("flow");
+      '<p class="bordao">Estamos juntas, mas cada uma na sua semana.</p></main>' + abas("flow");
     window.scrollTo(0, 0);
   }
 
@@ -1053,7 +1053,7 @@
         '<div class="ad-ed-topo"><div><div class="rotulo">Semana de ' + dataCurta(sel) + " a " + dataCurta(fim) + '</div><span class="ad-selo ' + sl[1] + '">' + sl[0] + "</span></div></div>" +
         '<div class="ad-sec">Quadros</div>' + corpo +
         '<div class="ad-sec">Life Lab · até 3 indicações</div>' + lab +
-        '<label for="ad-enc">Frase final (fecha a semana)</label><textarea id="ad-enc" rows="2">' + esc(r && r.encerramento || "Estamos juntas, mas cada uma na sua semana.") + "</textarea>" +
+        '<label for="ad-enc">Frase final (fecha a semana)</label><textarea id="ad-enc" rows="2" placeholder="Uma frase curta para fechar a semana">' + esc(r && r.encerramento || "") + "</textarea>" +
         (outras.length
           ? '<div class="ad-copia"><label for="ad-de">Copiar de outra semana</label><div class="ad-copia-l"><select id="ad-de">' +
             outras.map(function (k) { return '<option value="' + k + '">Semana de ' + dataCurta(k) + " · " + esc(resumoSemana(linhas[k])) + "</option>"; }).join("") +
@@ -2219,7 +2219,6 @@
       '<div class="data-hoje">' + esc(dataPorExtenso()) + "</div>" +
       '<h1 class="saudacao">' + esc(saudacaoDoHorario()) + (primeiroNome ? ", " + esc(primeiroNome) : "") + ".</h1>" +
       cartaoRitual + blocoRituais +
-      '<p class="bordao">Estamos juntas, mas cada uma na sua semana.</p>' +
       '<a class="atalho-perfil" href="#/perfil">Seu perfil, privacidade e acesso</a>' +
       '<button class="sair" id="sair">Sair da conta</button></main>' + abas("inicio");
 
