@@ -317,7 +317,7 @@
   }
 
   var SEMANAS_GRATIS = 3;
-  var CONVITE_URL = ""; // endereço da página de vendas; vazio = o convite aparece sem botão
+  var CONVITE_URL = "https://myndralife.com/myndra-365/"; // endereço da página de vendas; vazio = o convite aparece sem botão
   // Life Body: aberto para quem tem acesso pago (e para a administradora)
   var bodyAberto = false, bodyDe = null, admAcesso = false;
   async function verBody(user) {
