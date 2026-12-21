@@ -393,7 +393,7 @@
       .select("numero,microfase,palavra_tema,frase")
       .eq("macrofase_id", out.acesso.macrofase_id)
       .order("numero", { ascending: true })
-      .limit(out.semana);
+      .limit(Math.min(out.semana, 7));
     if (rr.data && rr.data.length) out.ritual = rr.data[rr.data.length - 1];
 
     if (out.ritual) {
@@ -1593,7 +1593,7 @@
     var dias = Math.max(0, diasEntre(dataLocalISO(ra.data.inicio_em), hojeISO()));
     var semana = Math.floor(dias / 7) + 1;
     if (ra.data.tipo === "gratuito" && !admAcesso && semana > SEMANAS_GRATIS) { location.hash = "#/inicio"; return; }
-    var rr = await sb.from("rituals_semanas").select("*").eq("macrofase_id", ra.data.macrofase_id).order("numero", { ascending: true }).limit(semana);
+    var rr = await sb.from("rituals_semanas").select("*").eq("macrofase_id", ra.data.macrofase_id).order("numero", { ascending: true }).limit(Math.min(semana, 7));
     var r = rr.data && rr.data.length ? rr.data[rr.data.length - 1] : null;
     if (!r) { location.hash = "#/inicio"; return; }
 
@@ -1616,20 +1616,52 @@
         }).join("") + "</div>"
       : '<p class="lin">As tarefas desta semana estão sendo preparadas. Em breve elas aparecem aqui, uma para cada dia.</p>';
 
-    app.innerHTML =
-      '<main class="tela"><a class="voltar" href="#/inicio">‹ Início</a>' +
-      '<div class="card"><div class="rotulo">Life Ritual · Semana ' + esc(semana) + "</div>" +
-      (r.microfase ? '<div class="ritual-fase">' + esc(r.microfase) + "</div>" : "") +
-      '<div class="ritual-tema">' + esc(r.palavra_tema) + "</div>" +
-      '<p class="ritual-frase">' + esc(r.frase) + "</p>" +
-      (r.editorial_curto ? '<p class="suave" style="margin-top:14px">' + esc(r.editorial_curto) + "</p>" : "") + "</div>" +
+    var itens = Array.isArray(r.itens) ? r.itens : null;
+    var semanaRit = Math.min(semana, 7);
+    function itemRit(tipo, rotulo, tag, textoLink) {
+      var it = (itens || []).filter(function (x) { return x.k === tipo; })[0];
+      if (!it || (tipo === "ler" && !it.u)) return "";
+      return '<div class="rit-item"><div class="rit-rot">' + esc(rotulo) + (tag ? '<span class="rit-tag">' + esc(tag) + "</span>" : "") + "</div>" +
+        '<div class="rit-tit">' + esc(it.t) + "</div>" +
+        (it.d ? '<p class="rit-txt">' + esc(it.d) + "</p>" : "") +
+        (it.u ? '<a class="rit-link" href="' + esc(it.u) + '" target="_blank" rel="noopener">' + esc(textoLink) + " ›</a>" : "") + "</div>";
+    }
+    var lab = (itens || []).filter(function (x) { return x.k === "lab"; }).slice(0, 3);
+    var secaoLab = lab.length
+      ? '<div class="rotulo" style="margin:26px 0 0">Life Lab</div><h2 class="titulo-sec">Indicações da semana</h2>' +
+        '<div class="rit-lista">' + lab.map(function (it) {
+          return '<div class="rit-item"><div class="rit-tit">' + esc(it.t) + "</div>" + (it.d ? '<p class="rit-txt">' + esc(it.d) + "</p>" : "") +
+            (it.u ? '<a class="rit-link" href="' + esc(it.u) + '" target="_blank" rel="noopener sponsored">Ver o produto ›</a>' : "") + "</div>";
+        }).join("") + '</div><p class="suave pequeno" style="margin-top:10px">Link de afiliada: a Myndra pode receber uma comissão se você comprar por ele.</p>'
+      : "";
+    var irFlow = window.MYNDRA_FLOW[ra.data.macrofase_id + "-" + semanaRit] ? "#/flow/semana/" + semanaRit : "#/flow";
+    var corpoNovo =
+      '<p class="suave" style="margin-top:16px">Para o seu domingo e para a sua semana. Não é lista de tarefas: escolha o que combina com você.</p>' +
+      '<div class="rit-lista">' +
+      itemRit("assistir", "Assistir", "", "Saiba mais") +
+      itemRit("ouvir", "Ouvir", "", "Abrir a playlist") +
+      itemRit("aroma", "Aroma", "", "Saiba mais") +
+      itemRit("provar", "Provar", "Life Body", "Ver o passo a passo") +
+      itemRit("gesto", "Um gesto de 10 minutos", "Life Glow", "Ver no site") +
+      itemRit("ler", "Ler", "", "Ler no site") + "</div>" + secaoLab +
+      '<div class="card" style="margin-top:26px"><div class="rotulo">Life Flow</div><p style="font-size:15px">A tarefa desta semana, com os seus 7 dias, está no Life Flow.</p>' +
+      '<a class="btn" href="' + irFlow + '" style="display:block;text-align:center;text-decoration:none;margin-top:12px">Abrir a semana no Life Flow</a></div>';
+    var corpoAntigo =
       secao("Por que importa", r.por_que_importa ? '<p class="lin">' + esc(r.por_que_importa) + "</p>" : "", true) +
       secao("O Move da semana", move, true) +
       secao("Reflexão", linhasRotuladas(r.reflexao), false) +
       secao("Plano da semana", linhasRotuladas(r.plano), false) +
       secao("Métrica", r.metrica ? '<p class="lin">' + esc(r.metrica) + "</p>" : "", false) +
       secao("Curadoria", linhasRotuladas(r.curadoria), false) +
-      '<div class="rotulo" style="margin:26px 0 0">Life Flow</div><h2 class="titulo-sec">Os seus 7 dias</h2><p class="suave" style="margin-top:4px">Sem pressa. Faça cada passo no dia que preferir: o que ficar para depois continua com você.</p>' + listaDias +
+      '<div class="rotulo" style="margin:26px 0 0">Life Flow</div><h2 class="titulo-sec">Os seus 7 dias</h2><p class="suave" style="margin-top:4px">Sem pressa. Faça cada passo no dia que preferir: o que ficar para depois continua com você.</p>' + listaDias;
+    app.innerHTML =
+      '<main class="tela"><a class="voltar" href="#/inicio">‹ Início</a>' +
+      '<div class="card"><div class="rotulo">Life Ritual · Semana ' + esc(semanaRit) + "</div>" +
+      (r.microfase ? '<div class="ritual-fase">' + esc(r.microfase) + "</div>" : "") +
+      '<div class="ritual-tema">' + esc(r.palavra_tema) + "</div>" +
+      '<p class="ritual-frase">' + esc(r.frase) + "</p>" +
+      (r.editorial_curto ? '<p class="suave" style="margin-top:14px">' + esc(r.editorial_curto) + "</p>" : "") + "</div>" +
+      (itens && itens.length ? corpoNovo : corpoAntigo) +
       (r.encerramento ? '<p class="encerra">' + esc(r.encerramento) + "</p>" : "") +
       "</main>" + abas("inicio");
     window.scrollTo(0, 0);
