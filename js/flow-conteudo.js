@@ -998,3 +998,238 @@ window.MYNDRA_FLOW["3-3"] = {
   "leva": "Descansar também é uma forma de se levar a sério. Agora você tem três jeitos de escutar o corpo: perceber, mexer e pausar."
 };
 
+
+window.MYNDRA_FLOW["5-1"] = {
+  "resumo": "Atenção inteira no que você faz",
+  "abertura": {
+    "lifesense": "No seu Life Sense, Expressão & Realização apareceu como uma área que pede atenção. É por ela que você começa.",
+    "outroFlow": "Você já cuidou de outras partes da sua vida por aqui. Agora o olhar vai para o que você faz com o que sabe e gosta de fazer."
+  },
+  "porque": [
+    "Expressão & Realização é sobre o que você faz no mundo com a sua capacidade. Pode ser um emprego, um negócio, um estudo, a casa, um projeto ou um trabalho voluntário.",
+    "Quando os dias se parecem, é fácil ir no automático: a mesma tarefa, sem energia e sem reparar. Aí o trabalho vira peso, mesmo quando é bom.",
+    "Este Flow começa com três semanas sobre o seu fazer. Nesta, você olha para como passa os dias. Na segunda, dá um passo pequeno numa direção que vem adiando. Na terceira, chama de volta um talento parado."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai mapear um dia comum, perceber o que dá energia e o que pesa, e fazer uma atividade por dia com atenção inteira.",
+    "Cada dia leva de 10 a 15 minutos de anotação, além da atividade. Atenção inteira é uma coisa de cada vez, sem trocar de aba."
+  ],
+  "como": [
+    "Use um dia comum como base.",
+    "Escolha uma atividade por dia para fazer com atenção inteira.",
+    "Deixe o celular e as outras abas fechados durante essa atividade.",
+    "Perceber vale mais do que mudar.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Eu respondia e-mails com três abas abertas. Fechei tudo e fiz só isso por vinte minutos. Terminei antes do que imaginava e percebi que gosto de escrever respostas bem feitas.",
+  "dias": [
+    {
+      "titulo": "O dia comum",
+      "texto": "Liste as atividades de um dia comum, do começo ao fim, incluindo as que ninguém vê."
+    },
+    {
+      "titulo": "Energia e peso",
+      "texto": "Marque o que dá energia, o que pesa e o que é neutro. Perceba o que mais aparece.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "Uma coisa por vez",
+      "texto": "Escolha uma atividade e faça com atenção inteira, sem trocar de aba nem olhar o celular."
+    },
+    {
+      "titulo": "O começo do dia",
+      "texto": "Perceba o que você faz nos primeiros 15 minutos de trabalho. Entra no automático? Mude uma coisa, se quiser."
+    },
+    {
+      "titulo": "Uma pausa de verdade",
+      "texto": "Faça uma pausa de 10 minutos longe da tela, sem resolver nada."
+    },
+    {
+      "titulo": "O que ficou bom",
+      "texto": "Anote em que momento do dia você esteve mais inteira e o que estava fazendo."
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva o que dá energia, o que pesa e uma mudança pequena para a próxima semana.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 10
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "Em que momentos do dia você está mais presente no que faz?",
+    "O que você faz no automático e gostaria de fazer com mais atenção?",
+    "Que parte do seu dia você gostaria que tivesse mais espaço?"
+  ],
+  "leva": "Presença não muda o trabalho, mas muda como você o vive. Perceber o que dá energia já é uma pista do que vem a seguir."
+};
+
+window.MYNDRA_FLOW["5-2"] = {
+  "resumo": "Um passo pequeno",
+  "porque": [
+    "Você olhou para o seu dia e viu o que dá energia e o que pesa. Muita gente, ao olhar, nota uma direção que vem adiando: pedir algo, mudar de área, voltar a estudar, começar uma ideia.",
+    "Mudar de direção não é fracasso. É informação. Nesta semana você vai dar um passo pequeno nessa direção, do tamanho que permita voltar atrás."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai escolher uma direção que vem adiando e dar o menor passo possível nela: uma mensagem, uma pergunta, uma pesquisa.",
+    "Escolha algo do cotidiano profissional. Em decisões que mexem com renda, contrato ou saúde, converse antes com quem entende do assunto."
+  ],
+  "como": [
+    "Uma direção só.",
+    "O passo precisa caber em 30 minutos.",
+    "Escreva o que teme antes de dar o passo.",
+    "Dar o passo não obriga você a seguir adiante.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Eu pensava em voltar a estudar design havia dois anos. Meu passo foi pedir informações de um curso curto. Eu tinha medo de ser tarde. A resposta chegou no mesmo dia e ninguém perguntou a minha idade.",
+  "dias": [
+    {
+      "titulo": "As direções",
+      "texto": "Anote direções em que você já pensou: mudar de área, pedir algo, estudar, começar uma ideia."
+    },
+    {
+      "titulo": "A escolhida",
+      "texto": "Escolha uma e escreva o que teme que aconteça.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "Fato e receio",
+      "texto": "Separe o que você sabe do que você imagina. Marque o que dá para confirmar.",
+      "reler": [
+        2
+      ]
+    },
+    {
+      "titulo": "O menor passo",
+      "texto": "Escolha o primeiro gesto possível, que caiba em 30 minutos, e marque quando vai fazer.",
+      "reler": [
+        3
+      ]
+    },
+    {
+      "titulo": "Dar o passo",
+      "texto": "Faça. Se travar, divida em um passo ainda menor.",
+      "reler": [
+        4
+      ]
+    },
+    {
+      "titulo": "O que voltou",
+      "texto": "Anote o que aconteceu, o que aprendeu e como se sentiu ao fazer."
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva se quer seguir nessa direção, mudar ou deixar de lado, e qual seria o próximo passo.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 8
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "O que você temia e o que realmente aconteceu?",
+    "Que direção você segue adiando por medo de ser tarde?",
+    "O que o passo pequeno mostrou que só pensar não mostrava?"
+  ],
+  "leva": "Coragem, aqui, é um passo do tamanho certo. Seja qual for a sua decisão, você tem agora mais informação do que tinha há uma semana."
+};
+
+window.MYNDRA_FLOW["5-3"] = {
+  "resumo": "Um talento parado",
+  "porque": [
+    "Nas semanas anteriores você viu o que dá energia e testou uma direção. Falta olhar para o que você faz bem e deixou de lado.",
+    "Um talento parado não desaparece. Ele espera. Nesta semana você vai chamá-lo de volta, nem que seja por 20 minutos de cada vez."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai escolher algo que faz bem e tem deixado de lado e dedicar a isso três blocos de 20 minutos.",
+    "Pode ser escrever, desenhar, organizar, ensinar, cozinhar, cuidar de plantas, explicar. O que importa é que você já fez bem, ou que as pessoas pedem isso a você. Não precisa virar trabalho nem ser mostrado a ninguém."
+  ],
+  "como": [
+    "Escolha um talento só.",
+    "Reserve três blocos de 20 minutos ao longo da semana.",
+    "Faça sem pensar em resultado nem em quem vai ver.",
+    "Perceba como o corpo e o humor ficam.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Sempre fui boa com plantas e flores, mas larguei quando a rotina apertou. Separei vinte minutos no sábado e montei um arranjo com o que tinha em casa. Dei de presente para uma amiga, que pediu outro. Hoje faço arranjos decorativos para presentear e para decorar a casa.",
+  "dias": [
+    {
+      "titulo": "O que faço bem",
+      "texto": "Liste o que você faz bem, inclusive o que parece simples demais para contar."
+    },
+    {
+      "titulo": "O que pedem a mim",
+      "texto": "Pergunte a duas pessoas: pelo que você me procura? Anote as respostas."
+    },
+    {
+      "titulo": "O talento parado",
+      "texto": "Escolha um da lista e marque três horários de 20 minutos.",
+      "reler": [
+        1,
+        2
+      ]
+    },
+    {
+      "titulo": "Primeiro bloco",
+      "texto": "Vinte minutos. Anote como se sentiu antes e depois."
+    },
+    {
+      "titulo": "Sem bloco",
+      "texto": "Observe se o talento aparece sozinho no dia a dia, em pequenos gestos."
+    },
+    {
+      "titulo": "Segundo bloco",
+      "texto": "Vinte minutos, mudando uma coisa: o lugar, o jeito ou a companhia."
+    },
+    {
+      "titulo": "Terceiro bloco e uma página",
+      "texto": "Faça o terceiro bloco. Depois releia as três semanas e escreva onde esse talento pode ter lugar na sua rotina.",
+      "antes": [
+        {
+          "semana": 1,
+          "dia": 7,
+          "rotulo": "Sua página, da semana 1"
+        },
+        {
+          "semana": 2,
+          "dia": 7,
+          "rotulo": "Sua página, da semana 2"
+        }
+      ],
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 10
+    }
+  ],
+  "refletirTitulo": "Para refletir, com as três semanas por perto",
+  "refletir": [
+    "O que você fazia bem e parou de fazer? Por quê?",
+    "Como o corpo ficou durante esses 20 minutos?",
+    "Onde esse talento poderia aparecer na sua semana, mesmo que pequeno?"
+  ],
+  "leva": "Um talento chamado volta aos poucos. Agora você sabe o que dá energia, que passo cabe na sua vida e o que tem esperado por você."
+};
+
