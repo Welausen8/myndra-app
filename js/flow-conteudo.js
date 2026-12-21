@@ -516,3 +516,260 @@ window.MYNDRA_FLOW["1-7"] = {
   ],
   "leva": "Você não é a mesma de seis semanas atrás, mesmo que a mudança seja silenciosa. O próximo Flow começa quando você quiser."
 };
+
+window.MYNDRA_FLOW["2-1"] = {
+  "resumo": "O que vem primeiro",
+  "abertura": {
+    "lifesense": "No seu Life Sense, Mente Organizada apareceu como uma área que pede atenção. É por ela que você começa.",
+    "outroFlow": "Você já cuidou de outras partes da sua vida por aqui. Agora o olhar vai para o que ocupa a sua cabeça."
+  },
+  "porque": [
+    "Mente Organizada é sobre o que ocupa a sua cabeça e como você decide o que vem primeiro. Tem a conta para pagar, a mensagem sem resposta, o exame para marcar, a ideia que você não quer esquecer.",
+    "Quando tudo fica guardado na memória, cada coisa parece urgente. No fim do dia você fez muito e ainda sente que o principal ficou para depois.",
+    "Este Flow começa com três semanas sobre como você decide. Nesta, você escolhe o que vem primeiro. Na segunda, termina algo que ficou pela metade. Na terceira, resolve uma decisão parada. A lista de agora será a base das outras duas."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai ter tudo o que está pendente em uma lista só e vai experimentar escolher até três prioridades por dia.",
+    "Cada dia leva de 10 a 15 minutos. No domingo você olha a semana inteira."
+  ],
+  "como": [
+    "Escolha um lugar para escrever: o app ou um caderno.",
+    "Escreva do jeito que vier, sem separar por assunto no começo.",
+    "Três é o máximo. Uma também vale.",
+    "O que não for feito volta para a lista, sem bronca.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Minha lista passou de trinta itens. As três de hoje: marcar o dentista, mandar o orçamento e ligar para minha irmã. O resto ficou escrito, e eu parei de repassar tudo na cabeça.",
+  "dias": [
+    {
+      "titulo": "Tudo no papel",
+      "texto": "Escreva tudo o que está pendente, grande ou pequeno, em casa, no trabalho e com você mesma. Não organize ainda."
+    },
+    {
+      "titulo": "Urgente ou importante",
+      "texto": "Releia a lista. Marque com U o que tem prazo e com I o que faz diferença para você. Algumas coisas terão as duas letras, outras nenhuma.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "Três de hoje",
+      "texto": "Antes de abrir as mensagens, escolha até três coisas. No fim do dia, anote o que andou."
+    },
+    {
+      "titulo": "O que pode esperar",
+      "texto": "Escolha três itens que podem ficar para depois, passar para outra pessoa ou sair da lista. Anote o que fará com cada um.",
+      "reler": [
+        2
+      ]
+    },
+    {
+      "titulo": "O que atravessou",
+      "texto": "Escolha as três do dia e perceba o que aparece no meio do caminho. Anote quem ou o que pediu a sua atenção."
+    },
+    {
+      "titulo": "Um lugar só",
+      "texto": "Decida onde a sua lista vai morar: caderno, app ou celular. Passe para lá o que ainda importa.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva: o que mais ocupa você, o que costuma atravessar o seu dia e três prioridades para os próximos.",
+      "reler": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 10
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "O que você chama de urgente e pode esperar?",
+    "O que só está na lista porque alguém espera isso de você?",
+    "O que importa e quase nunca entra no dia?"
+  ],
+  "leva": "A lista não precisa zerar. Se hoje você sabe onde ela está e o que vem primeiro, a cabeça já pode descansar um pouco."
+};
+
+window.MYNDRA_FLOW["2-2"] = {
+  "resumo": "Uma coisa fechada",
+  "porque": [
+    "Na semana passada você tirou as pendências da cabeça. Algumas já tinham começado e pararam no meio: o curso, a gaveta, o documento, a conversa.",
+    "Cada uma continua pedindo um pouco de atenção, mesmo fora da vista. Nesta semana, a ideia é fechar uma, do jeito possível."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai escolher algo que está pela metade e levar até o fim, ou decidir de propósito que não vai continuar.",
+    "Escolha algo que caiba em alguns blocos de 15 minutos."
+  ],
+  "como": [
+    "Escolha uma coisa só.",
+    "Pequena vale.",
+    "Antes de começar, escreva o que quer dizer \"terminado\".",
+    "Pronto não precisa ser perfeito.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Escolhi as fotos da viagem, paradas desde julho. Terminar era separar vinte e mandar para as meninas. Fiz em três pedaços de quinze minutos.",
+  "dias": [
+    {
+      "titulo": "Pela metade",
+      "texto": "Releia a lista da semana 1 e anote tudo o que está começado e parado.",
+      "antes": [
+        {
+          "semana": 1,
+          "dia": 1,
+          "rotulo": "Sua lista, da semana 1"
+        }
+      ]
+    },
+    {
+      "titulo": "A escolhida",
+      "texto": "Escolha uma e escreva o que significa terminar.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "Pedaços pequenos",
+      "texto": "Divida em passos de até 15 minutos e faça o primeiro.",
+      "reler": [
+        2
+      ]
+    },
+    {
+      "titulo": "O que atrapalha",
+      "texto": "Faça mais um passo. Anote o que fez você adiar até aqui."
+    },
+    {
+      "titulo": "Antes de começar outra",
+      "texto": "Se der vontade de começar algo novo, anote a ideia e volte ao que escolheu."
+    },
+    {
+      "titulo": "Fechar",
+      "texto": "Termine. Se não der, escreva o que falta e quando vai fazer.",
+      "reler": [
+        2
+      ]
+    },
+    {
+      "titulo": "O que ficou livre",
+      "texto": "Releia a semana e escreva o que terminou, o que decidiu deixar e como se sente com isso.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 8
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a semana por perto",
+  "refletir": [
+    "O que costuma fazer você parar no meio?",
+    "O que você continua guardando sem vontade de fazer?",
+    "Como foi terminar sem deixar perfeito?"
+  ],
+  "leva": "Deixar de fazer também encerra uma pendência. O que importa é que ela não fique mais esperando uma resposta."
+};
+
+window.MYNDRA_FLOW["2-3"] = {
+  "resumo": "Uma decisão adiada",
+  "porque": [
+    "Você escolheu o que vem primeiro e fechou algo parado. Falta olhar para o que está parado porque ainda não foi decidido.",
+    "Muitas vezes a decisão espera uma certeza que não chega. Enquanto isso, ela volta à cabeça todo dia. Decidir com o que você sabe hoje ajuda a encerrar esse vai e volta."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai escolher uma decisão adiada, olhar para ela com calma e dar o próximo passo.",
+    "Escolha algo do cotidiano. Em decisões grandes, de saúde, dinheiro ou família, vale conversar com quem entende do assunto antes de agir."
+  ],
+  "como": [
+    "Uma decisão só.",
+    "Escreva o que você já sabe.",
+    "Separe o que é fato do que é receio.",
+    "Dê a si mesma um prazo que dê para cumprir.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Fazia dois meses que eu não sabia se continuava no pilates. Escrevi o que sabia: gosto da professora e o horário é ruim. Pedi para trocar o horário e me dei um mês.",
+  "dias": [
+    {
+      "titulo": "O que está parado",
+      "texto": "Anote as decisões que estão voltando à sua cabeça há algum tempo."
+    },
+    {
+      "titulo": "A escolhida",
+      "texto": "Escolha uma e escreva a pergunta em uma frase.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "O que eu sei",
+      "texto": "Escreva o que você já sabe e o que ainda falta saber.",
+      "reler": [
+        2
+      ]
+    },
+    {
+      "titulo": "O que me preocupa",
+      "texto": "O que você teme que aconteça se a escolha não der certo? Daria para voltar atrás?",
+      "reler": [
+        2,
+        3
+      ]
+    },
+    {
+      "titulo": "Dois caminhos",
+      "texto": "Escreva duas ou três opções e o que cada uma pede de você.",
+      "reler": [
+        3,
+        4
+      ]
+    },
+    {
+      "titulo": "Decidir",
+      "texto": "Escolha. Se ainda faltar uma informação, marque o dia em que vai buscar e o dia em que vai decidir.",
+      "reler": [
+        5
+      ]
+    },
+    {
+      "titulo": "Três semanas",
+      "texto": "Releia a lista, o que terminou e a decisão desta semana. O que deixou a sua cabeça mais leve?",
+      "antes": [
+        {
+          "semana": 1,
+          "dia": 7,
+          "rotulo": "Sua página, da semana 1"
+        },
+        {
+          "semana": 2,
+          "dia": 7,
+          "rotulo": "O que ficou livre, da semana 2"
+        }
+      ],
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 10
+    }
+  ],
+  "refletirTitulo": "Para refletir, com as três semanas por perto",
+  "refletir": [
+    "O que você percebeu sobre o seu jeito de decidir?",
+    "Quando você adia, quem ou o que acaba decidindo por você?",
+    "O que dessas três semanas você quer manter?"
+  ],
+  "leva": "Nem toda escolha parece certa na hora. Agora você tem um jeito de olhar para a próxima sem guardar tudo só na cabeça."
+};
+
