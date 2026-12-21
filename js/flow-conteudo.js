@@ -2522,7 +2522,7 @@ window.MYNDRA_FLOW["4-1"] = {
   "porque": [
     "Conexão Ampliada é sobre a sua relação com algo maior do que a rotina do dia: pode ser fé, natureza, arte, o silêncio ou uma pergunta que você carrega. Cada uma vive isso do seu jeito, e nenhum jeito é o certo.",
     "Quando a vida está cheia de tarefas e de barulho, é comum fazer tudo certo e sentir que falta alguma coisa. Muitas vezes falta um espaço para escutar.",
-    "Este Flow começa com três semanas sobre escutar. Nesta, você abre um espaço de silêncio. Na segunda, presta atenção na intuição. Na terceira, olha para o que dá sentido ao seu dia."
+    "Este Flow começa com três semanas sobre escutar. Nesta, você abre um espaço de silêncio. Na segunda, presta atenção na intuição. Na terceira, olha para aquilo em que confia."
   ],
   "tarefa": [
     "Até o próximo domingo, você vai reservar 10 minutos por dia de silêncio: sem celular, sem música, sem podcast e sem tarefa.",
