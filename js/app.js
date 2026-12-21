@@ -322,7 +322,7 @@
   var bodyAberto = false, bodyDe = null, admAcesso = false;
   async function verBody(user) {
     if (bodyDe === user.id) return;
-    var pago = await sb.from("acessos_flow").select("tipo").eq("status", "ativo").eq("tipo", "pago").limit(1);
+    var pago = await sb.from("acessos_flow").select("tipo").in("status", ["ativo", "concluido"]).eq("tipo", "pago").limit(1);
     var adm = await sb.rpc("sou_administradora");
     admAcesso = adm.data === true;
     bodyAberto = !!((pago.data && pago.data.length) || admAcesso);
@@ -372,6 +372,10 @@
 
     var ra = await sb.from("acessos_flow").select("macrofase_id,tipo,inicio_em").eq("status", "ativo").order("inicio_em", { ascending: true }).limit(1).maybeSingle();
     out.acesso = ra.data;
+    if (!ra.data) {
+      var rc = await sb.from("acessos_flow").select("id").eq("status", "concluido").limit(1);
+      out.temConcluido = !!(rc.data && rc.data.length);
+    }
 
     var hoje = hojeISO();
     var rh = await sb.from("corpo_registros").select("dia_nivel").eq("data", hoje).maybeSingle();
@@ -433,23 +437,36 @@
     return '<div class="topo-flow"><div><div class="rotulo">' + esc(rotulo) + '</div><h1 class="titulo-pg">' + esc(titulo) + '</h1><span class="selo-fase">' + (a * 2 + f + 1) + ". " + esc(FASES[a][f]) + "</span></div>" + mandala(a, f) + "</div>";
   }
 
-  async function telaFlow(user) {
+  // sem Flow ativo: quem nunca começou escolhe o gratuito; quem já fez algum escolhe o próximo
+  async function destinoSemFlow() {
+    var r = await sb.from("acessos_flow").select("id").eq("status", "concluido").limit(1);
+    return r.data && r.data.length ? "#/proximo" : "#/escolher";
+  }
+
+  async function telaFlow(user, macroVer) {
     telaCarregando();
-    var ra = await sb.from("acessos_flow").select("macrofase_id,tipo,inicio_em").eq("status", "ativo").order("inicio_em", { ascending: true }).limit(1).maybeSingle();
-    if (!ra.data) { location.hash = "#/escolher"; return; }
+    var ra = macroVer
+      ? await sb.from("acessos_flow").select("macrofase_id,tipo,inicio_em,status").eq("macrofase_id", macroVer).in("status", ["ativo", "concluido"]).maybeSingle()
+      : await sb.from("acessos_flow").select("macrofase_id,tipo,inicio_em,status").eq("status", "ativo").order("inicio_em", { ascending: true }).limit(1).maybeSingle();
+    if (!ra.data) { location.hash = macroVer ? "#/flow" : await destinoSemFlow(); return; }
+    var revendo = !!macroVer && ra.data.status === "concluido";
+    if (macroVer && !revendo) { location.hash = "#/flow"; return; }
+    var concl = await sb.from("acessos_flow").select("macrofase_id,inicio_em").eq("status", "concluido").order("inicio_em", { ascending: true });
+    var concluidos = (concl.data || []).filter(function (x) { return x.macrofase_id !== ra.data.macrofase_id; });
     var foco = FOCOS.filter(function (f) { return f.id === ra.data.macrofase_id; })[0] || FOCOS[0];
     var dias = Math.max(0, diasEntre(dataLocalISO(ra.data.inicio_em), hojeISO()));
-    var semana = Math.floor(dias / 7) + 1;
-    var gratis = ra.data.tipo === "gratuito" && !admAcesso;
+    var semana = revendo ? 99 : Math.floor(dias / 7) + 1;
+    var gratis = !revendo && ra.data.tipo === "gratuito" && !admAcesso;
     var limite = gratis ? SEMANAS_GRATIS : 6;
     var registros = 0;
-    if (semana <= limite) {
+    var pre = revendo ? "#/flow/m/" + ra.data.macrofase_id + "/semana/" : "#/flow/semana/";
+    if (!revendo && semana <= limite) {
       var rr = await sb.from("rituals_semanas").select("numero").eq("macrofase_id", ra.data.macrofase_id).order("numero", { ascending: true }).limit(semana);
       var atual = rr.data && rr.data.length ? rr.data[rr.data.length - 1] : null;
       if (atual) { var rd = await sb.rpc("dias_com_registro", { p_semana: atual.numero }); registros = rd.data || 0; }
     }
     var escritosPorSemana = {};
-    for (var w = 1; w <= (admAcesso ? 6 : Math.min(semana, limite)); w++) {
+    for (var w = 1; w <= (admAcesso || revendo ? 6 : Math.min(semana, limite)); w++) {
       if (!window.MYNDRA_FLOW[foco.id + "-" + w]) continue;
       var ds = await dadosSemana(foco.id, w);
       if (ds) escritosPorSemana[w] = diasEscritos(ds.textos);
@@ -471,7 +488,7 @@
         var escritos = escritosPorSemana[n] || 0;
         if (escritos) miolo = miolo.replace('<span class="lt-sub">' + esc(sub), '<span class="lt-sub">' + esc(escritos === 1 ? "1 dia escrito" : escritos + " dias escritos"));
         if (estado !== "atual") miolo += '<span class="lt-seta" aria-hidden="true">›</span>';
-        return '<div class="lt-item"><span class="lt-no ' + estado + '">' + (estado === "feita" ? certo : "") + '</span><a class="lt-cartao ' + estado + '" href="#/flow/semana/' + n + '">' + miolo + "</a></div>";
+        return '<div class="lt-item"><span class="lt-no ' + estado + '">' + (estado === "feita" ? certo : "") + '</span><a class="lt-cartao ' + estado + '" href="' + pre + n + '">' + miolo + "</a></div>";
       }
       return '<div class="lt-item"><span class="lt-no ' + estado + '">' + (estado === "feita" ? certo : "") + "</span>" +
         (estado === "atual" ? '<a class="lt-cartao ' + estado + '" href="#/ritual">' + miolo + "</a>" : '<div class="lt-cartao ' + estado + '">' + miolo + "</div>") + "</div>";
@@ -482,15 +499,21 @@
     }).join("");
     var reflexao = '<div class="lt-item"><span class="lt-no reflexao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg></span>' +
       (function () {
-        var abre = !gratis && window.MYNDRA_FLOW[foco.id + "-7"] && (semana >= 7 || admAcesso);
+        var abre = !gratis && window.MYNDRA_FLOW[foco.id + "-7"] && (semana >= 7 || admAcesso || revendo);
         var corpo = '<span class="lt-txt"><span class="lt-rot">Semana 7 · Reflexão</span><span class="lt-nome">Integração</span><span class="lt-sub">' + (gratis ? "Faz parte do Myndra365" : (abre ? "Olhar para trás" : "Chega depois da semana 6")) + "</span></span>" + (abre ? '<span class="lt-seta" aria-hidden="true">›</span>' : "");
-        return abre ? '<a class="lt-cartao" href="#/flow/semana/7">' + corpo + "</a></div>" : '<div class="lt-cartao futura">' + corpo + "</div></div>";
+        return abre ? '<a class="lt-cartao" href="' + pre + '7">' + corpo + "</a></div>" : '<div class="lt-cartao futura">' + corpo + "</div></div>";
       })();
     app.innerHTML =
       '<main class="tela" style="' + corDoFlow(foco.id) + '">' + cabecalhoMarca() +
-      '<div style="margin-top:22px">' + topoFlow(foco.id, Math.min(semana, limite), "Seu primeiro Life Flow", foco.nome) + "</div>" +
-      '<p class="suave" style="margin-top:8px;font-size:14.5px">' + (gratis ? "Três semanas gratuitas, uma de cada vez, com o Life Flow e o Life Ritual." : "Seis semanas, uma de cada vez, e uma semana final para olhar para trás.") + "</p>" +
+      (revendo ? '<a class="voltar" href="#/flow">' + svgi('<path d="m15 18-6-6 6-6"></path>') + "Voltar ao meu Flow de agora</a>" : "") +
+      '<div style="margin-top:22px">' + topoFlow(foco.id, Math.min(semana, limite), revendo ? "Flow concluído" : (concluidos.length ? "Seu Life Flow de agora" : "Seu primeiro Life Flow"), foco.nome) + "</div>" +
+      '<p class="suave" style="margin-top:8px;font-size:14.5px">' + (revendo ? "Você concluiu este Flow. Pode reler tudo o que escreveu, sem alterar nada." : gratis ? "Três semanas gratuitas, uma de cada vez, com o Life Flow e o Life Ritual." : "Seis semanas, uma de cada vez, e uma semana final para olhar para trás.") + "</p>" +
       '<div class="linha-tempo">' + itens + reflexao + "</div>" +
+      (!revendo && !gratis && (semana >= 8 || admAcesso) ? '<div class="card"><div class="rotulo">Quando você quiser</div><h2>Qual vem agora?</h2><p class="suave" style="margin-top:8px">' + (semana >= 8 ? "Este Flow chegou ao fim. O que você escreveu fica guardado, e o próximo só começa quando você decidir." : "Para a administradora: abre a escolha do próximo Flow.") + '</p><a class="btn" href="#/proximo" style="display:block;text-align:center;text-decoration:none;margin-top:12px">Escolher o próximo Flow</a></div>' : "") +
+      (!revendo && concluidos.length ? '<div class="card"><div class="rotulo">Flows que você já fez</div>' + concluidos.map(function (x) {
+        var f2 = FOCOS.filter(function (f) { return f.id === x.macrofase_id; })[0];
+        return f2 ? '<a class="lt-cartao" href="#/flow/m/' + f2.id + '" style="display:flex;margin-top:8px"><span class="lt-txt"><span class="lt-nome">' + esc(f2.nome) + '</span><span class="lt-sub">Reler o que você escreveu</span></span><span class="lt-seta" aria-hidden="true">›</span></a>' : "";
+      }).join("") + "</div>" : "") +
       (gratis ? '<div class="nota-areia">' + (semana > limite ? "As suas três semanas gratuitas foram concluídas." : "Quando as três semanas terminarem, você decide se o Myndra365 é para você.") + " O que você viveu fica guardado.</div>" : "") +
       '<p class="bordao">Todas estamos em movimento, cada uma na sua semana.</p></main>' + abas("flow");
     window.scrollTo(0, 0);
@@ -524,26 +547,36 @@
     return n;
   }
 
-  async function telaFlowSemana(user, n) {
+  async function telaFlowSemana(user, n, macroVer) {
     telaCarregando();
-    var ra = await sb.from("acessos_flow").select("macrofase_id,tipo,inicio_em").eq("status", "ativo").order("inicio_em", { ascending: true });
-    if (!ra.data || !ra.data.length) { location.hash = "#/escolher"; return; }
+    var ra = macroVer
+      ? await sb.from("acessos_flow").select("macrofase_id,tipo,inicio_em,status").eq("macrofase_id", macroVer).eq("status", "concluido")
+      : await sb.from("acessos_flow").select("macrofase_id,tipo,inicio_em,status").eq("status", "ativo").order("inicio_em", { ascending: true });
+    if (!ra.data || !ra.data.length) { location.hash = macroVer ? "#/flow" : await destinoSemFlow(); return; }
     var acesso = ra.data[0];
     var macro = acesso.macrofase_id;
+    var revendo = !!macroVer;
+    var voltaPara = revendo ? "#/flow/m/" + macro : "#/flow";
     var c = window.MYNDRA_FLOW[macro + "-" + n];
     var dias = Math.max(0, diasEntre(dataLocalISO(acesso.inicio_em), hojeISO()));
-    var semana = Math.floor(dias / 7) + 1;
-    if (!c || (!admAcesso && (n > semana || (acesso.tipo === "gratuito" && n > SEMANAS_GRATIS)))) { location.hash = "#/flow"; return; }
+    var semana = revendo ? 99 : Math.floor(dias / 7) + 1;
+    if (!c || (!revendo && !admAcesso && (n > semana || (acesso.tipo === "gratuito" && n > SEMANAS_GRATIS)))) { location.hash = voltaPara; return; }
     var foco = FOCOS.filter(function (f) { return f.id === macro; })[0];
     var sem = await dadosSemana(macro, n);
     if (!sem) {
-      app.innerHTML = '<main class="tela">' + cabecalhoMarca() + '<p class="suave" style="margin-top:24px">Não consegui abrir a sua semana agora. Confira a internet e tente de novo.</p><a class="voltar" href="#/flow">Voltar ao Life Flow</a></main>' + abas("flow");
+      app.innerHTML = '<main class="tela">' + cabecalhoMarca() + '<p class="suave" style="margin-top:24px">Não consegui abrir a sua semana agora. Confira a internet e tente de novo.</p><a class="voltar" href="' + voltaPara + '">Voltar ao Life Flow</a></main>' + abas("flow");
       return;
     }
     var textos = sem.textos;
     function ler(campo) { return textos[campo] || ""; }
     var diaHoje = n === semana ? (dias % 7) + 1 : 0;
     var paginaTres = "";
+    function cartaoJournal(arq, microfase, texto) {
+      return '<div class="card journal-card"><div class="rotulo">Life Journal · ' + esc(microfase) + '</div>' +
+        '<p class="lin">' + esc(texto) + '</p>' +
+        '<button type="button" class="btn" id="baixar-journal" data-arq="' + arq + '" data-nome="Life Journal ' + esc(microfase.normalize("NFD").replace(/[\u0300-\u036f]/g, "")) + '.pdf" style="margin-top:12px;width:100%">Baixar o Journal em PDF</button>' +
+        '<p class="msg" id="msg-journal" role="status" style="margin-top:8px"></p></div>';
+    }
     if (n === 3 && macro === 1) {
       var s1 = await dadosSemana(macro, 1), s2 = await dadosSemana(macro, 2);
       var blocos = [
@@ -553,15 +586,16 @@
       }).join("");
       paginaTres = '<div class="card pag-tres"><div class="rotulo">A sua página das três semanas</div><p class="suave" style="margin:6px 0 4px">Com as suas palavras, para guardar.</p>' +
         (blocos || '<p class="reler-t">Quando você escrever o retrato, os valores e o nome do padrão, eles aparecem aqui.</p>') + "</div>" +
-        '<div class="card journal-card"><div class="rotulo">Life Journal · Identidade e Essência</div>' +
-          '<p class="lin">Para imprimir e desenhar o que você escreveu no app, com a roda do agora, a linha da energia e a carta para a sua reação. São 9 páginas, em A4.</p>' +
-          '<button type="button" class="btn" id="baixar-journal" data-arq="1-1.pdf" style="margin-top:12px;width:100%">Baixar o Journal em PDF</button>' +
-          '<p class="msg" id="msg-journal" role="status" style="margin-top:8px"></p></div>' +
+        cartaoJournal("1-1.pdf", "Identidade e Essência", "Para imprimir e desenhar o que você escreveu no app, com a roda do agora, a linha da energia e a carta para a sua reação. São 9 páginas, em A4.") +
         (acesso.tipo === "gratuito" && !admAcesso ? '<div class="card convite"><div class="rotulo">Se quiser continuar</div>' +
           '<p class="lin">Você passou três semanas olhando para quem é hoje, para o que importa e para o que se repete. O que você escreveu fica guardado na sua conta.</p>' +
           '<p class="lin">As próximas três semanas, o Ciclo Emocional Consciente, olham para o que você sente, para a pausa antes de responder e para os limites. Fazem parte do Myndra365, que também abre os outros cinco Flows.</p>' +
           '<p class="suave" style="margin-top:8px">Sem pressa. Esta página continua sua, seguindo ou não.</p>' +
           (CONVITE_URL ? '<a class="btn" href="' + CONVITE_URL + '" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:14px">Conhecer o Myndra365</a>' : "") + "</div>" : "");
+    }
+
+    if (macro === 1 && n >= 4 && n <= 6) {
+      paginaTres = cartaoJournal("1-2.pdf", "Ciclo Emocional Consciente", "Para imprimir e desenhar o que você escreveu no app, com a palavra de cada dia, o desenho da pausa e a frase do seu limite. São 9 páginas, em A4.");
     }
 
     var rp = await sb.from("perfis").select("prioridade_1,prioridade_2").eq("id", user.id).maybeSingle();
@@ -599,12 +633,13 @@
         (d.reler ? '<div class="reler" data-reler="' + d.reler.join(",") + '"></div>' : "") +
         '<textarea class="campo-obs" data-campo="d' + k + '" rows="' + (d.linhas || 5) + '" aria-label="Seu texto do dia ' + k + '" placeholder="Escreva aqui...">' + esc(ler("d" + k)) + "</textarea>" +
         '<label for="p' + n + "-" + k + '">Hoje eu percebi...</label><input type="text" id="p' + n + "-" + k + '" data-campo="p' + k + '" value="' + esc(ler("p" + k)) + '">' +
-        (k === 7 ? '<section class="subir"><div class="rotulo">' + esc(c.refletirTitulo || "Para refletir, com o retrato pronto") + '</div>' + c.refletir.map(function (t) { return '<p class="lin">' + esc(t) + "</p>"; }).join("") + "</section>" + blocoImagens() : "") + "</div></details>";
+        (k === 7 ? '<section class="subir"><div class="rotulo">' + esc(c.refletirTitulo || "Para refletir, com o retrato pronto") + '</div>' + c.refletir.map(function (t) { return '<p class="lin">' + esc(t) + "</p>"; }).join("") + "</section>" + (revendo ? "" : blocoImagens()) : "") + "</div></details>";
     }).join("");
 
     app.innerHTML =
       '<main class="tela" style="' + corDoFlow(macro) + '">' + cabecalhoMarca() +
-      '<a class="voltar" href="#/flow">' + svgi('<path d="m15 18-6-6 6-6"></path>') + "Voltar ao Life Flow</a>" +
+      '<a class="voltar" href="' + voltaPara + '">' + svgi('<path d="m15 18-6-6 6-6"></path>') + "Voltar ao Life Flow</a>" +
+      (revendo ? '<div class="nota-areia" style="margin-top:14px">Você está relendo um Flow concluído. Dá para ler tudo, mas não para alterar.</div>' : "") +
       '<div style="margin-top:18px">' + topoFlow(macro, n, foco.nome + " · Semana " + n, foco.semanas[n - 1] || "Integração") + "</div>" +
       (abertura ? '<div class="nota-areia" style="margin-top:14px">' + esc(abertura) + "</div>" : "") +
       secao("Por que olhar para isso", ps(c.porque), true) +
@@ -642,7 +677,7 @@
         var blob = await resp.blob();
         var href = URL.createObjectURL(blob);
         var a = document.createElement("a");
-        a.href = href; a.download = "Life Journal Identidade e Essencia.pdf";
+        a.href = href; a.download = bj.dataset.nome || "Life Journal.pdf";
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(href); }, 60000);
         msgj.textContent = "";
@@ -662,6 +697,7 @@
     }
     app.querySelectorAll("[data-campo]").forEach(function (campo) {
       var bloco = campo.closest(".dia-flow"), k = Number(bloco.dataset.dia);
+      if (revendo) { campo.readOnly = true; return; }
       campo.addEventListener("input", function () {
         textos[campo.dataset.campo] = campo.value;
         bloco.querySelector(".dia-ok").textContent = diaEscrito(textos, k) ? (k === diaHoje ? " · " : "") + "Escrito" : "";
@@ -1553,7 +1589,7 @@
   async function telaRitual(user) {
     telaCarregando();
     var ra = await sb.from("acessos_flow").select("macrofase_id,tipo,inicio_em").eq("status", "ativo").order("inicio_em", { ascending: true }).limit(1).maybeSingle();
-    if (!ra.data) { location.hash = "#/escolher"; return; }
+    if (!ra.data) { location.hash = await destinoSemFlow(); return; }
     var dias = Math.max(0, diasEntre(dataLocalISO(ra.data.inicio_em), hojeISO()));
     var semana = Math.floor(dias / 7) + 1;
     if (ra.data.tipo === "gratuito" && !admAcesso && semana > SEMANAS_GRATIS) { location.hash = "#/inicio"; return; }
@@ -1686,6 +1722,78 @@
     });
   }
 
+  /* ---------- Life Flow: qual vem agora? ---------- */
+  async function telaProximo(user) {
+    telaCarregando();
+    var rs = await sb.from("acessos_flow").select("macrofase_id,tipo,status,inicio_em").in("status", ["ativo", "concluido"]).order("inicio_em", { ascending: true });
+    var linhas = rs.data || [];
+    var rp = await sb.from("perfis").select("prioridade_1,prioridade_2").eq("id", user.id).maybeSingle();
+    var p1 = rp.data ? rp.data.prioridade_1 : null, p2 = rp.data ? rp.data.prioridade_2 : null;
+    var ativa = linhas.filter(function (x) { return x.status === "ativo"; })[0];
+    var temPago = linhas.some(function (x) { return x.tipo === "pago"; });
+    if (!linhas.length) { location.hash = "#/escolher"; return; }
+    if (!admAcesso && !temPago) { location.hash = "#/flow"; return; }
+    if (ativa && !admAcesso) {
+      var semAtiva = Math.floor(Math.max(0, diasEntre(dataLocalISO(ativa.inicio_em), hojeISO())) / 7) + 1;
+      if (semAtiva < 8) { location.hash = "#/flow"; return; }
+    }
+    var feitos = linhas.map(function (x) { return x.macrofase_id; });
+    var opcoes = FOCOS.filter(function (f) { return feitos.indexOf(f.id) < 0; });
+    var pendentes = opcoes.filter(function (f) { return f.id === p1 || f.id === p2; });
+    var demais = opcoes.filter(function (f) { return pendentes.indexOf(f) < 0; });
+    function cartao(f, destaque) {
+      var pronto = !!window.MYNDRA_FLOW[f.id + "-1"];
+      var travado = !pronto && !admAcesso;
+      return '<button type="button" class="foco' + (destaque ? " foco-prioridade" : "") + (travado ? " foco-travado" : "") + '" data-id="' + f.id + '"' + (travado ? " disabled" : "") + ">" +
+        (destaque ? '<span class="tag">Ficou pendente no seu mapa</span>' : "") +
+        (!pronto ? '<span class="tag tag-cinza">Em preparação</span>' : "") +
+        '<span class="foco-nome">' + esc(f.nome) + "</span>" +
+        '<span class="foco-sem">' + esc(f.semanas.slice(0, 3).join(" · ")) + "</span></button>";
+    }
+    app.innerHTML =
+      '<main class="tela">' + cabecalhoMarca() +
+      '<a class="voltar" href="#/flow">' + svgi('<path d="m15 18-6-6 6-6"></path>') + "Voltar ao Life Flow</a>" +
+      '<h1 class="saudacao" style="font-size:28px;margin-top:14px">Qual vem agora?</h1>' +
+      '<p class="suave saudacao-sub">Você escolhe qual e quando. Um Flow de cada vez, e o que você escreveu nos outros fica guardado para reler.</p>' +
+      (pendentes.length ? '<div class="focos">' + pendentes.map(function (f) { return cartao(f, true); }).join("") + "</div>" : "") +
+      (demais.length ? (pendentes.length ? '<p class="suave" style="margin:18px 2px 8px;font-size:14px">Ou outro, se fizer mais sentido agora.</p>' : "") + '<div class="focos">' + demais.map(function (f) { return cartao(f, false); }).join("") + "</div>" : "") +
+      (!opcoes.length ? '<p class="suave" style="margin-top:18px">Você já passou pelos seis Flows. O que você escreveu continua guardado para reler.</p>' : "") +
+      '<p class="bordao">Estamos juntas, mas cada uma na sua semana.</p>' +
+      '<p id="msg" class="msg" role="status"></p>' +
+      '<a class="sair" href="#/flow" style="display:block;text-align:center">Voltar</a></main>' + abas("flow") +
+      '<div id="confirma" class="folha" hidden></div>';
+
+    app.querySelectorAll(".foco:not([disabled])").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var f = FOCOS.filter(function (x) { return x.id === Number(b.dataset.id); })[0];
+        var folha = document.getElementById("confirma");
+        folha.innerHTML =
+          '<div class="folha-caixa" role="dialog" aria-modal="true">' +
+          '<div class="rotulo">Sua escolha</div><h2>' + esc(f.nome) + "</h2>" +
+          '<p class="suave" style="margin-top:8px">Você começa hoje. São seis semanas, uma de cada vez, no seu tempo.</p>' +
+          '<button class="btn" id="ok" type="button">Começar este Flow</button>' +
+          '<button class="btn btn-sec" id="volta" type="button">Voltar</button>' +
+          '<p id="msg2" class="msg" role="status"></p></div>';
+        folha.hidden = false;
+        document.getElementById("volta").addEventListener("click", function () { folha.hidden = true; });
+        document.getElementById("ok").addEventListener("click", async function () {
+          var ok = document.getElementById("ok"), m = document.getElementById("msg2");
+          ok.disabled = true; m.className = "msg"; m.textContent = "Preparando suas semanas...";
+          var r = await sb.rpc("iniciar_proximo_flow", { p_macrofase: f.id });
+          if (r.error) {
+            ok.disabled = false; m.className = "msg erro";
+            m.textContent = /Termine o Flow/i.test(r.error.message || "") ? "Este Flow ainda está em andamento. O próximo abre quando ele terminar."
+              : /já fez|Myndra365|liberar/i.test(r.error.message || "") ? r.error.message
+              : "Não consegui concluir agora. Tente de novo em instantes.";
+            return;
+          }
+          location.hash = "#/flow";
+        });
+      });
+    });
+    window.scrollTo(0, 0);
+  }
+
   /* ---------- Boas-vindas: primeiro nome ---------- */
   function telaNome(user) {
     app.innerHTML =
@@ -1728,6 +1836,11 @@
         '<div class="card"><div class="rotulo">Life Flow</div><h2>As suas três semanas gratuitas foram concluídas</h2>' +
         '<p class="suave" style="margin-top:8px">O que você viveu fica guardado. As próximas semanas fazem parte do Myndra365.</p>' +
         '<a class="btn" href="#/flow" style="display:block;text-align:center;text-decoration:none">Rever o meu Life Flow</a></div>';
+    } else if (!d.acesso && d.temConcluido) {
+      cartaoRitual =
+        '<div class="card"><div class="rotulo">Life Flow</div><h2>Qual vem agora?</h2>' +
+        '<p class="suave" style="margin-top:8px">O que você escreveu fica guardado. O próximo Flow só começa quando você escolher.</p>' +
+        '<a class="btn" href="#/proximo" style="display:block;text-align:center;text-decoration:none">Escolher o próximo Flow</a></div>';
     } else if (!d.acesso) {
       cartaoRitual =
         '<div class="card"><div class="rotulo">Life Ritual</div><h2>Seu Ritual começa quando você escolher seu Flow</h2>' +
@@ -1799,7 +1912,10 @@
     if (r === "escolher") return telaEscolherFlow(usuario);
     if (r === "ritual") return telaRitual(usuario);
     if (r === "flow") return telaFlow(usuario);
-    if (/^flow\/semana\/[1-6]$/.test(r)) return telaFlowSemana(usuario, Number(r.split("/")[2]));
+    if (r === "proximo") return telaProximo(usuario);
+    var mm = r.match(/^flow\/m\/([1-6])(?:\/semana\/([1-7]))?$/);
+    if (mm) return mm[2] ? telaFlowSemana(usuario, Number(mm[2]), Number(mm[1])) : telaFlow(usuario, Number(mm[1]));
+    if (/^flow\/semana\/[1-7]$/.test(r)) return telaFlowSemana(usuario, Number(r.split("/")[2]));
     if (r === "body/sintomas") return telaSintomas(usuario);
     if (r === "body/todas") return telaTodas(usuario);
     if (r === "body/habitos") return telaHabitos(usuario);
