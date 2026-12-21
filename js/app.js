@@ -225,9 +225,30 @@
       '<div class="card"><div class="rotulo">Suporte</div><h2>Fale com a Myndra</h2><p class="suave" style="margin-top:6px">Dúvidas sobre o acesso ou sobre uma imagem do Life Bloom.</p><a class="btn btn-sec" href="#/suporte" style="display:block;text-align:center;text-decoration:none">Escrever para a Myndra</a></div>' +
       '<div class="card" id="cartao-senha"></div>' +
       '<div class="card"><div class="rotulo">Privacidade</div><h2>Seus dados são seus</h2>' +
-      '<p class="suave" style="margin-top:6px">O que você escreve e o que registra no Life Body só você vê. As imagens que você compartilha em Life Bloom aparecem para as outras mulheres depois de aprovadas. Em breve você poderá escolher, de forma anônima e sempre começando desligado, se quer ajudar a Myndra a entender melhor como o app é usado.</p></div>' +
+      '<p class="suave" style="margin-top:6px">O que você escreve e o que registra no Life Body só você vê. As imagens que você compartilha em Life Bloom aparecem para as outras mulheres depois de aprovadas. Em breve você poderá escolher, de forma anônima e sempre começando desligado, se quer ajudar a Myndra a entender melhor como o app é usado.</p>' +
+      '<button type="button" class="btn btn-sec" id="apagar-body" style="margin-top:14px;width:100%">Apagar meu histórico do Life Body</button><p id="apagar-msg" class="suave" role="status" aria-live="polite" style="margin-top:10px"></p></div>' +
       '<button class="sair" id="sair">Sair da conta</button></main>' + abas("perfil");
     document.getElementById("sair").addEventListener("click", sair);
+    document.getElementById("apagar-body").addEventListener("click", function () {
+      var gatilho = this;
+      var ov = document.createElement("div");
+      ov.className = "modal-ov";
+      ov.innerHTML = '<div class="modal-cx" role="alertdialog" aria-modal="true" aria-labelledby="mdl-t"><h2 id="mdl-t">Apagar histórico do Life Body</h2>' +
+        '<p>Ao confirmar, todos os seus registros do Life Body serão apagados e não poderão ser recuperados. O resto da sua conta continua como está.</p>' +
+        '<button type="button" class="btn" id="mdl-ok">Apagar tudo</button><button type="button" class="btn btn-sec" id="mdl-no">Cancelar</button><p class="suave" id="mdl-er" role="alert"></p></div>';
+      document.body.appendChild(ov);
+      function fechar() { ov.remove(); gatilho.focus(); }
+      document.getElementById("mdl-no").focus();
+      document.getElementById("mdl-no").addEventListener("click", fechar);
+      ov.addEventListener("click", function (e) { if (e.target === ov) fechar(); });
+      document.getElementById("mdl-ok").addEventListener("click", async function () {
+        var b = this; b.disabled = true; b.textContent = "Apagando...";
+        var r = await sb.rpc("apagar_historico_body");
+        if (r.error) { b.disabled = false; b.textContent = "Apagar tudo"; document.getElementById("mdl-er").textContent = "Não foi possível apagar agora. Tente de novo em instantes."; return; }
+        ov.remove();
+        document.getElementById("apagar-msg").textContent = "Registros apagados";
+      });
+    });
 
     sb.rpc("sou_administradora").then(function (r) {
       var ca = document.getElementById("cartao-aprovar");
