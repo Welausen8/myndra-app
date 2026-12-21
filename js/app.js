@@ -1533,10 +1533,6 @@
       '<div class="lista-body">' +
       linkBody("resumo", '<path d="M3 3v18h18"></path><path d="m7 15 4-4 3 3 5-6"></path>', "Meu histórico", "Humor e sintomas, por semana ou mês") +
       linkBody("guia", '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6M9 13h6M9 17h6"></path>', "Guia de consulta", "Um resumo para abrir durante a consulta") + "</div>" +
-      '<h2 class="titulo-sec">Para acompanhar e levar à consulta</h2>' +
-      '<div class="lista-body">' +
-      linkBody("resumo", '<path d="M3 3v18h18"></path><path d="m7 15 4-4 3 3 5-6"></path>', "Meu histórico", "Humor e sintomas, por semana ou mês") +
-      linkBody("guia", '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6M9 13h6M9 17h6"></path>', "Guia de consulta", "Um resumo para abrir durante a consulta") + "</div>" +
       '<a class="todas" href="#/body/todas">Todas as funcionalidades ' + SETA + "</a>" +
       '<p class="bordao">Observar já é cuidar.</p>' + avisoCuidado() + '</main>' + abas("body") +
       '<div class="folha" id="folha-pers" hidden><div class="folha-caixa"><h2 class="titulo-sec" style="margin:0">Minha rotina</h2><p class="suave pequeno" style="margin-top:6px">Toque para marcar o que você quer ter à mão. Cada item marcado aparece no painel. O resto continua em "Todas as funcionalidades", e nada do que você registrou se perde.</p><button type="button" class="link-lav pers-todas" id="pers-todas">Marcar ou desmarcar todas</button>' +
