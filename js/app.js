@@ -1595,7 +1595,7 @@
     if (ra.data.tipo === "gratuito" && !admAcesso && semana > SEMANAS_GRATIS) { location.hash = "#/inicio"; return; }
     var rr = await sb.from("rituals_semanas").select("*").eq("macrofase_id", ra.data.macrofase_id).order("numero", { ascending: true }).limit(Math.min(semana, 7));
     var r = rr.data && rr.data.length ? rr.data[rr.data.length - 1] : null;
-    if (!r) { location.hash = "#/inicio"; return; }
+    if (!r || (Array.isArray(r.itens) && r.itens.length)) { location.hash = "#/inicio"; return; }
 
     function secao(titulo, corpo, aberta) {
       if (!corpo) return "";
@@ -1853,6 +1853,48 @@
   }
 
   /* ---------- Inicio ---------- */
+  /* itens do Life Ritual (Assistir, Ouvir, Aroma, Provar, gesto, Ler, Life Lab) */
+  var ICONES_RIT = {
+    assistir: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M9 21h6M12 17v4"/><path d="M10.5 9.5l4 2-4 2z"/></svg>',
+    ouvir: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>',
+    aroma: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 3 4 4.6 4 8a4 4 0 0 1-8 0c0-3.4 2-5 4-8z"/><path d="M8 21h8"/><path d="M12 15v6"/></svg>',
+    provar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14a0 0 0 0 1 0 0 7 7 0 0 1-7 7 7 7 0 0 1-7-7z"/><path d="M9 8c0-1.2 1-1.6 1-3M13 8c0-1.2 1-1.6 1-3"/></svg>',
+    gesto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>',
+    ler: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg>',
+    lab: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></svg>'
+  };
+  function ritualItensHtml(r) {
+    var itens = Array.isArray(r && r.itens) ? r.itens : [];
+    function cartao(tipo, rotulo, tag, textoLink, rel) {
+      var it = itens.filter(function (x) { return x.k === tipo; })[0];
+      if (!it || (tipo === "ler" && !it.u)) return "";
+      return '<div class="rit-cartao rit-' + tipo + '"><span class="rit-ic" aria-hidden="true">' + ICONES_RIT[tipo] + "</span>" +
+        '<div class="rit-rot">' + esc(rotulo) + "</div>" +
+        (tag ? '<span class="rit-tag">' + esc(tag) + "</span>" : "") +
+        '<div class="rit-tit">' + esc(it.t) + "</div>" +
+        (it.d ? '<p class="rit-txt">' + esc(it.d) + "</p>" : "") +
+        (it.u ? '<a class="rit-link" href="' + esc(it.u) + '" target="_blank" rel="' + (rel || "noopener") + '">' + esc(textoLink) + " ›</a>" : "") + "</div>";
+    }
+    var lab = itens.filter(function (x) { return x.k === "lab"; }).slice(0, 3);
+    var labHtml = lab.map(function (it) {
+      return '<div class="rit-cartao rit-lab"><span class="rit-ic" aria-hidden="true">' + ICONES_RIT.lab + '</span><div class="rit-rot">Life Lab</div>' +
+        '<div class="rit-tit">' + esc(it.t) + "</div>" + (it.d ? '<p class="rit-txt">' + esc(it.d) + "</p>" : "") +
+        (it.u ? '<a class="rit-link" href="' + esc(it.u) + '" target="_blank" rel="noopener sponsored">Ver o produto ›</a>' : "") + "</div>";
+    }).join("");
+    return '<section class="rit-bloco"><div class="rotulo">Para o seu domingo</div>' +
+      '<h2 class="rit-titulo">Escolha o que combina com a sua semana</h2>' +
+      '<div class="rit-trilho" role="list">' +
+      cartao("assistir", "Assistir", "", "Saiba mais") +
+      cartao("ouvir", "Ouvir", "", "Abrir a playlist") +
+      cartao("aroma", "Aroma", "", "Saiba mais") +
+      cartao("provar", "Provar", "Life Body", "Ver o passo a passo") +
+      cartao("gesto", "Um gesto de 10 minutos", "Life Glow", "Ver no site") +
+      cartao("ler", "Ler", "", "Ler no site") + "</div>" +
+      (lab.length ? '<div class="rotulo" style="margin-top:22px">Life Lab · indicações da semana</div><div class="rit-trilho">' + labHtml + '</div><p class="suave pequeno" style="margin-top:8px">Link de afiliada: a Myndra pode receber uma comissão se você comprar por ele.</p>' : "") +
+      "</section>" +
+      (r.encerramento ? '<p class="encerra">' + esc(r.encerramento) + "</p>" : "");
+  }
+
   async function telaInicio(user) {
     telaCarregando();
     var d = await carregarInicio(user);
@@ -1884,7 +1926,8 @@
         (d.ritual.microfase ? '<div class="ritual-fase">' + esc(d.ritual.microfase) + "</div>" : "") +
         '<div class="ritual-tema">' + esc(d.ritual.palavra_tema) + "</div>" +
         '<p class="ritual-frase">' + esc(d.ritual.frase) + "</p>" +
-        '<a class="btn" href="#/ritual" style="display:block;text-align:center;text-decoration:none">Abrir o Ritual desta semana</a></div>';
+        (Array.isArray(d.ritual.itens) && d.ritual.itens.length ? "" : '<a class="btn" href="#/ritual" style="display:block;text-align:center;text-decoration:none">Abrir o Ritual desta semana</a>') + "</div>" +
+        (Array.isArray(d.ritual.itens) && d.ritual.itens.length ? ritualItensHtml(d.ritual) : "");
     }
 
     var cartaoPasso = "";

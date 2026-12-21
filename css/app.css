@@ -498,11 +498,28 @@ button.cal-fert.cal-hoje { box-shadow: inset 0 0 0 1.5px var(--salvia-borda), 0 
 .fim-mural { text-align: center; margin: 30px 12px 6px; }
 .fim-mural a { color: var(--lavanda-escura); }
 
-/* Life Ritual: itens da semana */
-.rit-lista { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-.rit-item { background: var(--card); border: 1px solid var(--borda); border-radius: 18px; padding: 14px 16px 15px; }
-.rit-rot { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lavanda-escura); font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.rit-tag { font-size: 10px; letter-spacing: 0.08em; color: var(--musgo); background: var(--tint); border-radius: 999px; padding: 2px 8px; font-weight: 600; text-transform: none; }
-.rit-tit { font-family: var(--serif); font-size: 21px; color: var(--floresta); margin-top: 6px; line-height: 1.2; }
-.rit-txt { font-size: 14.5px; line-height: 1.5; color: var(--texto-2); margin-top: 6px; }
-.rit-link { display: inline-block; margin-top: 10px; font-size: 14px; color: var(--lavanda-escura); font-weight: 600; text-decoration: none; }
+/* Life Ritual na Home: cartoes para deslizar */
+.rit-bloco { margin-top: 26px; }
+.rit-titulo { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.15; color: var(--floresta); margin: 4px 0 14px; }
+.rit-trilho { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 2px 20px 14px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.rit-trilho::-webkit-scrollbar { display: none; }
+.rit-cartao { position: relative; flex: 0 0 76%; max-width: 300px; min-height: 230px; scroll-snap-align: start; border-radius: 24px; padding: 18px 18px 16px; display: flex; flex-direction: column; background: var(--lavanda-suave); color: var(--floresta); box-shadow: 0 6px 18px rgba(51, 61, 41, 0.07); }
+.rit-ic { width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, 0.85); display: inline-flex; align-items: center; justify-content: center; color: var(--lavanda-escura); }
+.rit-ic svg { width: 22px; height: 22px; }
+.rit-rot { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--texto-2); margin-top: 14px; }
+.rit-tag { align-self: flex-start; margin-top: 6px; font-size: 10.5px; letter-spacing: 0.06em; background: rgba(255, 255, 255, 0.75); border-radius: 999px; padding: 3px 9px; font-weight: 600; color: var(--floresta); }
+.rit-tit { font-family: var(--serif); font-size: 24px; line-height: 1.12; margin-top: 8px; color: var(--floresta); }
+.rit-txt { font-size: 14px; line-height: 1.5; color: var(--texto-2); margin-top: 8px; flex: 1; }
+.rit-link { margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--lavanda-escura); text-decoration: none; }
+.rit-assistir { background: #EEEAF9; }
+.rit-ouvir { background: #E6EFE6; }
+.rit-ouvir .rit-ic { color: #4F6B45; }
+.rit-aroma { background: #F6EEDF; }
+.rit-aroma .rit-ic { color: #A27A33; }
+.rit-provar { background: #F7E8E1; }
+.rit-provar .rit-ic { color: #B0624A; }
+.rit-gesto { background: #F4EAF1; }
+.rit-gesto .rit-ic { color: #9B5E8A; }
+.rit-ler { background: #E8EEF3; }
+.rit-ler .rit-ic { color: #55708A; }
+.rit-lab { background: #fff; border: 1px solid var(--borda); }
