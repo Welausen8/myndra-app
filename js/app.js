@@ -917,7 +917,7 @@
     ["aroma", "Aroma", "Aroma da semana", "Link (opcional)"],
     ["provar", "Provar", "Receita ou bebida", "Link do passo a passo"],
     ["gesto", "Um gesto de 10 minutos", "Nome do gesto", "Link no site"],
-    ["ler", "Ler", "Texto ou livro", "Link (o quadro só aparece com link)"]
+    ["ler", "Ler", "Texto ou livro", "Link para ler (opcional)"]
   ];
   var TAGS_RIT = { provar: "Life Body", gesto: "Life Glow" };
   var BOTOES_RIT = { assistir: "Saiba mais", ouvir: "Abrir a playlist", aroma: "Saiba mais", provar: "Ver o passo a passo", gesto: "Ver no site", ler: "Ler no site" };
@@ -2193,7 +2193,7 @@
     }
     function cartao(tipo, rotulo, tag, textoLink, rel) {
       var it = itens.filter(function (x) { return x.k === tipo; })[0];
-      if (!it || (tipo === "ler" && !it.u)) return "";
+      if (!it) return "";
       if (it.r) rotulo = it.r;
       if (it.g !== undefined) tag = it.g;
       if (it.b) textoLink = it.b;
