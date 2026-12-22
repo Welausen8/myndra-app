@@ -221,7 +221,7 @@
       '<div class="card" id="cartao-foco" hidden></div>' +
       '<div class="card" id="cartao-aprovar" hidden><div class="rotulo">Life Bloom</div><h2>Imagens para aprovar</h2><a class="btn" href="#/aprovar" style="display:block;text-align:center;text-decoration:none">Abrir a fila</a></div>' +
       '<div class="card" id="cartao-rit-adm" hidden><div class="rotulo">Life Rituals</div><h2>Intranet do Ritual</h2><p class="suave" style="margin-top:6px">Calendário das semanas: textos, fotos, links e publicação.</p><a class="btn" href="#/admin/rituais" style="display:block;text-align:center;text-decoration:none">Abrir o calendário</a></div>' +
-      '<div class="card" id="cartao-jogos-adm" hidden><div class="rotulo">Jogos da sexta</div><h2>Intranet dos jogos</h2><p class="suave" style="margin-top:6px">Memória e perguntas: edições, prévia e publicação.</p><a class="btn" href="#/admin/jogos" style="display:block;text-align:center;text-decoration:none">Abrir os jogos</a></div>' +
+      '<div class="card" id="cartao-jogos-adm" hidden><div class="rotulo">Jogos</div><h2>Intranet dos jogos</h2><p class="suave" style="margin-top:6px">Memória e perguntas: edições, prévia e publicação.</p><a class="btn" href="#/admin/jogos" style="display:block;text-align:center;text-decoration:none">Abrir os jogos</a></div>' +
       '<div class="card"><div class="rotulo">Suporte</div><h2>Fale com a Myndra</h2><p class="suave" style="margin-top:6px">Dúvidas sobre o acesso ou sobre uma imagem do Life Bloom.</p><a class="btn btn-sec" href="#/suporte" style="display:block;text-align:center;text-decoration:none">Escrever para a Myndra</a></div>' +
       '<div class="card" id="cartao-senha"></div>' +
       '<div class="card"><div class="rotulo">Privacidade</div><h2>Seus dados são seus</h2>' +
@@ -2576,7 +2576,7 @@
       function linha(j, rot, txt) {
         return j ? '<a class="jg-linha" href="#/jogos/' + j.id + '"><span class="jg-lt"><span class="jg-t">' + esc(rot) + '</span><span class="jg-s">' + esc(txt) + '</span></span><span class="lt-seta" aria-hidden="true">›</span></a>' : "";
       }
-      return '<div class="rit-trilho jg-home"><div class="rit-cartao jg-card"><div class="rit-foto" style="background-image:url(img/rit/lanterna.jpg)"><span class="rit-pilula">Sexta-feira</span></div>' +
+      return '<div class="rit-trilho jg-home"><div class="rit-cartao jg-card"><div class="rit-foto" style="background-image:url(img/rit/lanterna.jpg)"><span class="rit-pilula">Jogos</span></div>' +
         '<div class="rit-corpo"><div class="rit-tit">Vamos brincar e aprender juntas?</div>' +
         '<p class="rit-txt">Um café, alguns minutos e uma boa dose de curiosidade.</p>' +
         linha(mem, JOGO_NOME.memoria, "Encontrar os pares") + linha(qz, JOGO_NOME.quiz, "Descobrir algo novo") +
@@ -2590,13 +2590,13 @@
     var grupos = {}, ordem = [];
     (r.data || []).forEach(function (j) { if (!grupos[j.sexta]) { grupos[j.sexta] = []; ordem.push(j.sexta); } grupos[j.sexta].push(j); });
     var corpo = ordem.length ? ordem.map(function (d) {
-      return '<div class="card"><div class="rotulo">Sexta, ' + esc(datasLonga(d)) + "</div>" +
+      return '<div class="card"><div class="rotulo">' + esc(datasLonga(d)) + "</div>" +
         grupos[d].map(function (j) {
           return '<a class="jg-linha" href="#/jogos/' + j.id + '"><span class="jg-lt"><span class="jg-t">' + esc(JOGO_NOME[j.tipo] || j.titulo) + '</span><span class="jg-s">' + esc(j.tema || "") + '</span></span><span class="lt-seta" aria-hidden="true">›</span></a>';
         }).join("") + "</div>";
-    }).join("") : '<div class="card"><p class="suave">' + (r.error ? "Não consegui abrir os jogos agora. Tente de novo em instantes." : "Os jogos chegam toda sexta-feira.") + "</p></div>";
+    }).join("") : '<div class="card"><p class="suave">' + (r.error ? "Não consegui abrir os jogos agora. Tente de novo em instantes." : "Os jogos chegam toda semana.") + "</p></div>";
     app.innerHTML = '<main class="tela">' + cabecalhoMarca() + '<a class="voltar" href="#/inicio">‹ Início</a>' +
-      '<div class="rotulo" style="margin-top:14px">Sexta-feira</div><h1 class="titulo-pg">Jogos anteriores</h1>' +
+      '<div class="rotulo" style="margin-top:14px">Para jogar</div><h1 class="titulo-pg">Jogos anteriores</h1>' +
       '<p class="suave" style="margin-top:8px;font-size:14.5px">Todos continuam aqui. Jogue quando quiser, sem pressa.</p>' + corpo + "</main>" + abas("inicio");
     window.scrollTo(0, 0);
   }
@@ -2608,7 +2608,7 @@
     if (!j) { location.hash = "#/jogos"; return; }
     var cont = j.conteudo || {};
     var topo = '<main class="tela">' + cabecalhoMarca() + '<a class="voltar" href="#/inicio">‹ Início</a>' +
-      '<div class="rotulo" style="margin-top:14px">' + esc(j.tema || "Sexta-feira") + '</div><h1 class="titulo-pg">' + esc(JOGO_NOME[j.tipo] || j.titulo) + "</h1>" +
+      '<div class="rotulo" style="margin-top:14px">' + esc(j.tema || "Jogos") + '</div><h1 class="titulo-pg">' + esc(JOGO_NOME[j.tipo] || j.titulo) + "</h1>" +
       (!j.publicado ? '<div class="nota-areia" style="margin-top:12px">Prévia de um rascunho. As alunas ainda não veem esta edição.</div>' : "");
     if (j.tipo === "memoria" && Array.isArray(cont.pares) && cont.pares.length) return jogoMemoria(topo, cont.pares);
     if (j.tipo === "quiz" && Array.isArray(cont.perguntas) && cont.perguntas.length) return jogoQuiz(topo, cont.perguntas);
@@ -2697,7 +2697,7 @@
         });
       }
       function fim() {
-        app.innerHTML = topo + '<div class="card" style="margin-top:18px"><div class="rotulo">Até a próxima sexta</div><h2>Obrigada por esse momento</h2>' +
+        app.innerHTML = topo + '<div class="card" style="margin-top:18px"><div class="rotulo">Até o próximo jogo</div><h2>Obrigada por esse momento</h2>' +
           '<p class="suave" style="margin-top:6px">Mais algumas coisas para a coleção do que aprendemos.</p>' +
           '<button type="button" class="btn" id="qz-de-novo">Jogar de novo</button></div>' +
           '<a class="jg-antigos" href="#/jogos">Jogos anteriores ›</a></main>' + abas("inicio");
@@ -2718,8 +2718,8 @@
     var hoje = hojeISO();
     function proximaSexta() { var d = new Date(hoje + "T12:00:00"); var add = (5 - d.getDay() + 7) % 7; return isoMais(hoje, add); }
     app.innerHTML = '<main class="tela"><a class="voltar" href="#/perfil">‹ Perfil</a>' +
-      '<div class="rotulo" style="margin-top:14px">Intranet</div><h1 class="titulo-pg">Jogos da sexta</h1>' +
-      '<p class="suave" style="margin-top:6px;font-size:14.5px">Uma edição de cada jogo por sexta. Só aparece para as alunas depois de marcada como publicada.</p>' +
+      '<div class="rotulo" style="margin-top:14px">Intranet</div><h1 class="titulo-pg">Jogos</h1>' +
+      '<p class="suave" style="margin-top:6px;font-size:14.5px">Uma edição de cada jogo por semana. Só aparece para as alunas depois de marcada como publicada.</p>' +
       '<button type="button" class="btn" id="jg-nova" style="margin-top:12px">Nova edição</button>' +
       '<div id="jg-ed"></div><div id="jg-lista"></div></main>';
     var edEl = document.getElementById("jg-ed"), liEl = document.getElementById("jg-lista");
@@ -2727,7 +2727,7 @@
     function pintarLista() {
       liEl.innerHTML = lista.length ? lista.map(function (j) {
         var st = !j.publicado ? "Rascunho" : (j.sexta > hoje ? "Agendada" : "Publicada");
-        return '<div class="card"><div class="rotulo">Sexta, ' + esc(datasLonga(j.sexta)) + " · " + st + "</div><h2>" + esc(JOGO_NOME[j.tipo]) + '</h2><p class="suave" style="margin-top:4px">' + esc(j.tema || "") + "</p>" +
+        return '<div class="card"><div class="rotulo">' + esc(datasLonga(j.sexta)) + " · " + st + "</div><h2>" + esc(JOGO_NOME[j.tipo]) + '</h2><p class="suave" style="margin-top:4px">' + esc(j.tema || "") + "</p>" +
           '<div class="med-botoes"><button type="button" class="chip" data-ed="' + j.id + '">Editar</button><a class="chip" href="#/jogos/' + j.id + '" style="text-decoration:none">Prévia</a></div></div>';
       }).join("") : '<div class="card"><p class="suave">Nenhuma edição ainda.</p></div>';
       liEl.querySelectorAll("[data-ed]").forEach(function (b) { b.addEventListener("click", function () { editar(lista.filter(function (x) { return String(x.id) === b.dataset.ed; })[0]); }); });
@@ -2768,10 +2768,10 @@
       edEl.innerHTML = '<div class="card" style="margin-top:14px"><div class="rotulo">' + (novo ? "Nova edição" : "Editar edição") + "</div>" +
         '<label for="jg-tipo" class="pequeno suave" style="display:block;margin-top:10px">Jogo</label>' +
         '<select class="campo-lin" id="jg-tipo"' + (novo ? "" : " disabled") + '><option value="memoria"' + (j.tipo === "memoria" ? " selected" : "") + '>Jogo de memória</option><option value="quiz"' + (j.tipo === "quiz" ? " selected" : "") + ">Perguntas e respostas</option></select>" +
-        '<label for="jg-sexta" class="pequeno suave" style="display:block;margin-top:10px">Sexta-feira de entrada</label><input class="campo-lin" type="date" id="jg-sexta" value="' + esc(j.sexta) + '">' +
+        '<label for="jg-sexta" class="pequeno suave" style="display:block;margin-top:10px">Dia de entrada (sempre uma sexta-feira)</label><input class="campo-lin" type="date" id="jg-sexta" value="' + esc(j.sexta) + '">' +
         campo("jg-tema", "Tema da edição", j.tema, "Arte, livros e ideias") +
         '<div id="jg-corpo">' + corpo(j.tipo, j.conteudo || {}) + "</div>" +
-        '<label style="display:flex;gap:8px;align-items:center;margin-top:14px"><input type="checkbox" id="jg-pub"' + (j.publicado ? " checked" : "") + '> Publicar (aparece na Home a partir da sexta)</label>' +
+        '<label style="display:flex;gap:8px;align-items:center;margin-top:14px"><input type="checkbox" id="jg-pub"' + (j.publicado ? " checked" : "") + '> Publicar (aparece na Home a partir do dia de entrada)</label>' +
         '<div class="med-botoes" style="margin-top:12px"><button type="button" class="btn" id="jg-salvar">Salvar</button><button type="button" class="chip" id="jg-cancelar">Fechar</button>' + (novo ? "" : '<button type="button" class="chip" id="jg-apagar">Apagar</button>') + '</div><p class="msg" id="jg-msg" role="status"></p></div>';
       edEl.scrollIntoView({ behavior: "smooth", block: "start" });
       var tipoSel = document.getElementById("jg-tipo");
@@ -2806,7 +2806,7 @@
         }
         var linha = { titulo: JOGO_NOME[tipo], tema: v("jg-tema") || null, sexta: sexta, publicado: document.getElementById("jg-pub").checked, conteudo: conteudo, atualizado_em: new Date().toISOString() };
         var res = novo ? await sb.from("jogos").insert(Object.assign({ tipo: tipo }, linha)) : await sb.from("jogos").update(linha).eq("id", j.id);
-        if (res.error) return aviso(/duplicate|unique/i.test(res.error.message || "") ? "Já existe uma edição deste jogo para essa sexta." : "Não consegui salvar agora. Tente de novo.");
+        if (res.error) return aviso(/duplicate|unique/i.test(res.error.message || "") ? "Já existe uma edição deste jogo para esse dia." : "Não consegui salvar agora. Tente de novo.");
         telaAdminJogos(user);
       });
       var ap = document.getElementById("jg-apagar");
