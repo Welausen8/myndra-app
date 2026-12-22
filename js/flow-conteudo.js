@@ -807,7 +807,7 @@ window.MYNDRA_FLOW["3-1"] = {
     },
     {
       "titulo": "De baixo para cima",
-      "texto": "Numa das pausas, passe a atenção dos pés até a cabeça, devagar. Anote onde sentiu algo e onde não sentiu nada.",
+      "texto": "Numa das pausas, preste atenção ao corpo, dos pés até a cabeça, devagar. Anote onde sentiu algo e onde não sentiu nada.",
       "reler": [
         1
       ]
