@@ -627,6 +627,12 @@
     if (macro === 2 && n >= 4 && n <= 6) {
       paginaTres = cartaoJournal("2-2.pdf", "Atualização Interna", "Para imprimir e desenhar o que você escreveu no app, com o canto da semana, o seu dia em dois tempos e a revisão semanal. São 9 páginas, em A4.");
     }
+    if (macro === 3 && n === 3) {
+      paginaTres = cartaoJournal("3-1.pdf", "Autocuidado e Corpo", "Para imprimir e desenhar o que você escreveu no app, com as três pausas, o movimento com prazer e o que o corpo vem pedindo. São 9 páginas, em A4.");
+    }
+    if (macro === 3 && n >= 4 && n <= 6) {
+      paginaTres = cartaoJournal("3-2.pdf", "Ritmo Energético Saudável", "Para imprimir e desenhar o que você escreveu no app, com a lista da sua saúde, a comida e o corpo, e a energia ao longo do dia. São 9 páginas, em A4.");
+    }
     if (macro === 1 && n >= 4 && n <= 6) {
       paginaTres = cartaoJournal("1-2.pdf", "Ciclo Emocional Consciente", "Para imprimir e desenhar o que você escreveu no app, com a palavra de cada dia, o desenho da pausa e a frase do seu limite. São 9 páginas, em A4.");
     }
