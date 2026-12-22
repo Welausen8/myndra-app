@@ -639,6 +639,12 @@
     if (macro === 4 && n >= 4 && n <= 6) {
       paginaTres = cartaoJournal("4-2.pdf", "Legado em Construção", "Para imprimir e desenhar o que você escreveu no app, com o que preenche os seus dias, as seis dimensões e as suas escolhas para 2027. São 9 páginas, em A4.");
     }
+    if (macro === 5 && n === 3) {
+      paginaTres = cartaoJournal("5-1.pdf", "Carreira e Vocação", "Para imprimir e desenhar o que você escreveu no app, com o seu dia comum, o passo pequeno e os blocos do seu talento. São 9 páginas, em A4.");
+    }
+    if (macro === 5 && n >= 4 && n <= 6) {
+      paginaTres = cartaoJournal("5-2.pdf", "Riqueza e Relação com o Dinheiro", "Para imprimir e desenhar o que você escreveu no app, com o que entra e sai, o que cansa e vale no trabalho e a frase sobre o seu valor. São 9 páginas, em A4.");
+    }
     if (macro === 1 && n >= 4 && n <= 6) {
       paginaTres = cartaoJournal("1-2.pdf", "Ciclo Emocional Consciente", "Para imprimir e desenhar o que você escreveu no app, com a palavra de cada dia, o desenho da pausa e a frase do seu limite. São 9 páginas, em A4.");
     }
