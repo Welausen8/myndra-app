@@ -1646,7 +1646,7 @@ window.MYNDRA_FLOW["5-4"] = {
 window.MYNDRA_FLOW["5-5"] = {
   "resumo": "O que cansa, o que perdeu o sentido e o que ainda vale",
   "porque": [
-    "Você viu o seu dinheiro como ele está. Agora o olhar cruza isso com o trabalho: o que você faz, o que recebe por isso e o que importa para você batem?",
+    "Você viu o seu dinheiro como ele está. Agora o olhar cruza isso com o trabalho: o que você faz, o que recebe por isso e o que importa para você combinam?",
     "Muita insatisfação com a profissão não é só salário. Pode ser cansaço. Pode ser um trabalho que perdeu o sentido. Pode ser um trabalho bom, em condições ruins. São três coisas diferentes, e cada uma pede uma resposta. Quem as confunde acha que precisa mudar de carreira quando precisava de descanso, ou aguenta calada quando precisava pedir uma mudança.",
     "Se o cansaço é constante e vem com sono ruim, irritação ou desânimo, vale conversar com um médico. Nem tudo se resolve com organização ou com outro trabalho."
   ],
@@ -1681,7 +1681,7 @@ window.MYNDRA_FLOW["5-5"] = {
     },
     {
       "titulo": "Cruzar",
-      "texto": "Coloque lado a lado o que você faz, o que recebe (dinheiro, tempo, ânimo) e o que importa. Onde bate e onde não bate?",
+      "texto": "Coloque lado a lado o que você faz, o que recebe (dinheiro, tempo, ânimo) e o que importa. Onde combina e onde não combina?",
       "reler": [
         1,
         2,
