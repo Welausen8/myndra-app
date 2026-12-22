@@ -621,6 +621,12 @@
           (CONVITE_URL ? '<a class="btn" href="' + CONVITE_URL + '" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:14px">Conhecer o Myndra365</a>' : "") + "</div>" : "");
     }
 
+    if (macro === 2 && n === 3) {
+      paginaTres = cartaoJournal("2-1.pdf", "Clareza e Direcionamento", "Para imprimir e desenhar o que você escreveu no app, com a sua lista, o que estava pela metade e os dois caminhos da sua decisão. São 9 páginas, em A4.");
+    }
+    if (macro === 2 && n >= 4 && n <= 6) {
+      paginaTres = cartaoJournal("2-2.pdf", "Atualização Interna", "Para imprimir e desenhar o que você escreveu no app, com o canto da semana, o seu dia em dois tempos e a revisão semanal. São 9 páginas, em A4.");
+    }
     if (macro === 1 && n >= 4 && n <= 6) {
       paginaTres = cartaoJournal("1-2.pdf", "Ciclo Emocional Consciente", "Para imprimir e desenhar o que você escreveu no app, com a palavra de cada dia, o desenho da pausa e a frase do seu limite. São 9 páginas, em A4.");
     }
