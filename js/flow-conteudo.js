@@ -830,7 +830,7 @@ window.MYNDRA_FLOW["3-1"] = {
     },
     {
       "titulo": "Uma página",
-      "texto": "Releia as palavras da semana e escreva: como o corpo costuma estar durante o dia, o que ele pediu e você adiou, e uma pequena atenção para a próxima semana.",
+      "texto": "Releia as palavras da semana e escreva: como o corpo costuma estar durante o dia, o que ele pediu e você adiou, e uma coisa a que você quer prestar atenção na próxima semana.",
       "reler": [
         1,
         2,
