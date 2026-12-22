@@ -3081,3 +3081,340 @@ window.MYNDRA_FLOW["4-7"] = {
   "leva": "Conexão Ampliada não termina na semana 7. Você tem agora um jeito de escutar, algo em que confia e escolhas para o ano. É só continuar observando."
 };
 
+window.MYNDRA_FLOW["3-4"] = {
+  "resumo": "O que está em dia",
+  "porque": [
+    "Nas três primeiras semanas você aprendeu a perceber o corpo, a mexer com prazer e a descansar. Agora cabe olhar para o que costuma ficar para depois: os cuidados de rotina com a saúde.",
+    "Prevenção aqui não é medo de adoecer. É saber em que pé estão as consultas e os exames que fazem parte do seu cuidado, e não deixar que o “depois eu vejo” vire anos. Muita gente resolve tudo à sua volta e adia a própria consulta."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai montar uma lista simples do seu cuidado com a saúde: o que está em dia, o que está atrasado e o que você nunca perguntou.",
+    "Essa lista não diz o que você deve fazer. Quem diz quais consultas e exames fazem sentido para você é o seu médico, de acordo com a sua idade e o seu histórico. Se você não tem nenhum acompanhamento, o primeiro passo é uma consulta de rotina."
+  ],
+  "como": [
+    "Faça uma lista só: consultas, exames e vacinas que o seu médico já indicou.",
+    "Para cada item, anote a última vez que fez, se você lembrar.",
+    "Anote também o que você tem dúvida se deveria fazer. Não precisa saber a resposta.",
+    "Marque uma coisa só, a mais fácil.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Fiz a lista na mesa da cozinha. Percebi que a última consulta de rotina tinha sido há quase três anos e que eu nunca tinha perguntado ao médico sobre o histórico da minha mãe. Marquei só uma coisa: a consulta. Anotei a pergunta no celular para não esquecer.",
+  "dias": [
+    {
+      "titulo": "O que está em dia",
+      "texto": "Liste as consultas, os exames e as vacinas que você faz com regularidade. Ao lado de cada um, anote a última vez que fez."
+    },
+    {
+      "titulo": "O que ficou para depois",
+      "texto": "Liste o que você adiou ou nunca fez e anote há quanto tempo. Sem se cobrar: só registre.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "As suas dúvidas",
+      "texto": "Anote as perguntas sobre a sua saúde que você nunca fez a um médico."
+    },
+    {
+      "titulo": "A história da família",
+      "texto": "Anote o que você sabe sobre a saúde de pais, irmãos e avós. É uma informação útil para levar a uma consulta. Se a lembrança for difícil, deixe em branco e volte quando puder."
+    },
+    {
+      "titulo": "A coisa mais fácil",
+      "texto": "Escolha um item da lista de adiados e dê o primeiro passo: ligar, pesquisar um profissional ou olhar a agenda.",
+      "reler": [
+        2
+      ]
+    },
+    {
+      "titulo": "Marcar",
+      "texto": "Marque a consulta ou o exame. Anote a data e escreva uma pergunta para levar.",
+      "reler": [
+        3
+      ]
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva: o que está em dia, o que ainda falta e a data do seu próximo passo.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 10
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "O que você adia mais: a consulta, o exame ou a conversa com o médico?",
+    "O que você sente ao pensar em cuidar da saúde antes de ter um problema?",
+    "O que ajudaria você a manter isso em dia?"
+  ],
+  "leva": "Prevenção é uma forma de carinho com o seu futuro. Na próxima semana você olha para o que come e para como o corpo responde."
+};
+
+window.MYNDRA_FLOW["3-5"] = {
+  "resumo": "Como a comida cai no corpo",
+  "porque": [
+    "Na semana passada você olhou para os cuidados com a saúde. Agora cabe olhar para a comida, que alimenta o corpo todos os dias e quase sempre é decidida na pressa.",
+    "Aqui comer não é dieta, nem conta, nem questão moral. Não existe alimento bom ou ruim, nem pessoa sem controle. A pergunta é outra: o que o meu corpo recebe, como ele responde e o que eu gostaria de dar a ele com mais atenção?",
+    "Nesta semana você só observa. Mudar a alimentação de verdade, como cortar alimentos, tomar suplementos ou seguir uma dieta, é assunto para médico ou nutricionista."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai fazer uma refeição por dia com atenção, sem tela, e anotar em uma frase como o corpo respondeu uma ou duas horas depois.",
+    "Não conte calorias, porções nem horários, e não anote peso ou medidas. Se você tem alergia, intolerância, diabetes ou qualquer orientação alimentar, siga a sua. Se comer virou fonte de culpa, medo ou controle, ou se você restringe a comida de um jeito que preocupa, converse com um profissional de saúde. Este exercício não é para isso."
+  ],
+  "como": [
+    "Escolha uma refeição por dia para comer com atenção, sem tela.",
+    "Anote uma frase: o que comi e como me senti depois.",
+    "Sem contar nada: nem calorias, nem porções, nem peso.",
+    "Não dê nota nem julgue o que comeu. Só observe.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Almocei sem celular e percebi que comia rápido demais. Uma hora depois estava com sono. No dia seguinte comi o mesmo prato mais devagar e a tarde rendeu melhor. Fiquei mais leve, mais disposta.",
+  "dias": [
+    {
+      "titulo": "O que a comida é para você",
+      "texto": "Escreva três frases sobre a sua relação com a comida hoje: prazer, pressa, hábito, culpa ou o que for verdade. Sem julgar."
+    },
+    {
+      "titulo": "Uma refeição com atenção",
+      "texto": "Faça uma refeição sem tela, devagar. Anote o gosto, a textura e como o corpo ficou depois."
+    },
+    {
+      "titulo": "A energia depois de comer",
+      "texto": "Uma ou duas horas depois de uma refeição, perceba a energia: leve, pesada, com sono, disposta. Anote uma palavra.",
+      "reler": [
+        2
+      ]
+    },
+    {
+      "titulo": "Água e outras bebidas",
+      "texto": "Observe ao longo do dia o que você bebe e quando. Se você tem orientação médica sobre líquidos, siga a sua. Anote o que notou."
+    },
+    {
+      "titulo": "O que cai bem",
+      "texto": "Anote uma refeição depois da qual você se sentiu bem e uma depois da qual se sentiu pesada. Não tire conclusões: é só percepção.",
+      "reler": [
+        2,
+        3
+      ]
+    },
+    {
+      "titulo": "Uma pequena adição",
+      "texto": "Escolha uma coisa de que você gosta e quer ter mais no seu dia, como uma fruta, uma refeição quente ou um café da manhã sentada. Acrescente uma vez hoje. Não tire nada.",
+      "reler": [
+        5
+      ]
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva: como você come hoje, o que o corpo respondeu e uma pergunta que você levaria a um médico ou nutricionista.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 10
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "Em que momentos você come sem perceber?",
+    "O que muda no seu corpo quando você come com atenção?",
+    "O que você gostaria de acrescentar, e não de cortar?"
+  ],
+  "leva": "Comer bem não é perfeição. É atenção e respeito pelo corpo. Se ficou alguma pergunta, leve a um profissional. Na próxima semana você olha para o ritmo da energia ao longo do dia e para os sinais do corpo."
+};
+
+window.MYNDRA_FLOW["3-6"] = {
+  "resumo": "O ritmo da energia e os sinais",
+  "porque": [
+    "Você já observou o corpo, o movimento, o descanso, os cuidados e a comida. Agora cabe juntar tudo em duas perguntas: como a minha energia se comporta ao longo do dia, e que sinais o corpo repete e eu costumo ignorar?",
+    "Energia não é constante. Quase toda pessoa tem horas mais fortes e horas mais fracas, e isso muda com a fase da vida, o sono e o ciclo. Conhecer o seu ritmo ajuda a pôr cada coisa no horário em que ela cabe.",
+    "Alguns sinais, porém, não são ritmo: são aviso. Cansaço que não passa, sono muito alterado por semanas, dor que volta ou qualquer sintoma novo merecem uma conversa com um médico, e não um jeito de se acostumar."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai anotar três vezes por dia como está a sua energia (alta, média ou baixa) e registrar qualquer sinal do corpo que se repetir.",
+    "Esta tarefa ajuda você a perceber e a explicar melhor para quem cuida da sua saúde. Ela não serve para você mesma descobrir o que tem. Se algo preocupar, marque uma consulta. Se houver dor forte no peito, falta de ar repentina, desmaio, fraqueza de um lado do corpo ou dificuldade para falar, procure atendimento de urgência na hora, pelo SAMU (192) ou pelo pronto-socorro."
+  ],
+  "como": [
+    "Três registros por dia: manhã, tarde e noite.",
+    "Use só uma palavra: alta, média ou baixa.",
+    "Anote o que estava acontecendo: dormiu mal, comeu tarde, discutiu, ficou parada.",
+    "Anote os sinais que se repetem, com o dia e a hora.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Em quatro dias vi que a minha energia ficava baixa entre três e cinco da tarde, sempre. Também percebi que acordava às quatro da manhã quase toda noite. Levei isso anotado à consulta e foi mais fácil explicar.",
+  "dias": [
+    {
+      "titulo": "O mapa de um dia",
+      "texto": "Anote a energia da manhã, da tarde e da noite, em uma palavra cada. Ao lado, o que você estava fazendo."
+    },
+    {
+      "titulo": "Quando a energia cai",
+      "texto": "Perceba o horário em que a energia cai e o que veio antes: sono, refeição, tarefa, pessoa. Anote sem concluir nada.",
+      "reler": [
+        1
+      ]
+    },
+    {
+      "titulo": "O que devolve energia",
+      "texto": "Anote o que devolveu um pouco de energia hoje: ar livre, água, uma conversa, uma pausa, um movimento."
+    },
+    {
+      "titulo": "Cada coisa no seu horário",
+      "texto": "Coloque uma tarefa importante num horário de energia mais alta e uma tarefa leve no horário mais baixo. Veja como foi.",
+      "reler": [
+        1,
+        2
+      ]
+    },
+    {
+      "titulo": "Sinais que se repetem",
+      "texto": "Liste os sinais do corpo que voltam: dor, cansaço, sono ruim, calor, palpitação, tontura. Anote quando aparecem e há quanto tempo."
+    },
+    {
+      "titulo": "O que levar à consulta",
+      "texto": "Escolha dessa lista até três pontos para levar a um profissional de saúde e escreva a pergunta de cada um.",
+      "reler": [
+        5
+      ]
+    },
+    {
+      "titulo": "Uma página",
+      "texto": "Releia a semana e escreva: como é a sua energia ao longo do dia, o que a devolve e o que você vai levar a um profissional.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linhas": 10
+    }
+  ],
+  "refletirTitulo": "Para refletir, com a página pronta",
+  "refletir": [
+    "Em que horas você costuma pedir mais do que o corpo pode dar?",
+    "Que sinal você já se acostumou a ignorar?",
+    "O que ficaria mais fácil se cada coisa estivesse no horário certo?"
+  ],
+  "leva": "Perceber o ritmo ajuda a viver com menos briga com o corpo. Na próxima semana você junta tudo o que observou nestas seis semanas."
+};
+
+window.MYNDRA_FLOW["3-7"] = {
+  "resumo": "Reler e escolher o que manter",
+  "porque": [
+    "Seis semanas observando o corpo: percepção, movimento, descanso, cuidados, comida e energia. Antes de seguir, vale olhar tudo junto.",
+    "A semana de integração serve para perceber o que o corpo mostrou, o que você já ajustou e o que quer manter no dia a dia, sem pressão."
+  ],
+  "tarefa": [
+    "Até o próximo domingo, você vai reler as suas páginas, uma por dia, e escolher poucos cuidados para manter.",
+    "Você não precisa manter tudo, e nada aqui é cobrança. Se alguma semana mostrou algo que preocupa, marcar a consulta é o primeiro cuidado que vale manter."
+  ],
+  "como": [
+    "Releia uma página por dia, sem pressa.",
+    "Marque o que o corpo repetiu.",
+    "Escolha no máximo três cuidados para manter.",
+    "Se perder um dia, continue de onde parou."
+  ],
+  "exemplo": "Reli as páginas e vi que a pausa da tarde foi o que mais fez diferença. Decidi mantê-la, no mesmo horário.",
+  "dias": [
+    {
+      "titulo": "Perceber e mexer",
+      "texto": "Releia as páginas das semanas 1 e 2. O que o corpo mostrou? O que continua valendo?",
+      "antes": [
+        {
+          "semana": 1,
+          "dia": 7,
+          "rotulo": "Sua página, da semana 1"
+        },
+        {
+          "semana": 2,
+          "dia": 7,
+          "rotulo": "O movimento que ficou, da semana 2"
+        }
+      ]
+    },
+    {
+      "titulo": "Descanso",
+      "texto": "Releia a página da semana 3. Como está o seu descanso hoje?",
+      "antes": [
+        {
+          "semana": 3,
+          "dia": 7,
+          "rotulo": "Sua página, da semana 3"
+        }
+      ]
+    },
+    {
+      "titulo": "Prevenção",
+      "texto": "Releia a página da semana 4. O que da sua lista já foi feito e o que falta marcar?",
+      "antes": [
+        {
+          "semana": 4,
+          "dia": 7,
+          "rotulo": "Sua página, da semana 4"
+        }
+      ]
+    },
+    {
+      "titulo": "Nutrientes",
+      "texto": "Releia a página da semana 5. O que você quer manter na forma de comer, ou levar a um profissional?",
+      "antes": [
+        {
+          "semana": 5,
+          "dia": 7,
+          "rotulo": "Sua página, da semana 5"
+        }
+      ]
+    },
+    {
+      "titulo": "Atenção",
+      "texto": "Releia a página da semana 6. Qual é o seu ritmo de energia e que sinal ainda pede uma conversa com um médico?",
+      "antes": [
+        {
+          "semana": 6,
+          "dia": 7,
+          "rotulo": "Sua página, da semana 6"
+        }
+      ]
+    },
+    {
+      "titulo": "O que o corpo mostrou",
+      "texto": "Escreva o que você sabe hoje sobre o seu corpo que não sabia antes de começar este Flow.",
+      "reler": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "linhas": 8
+    },
+    {
+      "titulo": "Um combinado com o corpo",
+      "texto": "Escolha até três cuidados para manter e escreva quando e como. Se houver uma consulta ou um exame por marcar, ele entra na lista.",
+      "reler": [
+        6
+      ],
+      "linhas": 12
+    }
+  ],
+  "refletirTitulo": "Para refletir, com as páginas por perto",
+  "refletir": [
+    "O que o seu corpo pede e você já atende?",
+    "O que ficou mais leve depois de prestar atenção?",
+    "O que você quer continuar observando?"
+  ],
+  "leva": "Cuidar do corpo é um acordo que se renova. Você tem agora um jeito de perceber, mexer, descansar, cuidar e olhar para o ritmo da sua energia. É só continuar observando."
+};
+
