@@ -855,10 +855,10 @@ window.MYNDRA_FLOW["3-2"] = {
   "resumo": "Um movimento com prazer",
   "porque": [
     "Na semana passada você passou a perceber o corpo. Agora vale olhar para o movimento. Para muita gente ele virou obrigação, ou foi embora da rotina de vez.",
-    "Movimento que dá prazer costuma durar mais. Nesta semana, a ideia é voltar a mexer o corpo por gosto, sem tempo para bater, resultado ou comparação."
+    "Movimento que dá prazer costuma durar mais. Nesta semana, a ideia é voltar a movimentar o corpo por gosto, sem tempo para bater, resultado ou comparação."
   ],
   "tarefa": [
-    "Até o próximo domingo, você vai escolher um jeito de se mexer de que gosta, ou que tem curiosidade de experimentar, e fazer por pelo menos 10 minutos em três dias.",
+    "Até o próximo domingo, você vai escolher um jeito de se movimentar de que gosta, ou que tem curiosidade de experimentar, e fazer por pelo menos 10 minutos em três dias.",
     "Movimento aqui é qualquer coisa que tire o corpo da cadeira: caminhar, dançar na cozinha, alongar, cuidar das plantas com calma, nadar. Se você tem alguma dor, limitação ou orientação médica, escolha dentro do que é seguro para você e, na dúvida, converse com quem acompanha a sua saúde."
   ],
   "como": [
@@ -995,7 +995,7 @@ window.MYNDRA_FLOW["3-3"] = {
     "Onde fica difícil parar: a tela, a lista, a culpa?",
     "O que você quer manter dessas três semanas?"
   ],
-  "leva": "Descansar também é uma forma de se levar a sério. Agora você tem três jeitos de escutar o corpo: perceber, mexer e pausar."
+  "leva": "Descansar também é uma forma de se levar a sério. Agora você tem três jeitos de escutar o corpo: perceber, movimentar e pausar."
 };
 
 
@@ -3084,7 +3084,7 @@ window.MYNDRA_FLOW["4-7"] = {
 window.MYNDRA_FLOW["3-4"] = {
   "resumo": "O que está em dia",
   "porque": [
-    "Nas três primeiras semanas você aprendeu a perceber o corpo, a mexer com prazer e a descansar. Agora cabe olhar para o que costuma ficar para depois: os cuidados de rotina com a saúde.",
+    "Nas três primeiras semanas você aprendeu a perceber o corpo, a se movimentar com prazer e a descansar. Agora cabe olhar para o que costuma ficar para depois: os cuidados de rotina com a saúde.",
     "Prevenção aqui não é medo de adoecer. É saber em que pé estão as consultas e os exames que fazem parte do seu cuidado, e não deixar que o “depois eu vejo” vire anos. Muita gente resolve tudo à sua volta e adia a própria consulta."
   ],
   "tarefa": [
@@ -3329,7 +3329,7 @@ window.MYNDRA_FLOW["3-7"] = {
   "exemplo": "Reli as páginas e vi que a pausa da tarde foi o que mais fez diferença. Decidi mantê-la, no mesmo horário.",
   "dias": [
     {
-      "titulo": "Perceber e mexer",
+      "titulo": "Perceber e movimentar",
       "texto": "Releia as páginas das semanas 1 e 2. O que o corpo mostrou? O que continua valendo?",
       "antes": [
         {
@@ -3415,6 +3415,6 @@ window.MYNDRA_FLOW["3-7"] = {
     "O que ficou mais leve depois de prestar atenção?",
     "O que você quer continuar observando?"
   ],
-  "leva": "Cuidar do corpo é um acordo que se renova. Você tem agora um jeito de perceber, mexer, descansar, cuidar e olhar para o ritmo da sua energia. É só continuar observando."
+  "leva": "Cuidar do corpo é um acordo que se renova. Você tem agora um jeito de perceber, movimentar, descansar, cuidar e olhar para o ritmo da sua energia. É só continuar observando."
 };
 
