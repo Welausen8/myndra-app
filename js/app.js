@@ -633,6 +633,12 @@
     if (macro === 3 && n >= 4 && n <= 6) {
       paginaTres = cartaoJournal("3-2.pdf", "Ritmo Energético Saudável", "Para imprimir e desenhar o que você escreveu no app, com a lista da sua saúde, a comida e o corpo, e a energia ao longo do dia. São 9 páginas, em A4.");
     }
+    if (macro === 4 && n === 3) {
+      paginaTres = cartaoJournal("4-1.pdf", "Espiritualidade e Intuição", "Para imprimir e desenhar o que você escreveu no app, com o seu silêncio, o caderno de palpites e o que sustenta a sua confiança. São 9 páginas, em A4.");
+    }
+    if (macro === 4 && n >= 4 && n <= 6) {
+      paginaTres = cartaoJournal("4-2.pdf", "Legado em Construção", "Para imprimir e desenhar o que você escreveu no app, com o que preenche os seus dias, as seis dimensões e as suas escolhas para 2027. São 9 páginas, em A4.");
+    }
     if (macro === 1 && n >= 4 && n <= 6) {
       paginaTres = cartaoJournal("1-2.pdf", "Ciclo Emocional Consciente", "Para imprimir e desenhar o que você escreveu no app, com a palavra de cada dia, o desenho da pausa e a frase do seu limite. São 9 páginas, em A4.");
     }
