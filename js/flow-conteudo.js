@@ -855,7 +855,7 @@ window.MYNDRA_FLOW["3-2"] = {
   "resumo": "Um movimento com prazer",
   "porque": [
     "Na semana passada você passou a perceber o corpo. Agora vale olhar para o movimento. Para muita gente ele virou obrigação, ou foi embora da rotina de vez.",
-    "Movimento que dá prazer costuma durar mais. Nesta semana, a ideia é voltar a movimentar o corpo por gosto, sem tempo para bater, resultado ou comparação."
+    "Movimento que dá prazer costuma durar mais. Nesta semana, a ideia é voltar a movimentar o corpo por gosto, sem placar, resultado ou comparação."
   ],
   "tarefa": [
     "Até o próximo domingo, você vai escolher um jeito de se movimentar de que gosta, ou que tem curiosidade de experimentar, e fazer por pelo menos 10 minutos em três dias.",
@@ -2851,7 +2851,7 @@ window.MYNDRA_FLOW["4-5"] = {
   "dias": [
     {
       "titulo": "As seis dimensões",
-      "texto": "Leia as seis: intelectual (idioma, curso, estudo), física (uma modalidade ou prática corporal), manual (artesanato, cozinha, jardim), artística (música, desenho, fotografia, escrita), cultural (história, arte, cinema, viagens) e comunicação (falar em público, conversar, escrever). Ao lado de cada uma, anote a primeira ideia que vier."
+      "texto": "Leia as seis: intelectual (idioma, curso, estudo), física (esporte ou prática corporal), manual (artesanato, cozinha, jardim), artística (música, desenho, fotografia, escrita), cultural (história, arte, cinema, viagens) e comunicação (falar em público, conversar, escrever). Ao lado de cada uma, anote a primeira ideia que vier."
     },
     {
       "titulo": "O que você já gostou de aprender",
