@@ -546,8 +546,8 @@ window.MYNDRA_FLOW["2-1"] = {
       "texto": "Escreva tudo o que está pendente, grande ou pequeno, em casa, no trabalho e com você mesma. Não organize ainda."
     },
     {
-      "titulo": "Urgente ou importante",
-      "texto": "Releia a lista. Marque com U o que tem prazo e com I o que faz diferença para você. Algumas coisas terão as duas letras, outras nenhuma.",
+      "titulo": "Prazo e diferença",
+      "texto": "Releia a lista e pergunte, para cada item: tem prazo? Faz diferença para mim? Marque o que for sim. Algumas coisas terão as duas marcas, outras nenhuma.",
       "reler": [
         1
       ]
