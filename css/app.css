@@ -606,8 +606,8 @@ body.adm-larga #app { max-width: 1180px; }
 .jg-linha .lt-seta { color: var(--lavanda-escura); font-size: 22px; }
 .jg-antigos { display: block; margin-top: 12px; color: var(--lavanda-escura); font-size: 14.5px; text-decoration: none; }
 .mem-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
-.mem-carta { position: relative; min-height: 96px; padding: 6px 4px; border-radius: 16px; border: 1.5px solid var(--borda); background: linear-gradient(150deg, #FAF6EC 0%, #EADFC8 100%); color: var(--floresta); font: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; }
-.mem-carta .mem-frente { display: block; width: 38px; height: 48px; font-size: 0; background: url(../icons/lavanda.png) no-repeat center / contain; opacity: .85; }
+.mem-carta { position: relative; min-height: 104px; padding: 6px 4px; border-radius: 16px; border: 1.5px solid var(--borda); background: linear-gradient(150deg, #FAF6EC 0%, #EADFC8 100%); color: var(--floresta); font: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; }
+.mem-carta .mem-frente { display: block; width: 58px; height: 74px; font-size: 0; background: url(../icons/lavanda.png) no-repeat center / contain; opacity: .85; }
 .mem-carta .mem-verso { display: none; font-size: 12.5px; line-height: 1.25; font-weight: 600; overflow-wrap: break-word; hyphens: auto; }
 .mem-carta.aberta, .mem-carta.achada { background: linear-gradient(150deg, #FCF9F2 0%, #F1EEFA 100%); border-color: var(--lavanda); }
 .mem-carta.aberta .mem-frente, .mem-carta.achada .mem-frente { display: none; }
