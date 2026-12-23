@@ -2649,7 +2649,7 @@
             var info = document.getElementById("mem-info"), cur = pares[ca.par].c;
             if (cur) { info.hidden = false; info.innerHTML = '<div class="rotulo">Para a coleção de coisas que aprendemos</div><p class="lin" style="margin-top:6px">' + esc(cur) + "</p>"; }
             if (achados === pares.length) {
-              document.getElementById("mem-fim").innerHTML = '<div class="card"><div class="rotulo">Todos os pares</div><h2>Olha só quem lembrou!</h2>' +
+              document.getElementById("mem-fim").innerHTML = '<div class="card jg-fim"><div class="rotulo">Todos os pares</div><h2>Olha só quem lembrou!</h2>' +
                 '<p class="suave" style="margin-top:6px">Obrigada pelo momento dedicado a você.</p>' +
                 '<button type="button" class="btn" id="mem-de-novo">Jogar de novo</button></div>';
               document.getElementById("mem-de-novo").addEventListener("click", nova);
@@ -2698,7 +2698,7 @@
         });
       }
       function fim() {
-        app.innerHTML = topo + '<div class="card" style="margin-top:18px"><div class="rotulo">Até o próximo jogo</div><h2>Obrigada por esse momento</h2>' +
+        app.innerHTML = topo + '<div class="card jg-fim" style="margin-top:18px"><div class="rotulo">Até o próximo jogo</div><h2>Obrigada por esse momento</h2>' +
           '<p class="suave" style="margin-top:6px">Mais algumas coisas para a coleção do que aprendemos.</p>' +
           '<button type="button" class="btn" id="qz-de-novo">Jogar de novo</button></div>' +
           '<a class="jg-antigos" href="#/jogos">Jogos anteriores ›</a></main>' + abas("inicio");

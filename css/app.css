@@ -636,6 +636,9 @@ body.adm-larga #app { max-width: 1180px; }
 .qz-alt.outra { background: var(--lavanda-suave); border: 2px dashed var(--lavanda-escura); }
 .qz-alt:disabled { opacity: 1; cursor: default; }
 .qz-fb { margin: 14px 0; background: linear-gradient(150deg, #FCF9F2 0%, #F1EEFA 100%); border-color: var(--lavanda); }
+.jg-fim { position: relative; overflow: hidden; border: 1.5px solid var(--lavanda); background: linear-gradient(150deg, #FCF9F2 0%, #F1EEFA 55%, #E6E9D6 100%); }
+.jg-fim::after { content: ""; position: absolute; right: -8px; bottom: -14px; width: 110px; height: 114px; background: url(../icons/lavanda.png) no-repeat center / contain; opacity: .2; pointer-events: none; }
+.jg-fim > * { position: relative; z-index: 1; }
 #qz-prox, #qz-de-novo, #mem-de-novo { margin-top: 4px; }
 .jg-bloco { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--borda); }
 .jg-alt { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
