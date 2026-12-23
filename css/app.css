@@ -609,10 +609,10 @@ body.adm-larga #app { max-width: 1180px; }
 .mem-carta { position: relative; min-height: 96px; padding: 6px 4px; border-radius: 16px; border: 1.5px solid var(--borda); background: var(--areia); color: var(--floresta); font: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; }
 .mem-carta .mem-frente { font-size: 26px; color: var(--dourado); }
 .mem-carta .mem-verso { display: none; font-size: 12.5px; line-height: 1.25; font-weight: 600; overflow-wrap: break-word; hyphens: auto; }
-.mem-carta.aberta, .mem-carta.achada { background: #fff; border-color: var(--musgo); }
+.mem-carta.aberta, .mem-carta.achada { background: linear-gradient(150deg, #FCF9F2 0%, #F1EEFA 100%); border-color: var(--lavanda); }
 .mem-carta.aberta .mem-frente, .mem-carta.achada .mem-frente { display: none; }
 .mem-carta.aberta .mem-verso, .mem-carta.achada .mem-verso { display: block; }
-.mem-carta.achada { background: var(--tint); border-style: solid; border-width: 2px; }
+.mem-carta.achada { background: linear-gradient(150deg, #F6F7EC 0%, #E1E7D0 100%); border-color: var(--musgo); border-style: solid; border-width: 2px; }
 .mem-carta.achada::after { content: "✓"; position: absolute; top: 4px; right: 8px; font-size: 13px; color: var(--musgo); }
 .mem-carta:focus-visible, .qz-alt:focus-visible { outline: 3px solid var(--lavanda); outline-offset: 2px; }
 .mem-cont { margin-top: 14px; color: var(--texto-2); font-size: 14.5px; text-align: center; }
