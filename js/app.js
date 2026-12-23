@@ -2672,10 +2672,11 @@
       });
       function tela() {
         var q = qs[i], respondida = false;
-        app.innerHTML = topo + '<div class="rotulo" style="margin-top:14px">Pergunta ' + (i + 1) + " de " + qs.length + "</div>" +
-          '<h2 class="qz-q">' + esc(q.q) + "</h2>" +
+        var pontos = qs.map(function (_, n) { return '<span class="qz-pt' + (n < i ? " feito" : n === i ? " atual" : "") + '"></span>'; }).join("");
+        app.innerHTML = topo + '<div class="qz-cartao"><div class="qz-topo"><div class="rotulo">Pergunta ' + (i + 1) + " de " + qs.length + '</div><div class="qz-pts" aria-hidden="true">' + pontos + "</div></div>" +
+          '<h2 class="qz-q">' + esc(q.q) + "</h2></div>" +
           '<div class="qz-alts" id="qz-alts">' + q.alts.map(function (a, k) {
-            return '<button type="button" class="qz-alt" data-k="' + k + '"><span class="qz-t">' + esc(a.t) + '</span><span class="qz-m" aria-hidden="true"></span></button>';
+            return '<button type="button" class="qz-alt" data-k="' + k + '"><span class="qz-l" aria-hidden="true">' + "ABCD".charAt(k) + '</span><span class="qz-tx"><span class="qz-t">' + esc(a.t) + '</span><span class="qz-m" aria-hidden="true"></span></span></button>';
           }).join("") + '</div><div id="qz-fb" role="status"></div></main>' + abas("inicio");
         window.scrollTo(0, 0);
         app.querySelectorAll(".qz-alt").forEach(function (b) {
