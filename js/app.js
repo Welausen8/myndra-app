@@ -2489,7 +2489,7 @@
       ? '<div class="rit-cartao rit-lab"><div class="rit-foto" style="background-image:url(img/rit/lab.jpg)"><span class="rit-pilula">Life Lab</span></div>' +
         '<div class="rit-corpo"><div class="rit-tit">Indicações da semana</div>' +
         '<p class="rit-txt">Escolhas da Myndra para acompanhar esta semana.</p>' +
-        '<div class="lab-lista">' + labLinhas + "</div>" +
+        '<div class="lab-lista" role="list" tabindex="0" aria-label="Indicações da semana">' + labLinhas + "</div>" + (lab.length > 1 ? '<p class="lab-desliza" aria-hidden="true">Deslize para ver as indicações ›</p>' : "") +
         '<p class="lab-aviso">Link de afiliada: a Myndra pode receber uma comissão se você comprar por ele.</p></div></div>'
       : "";
     return '<section class="rit-bloco"><div class="rotulo">Life Rituals</div>' +
