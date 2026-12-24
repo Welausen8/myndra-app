@@ -537,14 +537,19 @@ button.cal-fert.cal-hoje { box-shadow: inset 0 0 0 1.5px var(--salvia-borda), 0 
 .rit-ouvir .rit-foto { background-position: 50% 50%; }
 
 /* Life Lab: um quadro com a lista de indicações da semana */
-.rit-lab .lab-lista { width: calc(100% + 36px); margin: 14px -18px 0; padding: 2px 18px 6px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 18px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.rit-lab .lab-lista { width: 100%; margin-top: 14px; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .rit-lab .lab-lista::-webkit-scrollbar { display: none; }
-.rit-lab .lab-item { flex: 0 0 80%; scroll-snap-align: start; box-sizing: border-box; padding: 16px 16px 14px; border-radius: 18px; border: 1px solid var(--h-borda, #E6DCC8); background: linear-gradient(150deg, #FCF9F2 0%, #F1EEFA 100%); display: flex; flex-direction: column; align-items: flex-start; }
-.rit-lab .lab-item:only-child { flex-basis: 100%; }
-.rit-lab .lab-desliza { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8472; margin-top: 8px; align-self: flex-end; }
+.rit-lab .lab-item { flex: 0 0 100%; scroll-snap-align: start; box-sizing: border-box; padding: 16px; border-radius: 18px; border: 1px solid var(--h-borda, #E6DCC8); background: linear-gradient(150deg, #FCF9F2 0%, #F1EEFA 100%); display: flex; flex-direction: column; align-items: flex-start; }
+.rit-lab .lab-foto { width: 100%; aspect-ratio: 16 / 10; margin-top: 12px; border-radius: 14px; background: #EFE6D2 center / cover no-repeat; }
+.rit-lab .lab-foto.lab-sem { background: linear-gradient(150deg, #F6F1E4 0%, #E9E3F6 100%) url(../icons/lavanda.png) no-repeat center / 28%; }
+.rit-lab .lab-ctl { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; width: 100%; }
+.rit-lab .lab-seta { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--h-borda, #E6DCC8); background: #fff; color: #5C7148; font-size: 20px; line-height: 1; cursor: pointer; }
+.rit-lab .lab-pts { display: flex; gap: 7px; }
+.rit-lab .lab-pt { width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 1.5px solid var(--lavanda); }
+.rit-lab .lab-pt.on { background: var(--lavanda); }
 .rit-lab .lab-tit { font-size: 21px; }
 .rit-lab .lab-item .rit-txt { margin-top: 4px; }
-.rit-lab .lab-item .rit-link { margin-top: auto; padding-top: 10px; }
+.rit-lab .lab-item .rit-link { margin-top: 12px; }
 .rit-lab .lab-aviso { font-size: 11.5px; line-height: 1.5; color: #8A8472; margin-top: 12px; }
 
 /* Intranet do Life Rituals (so administradora) */

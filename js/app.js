@@ -1138,10 +1138,13 @@
       var lab = "";
       for (var i = 0; i < 3; i++) {
         var l = labs[i] || {};
-        lab += '<div class="ad-bloco" data-lab="1"><div class="ad-bt">Indicação ' + (i + 1) + "</div>" +
+        lab += '<div class="ad-bloco" data-lab="1"' + (l.f ? ' data-f="' + esc(l.f) + '"' : "") + '><div class="ad-bt">Indicação ' + (i + 1) + "</div>" +
           '<input type="text" class="ad-t" placeholder="Nome do produto" value="' + esc(l.t || "") + '">' +
           '<textarea class="ad-d" rows="2" placeholder="Por que indicar (curto)">' + esc(l.d || "") + "</textarea>" +
-          '<input type="text" class="ad-u" inputmode="url" placeholder="Link de afiliada" value="' + esc(l.u || "") + '"></div>';
+          '<input type="text" class="ad-u" inputmode="url" placeholder="Link de afiliada" value="' + esc(l.u || "") + '">' +
+          '<div class="ad-foto"><span class="ad-mini" style="background-image:url(' + (l.f ? esc(l.f) : "img/rit/lab.jpg") + ')"></span>' +
+          '<label class="ad-up">Foto do produto<input type="file" accept="image/*" hidden></label>' +
+          (l.f ? '<button type="button" class="ad-limpa">Tirar a foto</button>' : '<span class="ad-pad">Sem foto</span>') + "</div></div>";
       }
       var publicada = !!(linhas[sel] && linhas[sel].publicado);
       edEl.innerHTML =
@@ -1183,7 +1186,10 @@
         itens.push(it);
       }
       edEl.querySelectorAll(".ad-bloco[data-k]").forEach(function (b) { lerBloco(b, b.dataset.k, true); });
-      edEl.querySelectorAll(".ad-bloco[data-lab]").forEach(function (b) { lerBloco(b, "lab", false); });
+      edEl.querySelectorAll(".ad-bloco[data-lab]").forEach(function (b) {
+        var n0 = itens.length; lerBloco(b, "lab", false);
+        if (itens.length > n0 && b.dataset.f) itens[itens.length - 1].f = b.dataset.f;
+      });
       return {
         erroLink: erroLink,
         semana_inicio: sel,
@@ -1249,6 +1255,33 @@
         if (lb) lb.addEventListener("click", limpar);
       }
       edEl.querySelectorAll(".ad-bloco[data-k]").forEach(ligarBloco);
+      edEl.querySelectorAll(".ad-bloco[data-lab]").forEach(function (b) {
+        var arq = b.querySelector('input[type="file"]'), mini = b.querySelector(".ad-mini");
+        function tirar() {
+          delete b.dataset.f; sujo = true; mini.style.backgroundImage = "url(img/rit/lab.jpg)";
+          var x = b.querySelector(".ad-limpa");
+          if (x) { var sp = document.createElement("span"); sp.className = "ad-pad"; sp.textContent = "Sem foto"; x.replaceWith(sp); }
+        }
+        var lb = b.querySelector(".ad-limpa"); if (lb) lb.addEventListener("click", tirar);
+        arq.addEventListener("change", async function () {
+          var f = arq.files && arq.files[0];
+          if (!f) return;
+          msg("Enviando a foto...");
+          try {
+            var blob = await reduzirImagem(f, 1400);
+            var ordem = Array.prototype.indexOf.call(edEl.querySelectorAll(".ad-bloco[data-lab]"), b) + 1;
+            var caminho = sel + "/lab" + ordem + "-" + Date.now() + ".jpg";
+            var up = await sb.storage.from("rituais").upload(caminho, blob, { contentType: "image/jpeg" });
+            if (up.error) throw up.error;
+            b.dataset.f = sb.storage.from("rituais").getPublicUrl(caminho).data.publicUrl;
+            sujo = true; mini.style.backgroundImage = "url(" + b.dataset.f + ")";
+            var pad = b.querySelector(".ad-pad");
+            if (pad) { var bt = document.createElement("button"); bt.type = "button"; bt.className = "ad-limpa"; bt.textContent = "Tirar a foto"; pad.replaceWith(bt); bt.addEventListener("click", tirar); }
+            msg("Foto enviada. Clique em Salvar para guardar.");
+          } catch (e) { msg("Não consegui enviar a foto. Tente outra imagem."); }
+          arq.value = "";
+        });
+      });
       document.getElementById("ad-add").addEventListener("click", function () {
         var usados = {};
         edEl.querySelectorAll(".ad-bloco[data-k]").forEach(function (b) { usados[b.dataset.k] = true; });
@@ -2476,9 +2509,16 @@
     }
     var lab = itens.filter(function (x) { return x.k === "lab"; }).slice(0, 3);
     var labLinhas = lab.map(function (it) {
+      var fotoLab = it.f && /^https:\/\//.test(it.f) ? ' style="background-image:url(' + esc(it.f) + ')"' : "";
       return '<div class="lab-item"><div class="rit-tit lab-tit">' + esc(it.t) + "</div>" + (it.d ? '<p class="rit-txt">' + esc(it.d) + "</p>" : "") +
+        '<div class="lab-foto' + (fotoLab ? "" : " lab-sem") + '"' + fotoLab + "></div>" +
         (it.u ? '<a class="rit-link" href="' + esc(it.u) + '" target="_blank" rel="noopener sponsored">Ver o produto ›</a>' : "") + "</div>";
     }).join("");
+    var labPontos = lab.length > 1
+      ? '<div class="lab-ctl"><button type="button" class="lab-seta" data-dir="-1" aria-label="Indicação anterior">‹</button><div class="lab-pts" aria-hidden="true">' +
+        lab.map(function (_, n) { return '<span class="lab-pt' + (n === 0 ? " on" : "") + '"></span>'; }).join("") +
+        '</div><button type="button" class="lab-seta" data-dir="1" aria-label="Próxima indicação">›</button></div>'
+      : "";
     var glowHtml = (glowCartao && glowCartao.publicado && glowCartao.titulo)
       ? '<div class="rit-cartao rit-glow"><div class="rit-foto" style="background-image:url(img/rit/gesto.jpg)"><span class="rit-pilula">Life Glow</span></div>' +
         '<div class="rit-corpo"><div class="rit-tit">' + esc(glowCartao.titulo) + "</div>" +
@@ -2489,7 +2529,7 @@
       ? '<div class="rit-cartao rit-lab"><div class="rit-foto" style="background-image:url(img/rit/lab.jpg)"><span class="rit-pilula">Life Lab</span></div>' +
         '<div class="rit-corpo"><div class="rit-tit">Indicações da semana</div>' +
         '<p class="rit-txt">Escolhas da Myndra para acompanhar esta semana.</p>' +
-        '<div class="lab-lista" role="list" tabindex="0" aria-label="Indicações da semana">' + labLinhas + "</div>" + (lab.length > 1 ? '<p class="lab-desliza" aria-hidden="true">Deslize para ver as indicações ›</p>' : "") +
+        '<div class="lab-lista" role="list" aria-label="Indicações da semana">' + labLinhas + "</div>" + labPontos +
         '<p class="lab-aviso">Link de afiliada: a Myndra pode receber uma comissão se você comprar por ele.</p></div></div>'
       : "";
     return '<section class="rit-bloco"><div class="rotulo">Life Rituals</div>' +
@@ -2891,6 +2931,19 @@
       usuario = novo;
       if (mudou) desenhar();
     });
+    document.addEventListener("click", function (e) {
+      var seta = e.target.closest && e.target.closest(".lab-seta");
+      if (!seta) return;
+      var lista = seta.closest(".rit-lab").querySelector(".lab-lista");
+      lista.scrollBy({ left: Number(seta.dataset.dir) * lista.clientWidth, behavior: "smooth" });
+    });
+    document.addEventListener("scroll", function (e) {
+      var l = e.target;
+      if (!l || !l.classList || !l.classList.contains("lab-lista")) return;
+      var n = Math.round(l.scrollLeft / Math.max(1, l.clientWidth));
+      var pts = l.closest(".rit-lab").querySelectorAll(".lab-pt");
+      for (var q = 0; q < pts.length; q++) pts[q].classList.toggle("on", q === n);
+    }, true);
     window.addEventListener("hashchange", desenhar);
   }
 
